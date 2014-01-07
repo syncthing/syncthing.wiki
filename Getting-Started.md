@@ -80,3 +80,5 @@ repository. The file is expected to contain glob patterns of file names
 to ignore. Patterns are matched on file name only and apply to files in
 the same directory as the `.stignore` file and in directories lower down
 in the hierarchy.
+
+The `.stignore` files are local to each node and will not be synchronized between nodes in a cluster.
