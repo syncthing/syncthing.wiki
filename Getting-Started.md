@@ -1,3 +1,5 @@
+# Installing and Starting Up
+
 syncthing will synchronize a single directory between a cluster of nodes that you configure. Each node will have its own unique ID. Only nodes with an ID listed in the config file are allowed to connect. The ID corresponds to the TLS certificate fingerprint of that node.
 
 Download syncthing for your OS/architecture from https://github.com/calmh/syncthing/releases and unpack it:
@@ -60,3 +62,21 @@ Start syncthing on both nodes. For the cautious, one side can be set to be read 
     ...
 
 You should see the synchronization start and then finish a short while later. Add nodes to taste.
+
+# Enabling the GUI
+
+The web based GUI is disabled per default. To enable and access it you
+must start syncthing with the `--gui` command line option, giving a
+listen address. For example:
+
+    $ syncthing --gui 127.0.0.1:8080
+
+You then point your browser to the given address.
+
+# Excluding Files
+
+syncthing looks for files named `.stignore` while walking the
+repository. The file is expected to contain glob patterns of file names
+to ignore. Patterns are matched on file name only and apply to files in
+the same directory as the `.stignore` file and in directories lower down
+in the hierarchy.
