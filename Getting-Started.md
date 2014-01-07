@@ -13,7 +13,7 @@ Check out the options:
       syncthing [options]
     ...
 
-Run syncthing on the first node to let it create it's config directory and certificate:
+Run syncthing on the first node to let it create its config directory and certificate:
 
     $ syncthing
     19:54:18 INFO: Version v0.3.1
