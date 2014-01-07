@@ -48,3 +48,7 @@ the future:
 
 [discover.go]: https://github.com/calmh/syncthing/blob/master/discover/discover.go
 [issues]: https://github.com/calmh/syncthing/issues
+
+# Further Reading
+
+See the [[Security]] page for the thinking behind the security mechanisms in syncthing.
