@@ -1,8 +1,9 @@
 # Prerequisites
 
 * Go 1.2 and a correctly configured $GOPATH.
-* bash, zip (for the build script)
 * Git, Mercurial and Bazaar (for fetching dependencies)
+* bash (for the build script)
+* zip
 * nrsc (to bundle the GUI files; `go get bitbucket.org/tebeka/nrsc/nrsc`)
 
 Go fetches dependencies as source directly from the origin repositories, hence the need for the full monty of DVCs.
