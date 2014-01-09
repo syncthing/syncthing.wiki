@@ -20,5 +20,7 @@ The included `build.sh` will run tests and build the syncthing binary, and most 
 
 * `./build.sh` -- will create a syncthing binary in the current directory
 * `./build.sh tar` -- will create a syncthing tar.gz dist file in the current directory
-* `./build.sh all` -- will crosscompile dist files for all supported OS/architecture combinations. This requires Go set up for cross compilation.
+* `./build.sh all` -- will crosscompile dist files for all supported OS/architecture combinations. This requires Go set up for cross compilation. In particular, it expects https://github.com/calmh/golang-crosscompile checked out into `/usr/local/golang-crosscompiler` and that you have built Go for all OS/architecture combinations following the instructions in [Dave Cheney's article][crosscompiling].
+
+[crosscompiling]: http://dave.cheney.net/2013/07/09/an-introduction-to-cross-compilation-with-go-1-1.
 
