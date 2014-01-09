@@ -54,13 +54,13 @@ the future:
 # Supported OS/architectures
 
 ```
-      | Mac OS X    Linux     FreeBSD     Solaris   Windows
-      |-----------------------------------------------------
- i386 | Untested   Untested   Untested       -      Untested
-AMD64 |   Yes        Yes      Untested      Yes     Untested
-ARMv5 |    -       Untested      -           -         -
-ARMv6 |    -       Untested      -           -         -
-ARMv7 |    -       Untested      -           -         -
+      | Mac OS X    Linux     FreeBSD    Solaris   Windows
+      |----------------------------------------------------
+ i386 | Untested   Untested   Untested      -      Untested
+AMD64 |   Yes        Yes      Untested     Yes     Untested
+ARMv5 |    -       Untested      -          -         -
+ARMv6 |    -       Untested      -          -         -
+ARMv7 |    -       Untested      -          -         -
 ```
 
 ("Yes" - I build and test on this; "Untested" - It compiles, I guess it ought to work.)
