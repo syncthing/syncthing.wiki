@@ -10,7 +10,7 @@ Go fetches dependencies as source directly from the origin repositories, hence t
 
 If you're not a Go developer since before, the easiest way to get going is to download Go 1.2 as instructed in http://golang.org/doc/install and `export GOPATH=~`.
 
-# Dependencies
+# Building
 
 If you did `go get github.com/calmh/syncthing` and it didn't complain, you will have got all dependencies and a syncthing binary that *almost* works for your OS and architecture. In fact, if you run it with `--no-gui` you should be fine. To get a GUI-enabled binary you need to use the included build script.
 
