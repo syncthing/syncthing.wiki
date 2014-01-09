@@ -2,6 +2,8 @@ Welcome to the syncthing wiki!
 
 Your first stop should probably be the [[Getting Started]] guide.
 
+If you want to start hacking, you should probably read about [[Building]] syncthing.
+
 # Features
 
 > To request features and file bugs, see [the issue tracker][issues].
