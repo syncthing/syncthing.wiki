@@ -14,7 +14,7 @@ Run syncthing on the first node to let it create its config and certificate:
     2014/01/26 14:34:20 OK: Created RSA key file
     [AP2VK] 2014/01/26 14:34:20 INFO: My ID: AP2VKIBCC4QY4FT647GP6G6ZY55BISTFV6LYUZCVYMLLVSXC3RYQ
     [AP2VK] 2014/01/26 14:34:20 INFO: No config file; creating a template
-    [AP2VK] 2014/01/26 14:34:20 INFO: Edit foo/syncthing.ini to suit and restart syncthing.
+    [AP2VK] 2014/01/26 14:34:20 INFO: Edit ~/.syncthing/syncthing.ini to suit and restart syncthing.
 
 Take note of the "My ID: ..." line.
 
