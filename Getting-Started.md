@@ -6,72 +6,55 @@ Download syncthing for your OS/architecture from https://github.com/calmh/syncth
 
     $ tar zxvf syncthing-linux-amd64-tar.gz
 
-Check out the options:
-
-    $ syncthing --help
-    Usage:
-      syncthing [options]
-    ...
-
-Run syncthing on the first node to let it create its config directory and certificate:
+Run syncthing on the first node to let it create its config and certificate:
 
     $ syncthing
-    19:54:18 INFO: Version v0.3.1
-    19:54:19 OK: Created TLS certificate file
-    19:54:19 OK: Created TLS key file
-    19:54:19 INFO: My ID: NCTBZAAHXR6ZZP3D7SL3DLYFFQERMW4Q
-    19:54:19 FATAL: No config file
+    2014/01/26 14:34:16 INFO: Generating RSA certificate and key...
+    2014/01/26 14:34:20 OK: Created RSA certificate file
+    2014/01/26 14:34:20 OK: Created RSA key file
+    [AP2VK] 2014/01/26 14:34:20 INFO: My ID: AP2VKIBCC4QY4FT647GP6G6ZY55BISTFV6LYUZCVYMLLVSXC3RYQ
+    [AP2VK] 2014/01/26 14:34:20 INFO: No config file; creating a template
+    [AP2VK] 2014/01/26 14:34:20 INFO: Edit foo/syncthing.ini to suit and restart syncthing.
 
 Take note of the "My ID: ..." line.
 
 Now do the same for the second node, again taking note of the "My ID: ..." line. At this point you have two nodes, each with their own certificate and ID. You will now need to configure both nodes to talk to the other and synchronize a common directory.
 
-You can now create your config file under
-
-    ~/.syncthing/syncthing.ini
-
-This file should be the same on all nodes. It will look something like this:
+Syncthing will have created a template configuration file at `~/.syncthing/syncthing.ini`. This contains the repository directory, the list of cluster members and various configurations settings. The list of cluster members should be the same on all nodes and list all nodes that make up the cluster. After adding in the nodes, the file will look something like this;
 
     [repository]
-    dir = ~/Synced
+    dir = ~/Sync
     
     [nodes]
-    NCTBZAAHXR6ZZP3D7SL3DLYFFQERMW4Q = 172.16.32.1:22000 192.23.34.56:22000
-    CUGAE43Y5N64CRJU26YFH6MTWPSBLSUL = dynamic
-
-This assumes that the first node is reachable on either of the two addresses listed (perhaps one internal and one port-forwarded external) and that the other node will be automatically discovered.
-
-If the nodes are running on the same network, or are reachable on port 22000 from the outside world, you can set all addresses to "dynamic" and they will find each other using automatic discovery. (This discovery, including port numbers, can be tweaked or disabled using command line options.)
-
-Start syncthing on both nodes. For the cautious, one side can be set to be read only.
-
-    $ syncthing --ro
-    20:07:20 INFO: Version v0.3.1
-    20:07:21 INFO: My ID: NCTBZAAHXR6ZZP3D7SL3DLYFFQERMW4Q
-    20:07:21 INFO: Loading index cache
-    20:07:21 INFO: Populating repository index
-    20:07:21 INFO: Listening for incoming connections
-    20:07:21 INFO: Attempting to connect to other nodes
-    20:07:21 INFO: Sending local discovery announcements
-    20:07:21 INFO: Sending external discovery announcements
-    20:07:37 INFO: Connected to node CUGAE43Y5N64CRJU26YFH6MTWPSBLSUL
-    20:07:37 INFO: Sent initial index to node CUGAE43Y5N64CRJU26YFH6MTWPSBLSUL
-    20:08:21 INFO:      4 files, 100.00 MiB in cluster
-    20:08:21 INFO:      4 files, 101.36 MiB in local repo
-    20:08:21 INFO:      1 files,        0 B in to synchronize
+    AP2VKIBCC4QY4FT647GP6G6ZY55BISTFV6LYUZCVYMLLVSXC3RYQ = dynamic
+    XNYUM3SCMTDEJQ5ASGAI74ZKJAWGTRA7F3FP6262OS4XAXMKGUYQ = dynamic
+    
+    [settings]
     ...
 
-You should see the synchronization start and then finish a short while later. Add nodes to taste.
+If the nodes are running on the same network, or are reachable on port 22000 from the outside world, you can set all addresses to "dynamic" and they will find each other using automatic discovery.
 
-# Enabling the GUI
+Start syncthing on both nodes.
 
-The web based GUI is disabled per default. To enable and access it you
-must start syncthing with the `--gui` command line option, giving a
-listen address. For example:
+    $ syncthing
+    [XNYUM] 2014/01/26 14:27:55 INFO: Version v0.4.3-7-gea5ef28
+    [XNYUM] 2014/01/26 14:27:55 INFO: My ID: XNYUM3SCMTDEJQ5ASGAI74ZKJAWGTRA7F3FP6262OS4XAXMKGUYQ
+    [XNYUM] 2014/01/26 14:27:55 INFO: Starting web GUI on http://127.0.0.1:8080
+    [XNYUM] 2014/01/26 14:27:55 INFO: Populating repository index
+    [XNYUM] 2014/01/26 14:28:30 INFO: Listening for incoming connections
+    [XNYUM] 2014/01/26 14:28:30 INFO: Attempting to connect to other nodes
+    [XNYUM] 2014/01/26 14:28:30 OK: Ready to synchronize (read only; no external updates accepted)
+    [XNYUM] 2014/01/26 14:28:30 INFO: Sending local discovery announcements
+    [XNYUM] 2014/01/26 14:28:30 INFO: Sending external discovery announcements
+    [XNYUM] 2014/01/26 14:29:30 INFO:   2558 files,   1.82 GiB in cluster
+    [XNYUM] 2014/01/26 14:29:30 INFO:   2558 files,   1.82 GiB in local repo
+    [XNYUM] 2014/01/26 14:29:30 INFO:      0 files,        0 B to synchronize
+    [XNYUM] 2014/01/26 14:33:30 INFO: AP2VK: 32.1 kb/s in, 0 b/s out
+    ...
 
-    $ syncthing --gui 127.0.0.1:8080
+# Accessing the GUI
 
-You then point your browser to the given address.
+The web based GUI is enabled per default on localhost only. Surf to http://127.0.0.1:8080/ to access it.
 
 # Excluding Files
 
