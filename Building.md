@@ -6,7 +6,7 @@
 * zip
 * embedder (to bundle the GUI files; `go get github.com/cratonica/embedder`)
 
-Go fetches dependencies as source directly from the origin repositories, hence the need for the full monty of DVCs.
+Go fetches dependencies as source directly from the origin repositories, hence the need for the full monty of DVCSs.
 
 If you're not a Go developer since before, the easiest way to get going is to download Go 1.2 as instructed in http://golang.org/doc/install and `export GOPATH=~`.
 
