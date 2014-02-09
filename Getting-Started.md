@@ -9,48 +9,24 @@ Download syncthing for your OS/architecture from https://github.com/calmh/syncth
 Run syncthing on the first node to let it create its config and certificate:
 
     $ syncthing
-    2014/01/26 14:34:16 INFO: Generating RSA certificate and key...
-    2014/01/26 14:34:20 OK: Created RSA certificate file
-    2014/01/26 14:34:20 OK: Created RSA key file
-    [AP2VK] 2014/01/26 14:34:20 INFO: My ID: AP2VKIBCC4QY4FT647GP6G6ZY55BISTFV6LYUZCVYMLLVSXC3RYQ
-    [AP2VK] 2014/01/26 14:34:20 INFO: No config file; creating a template
-    [AP2VK] 2014/01/26 14:34:20 INFO: Edit ~/.syncthing/syncthing.ini to suit and restart syncthing.
+    2014/02/09 22:03:29 INFO: Generating RSA certificate and key...
+    2014/02/09 22:03:32 OK: Created RSA certificate file
+    2014/02/09 22:03:32 OK: Created RSA key file
+    [C6JEY] 2014/02/09 22:03:32 INFO: Version v0.5.4
+    [C6JEY] 2014/02/09 22:03:32 INFO: My ID: C6JEY4C6HY2RG4C5256YTP3SMNYTL5GMSE6CQCOAMDBWBEVGXBKA
+    [C6JEY] 2014/02/09 22:03:32 INFO: No config file; starting with empty defaults
+    [C6JEY] 2014/02/09 22:03:32 INFO: Edit /Users/jb/.syncthing/config.xml to taste or use the GUI
+    [C6JEY] 2014/02/09 22:03:32 INFO: Starting web GUI on http://127.0.0.1:8080
 
-Take note of the "My ID: ..." line.
+Do the same on the second node. At this point you have two nodes, each with their own certificate and ID. You will now need to configure both nodes to talk to the other and synchronize a common directory.
 
-Now do the same for the second node, again taking note of the "My ID: ..." line. At this point you have two nodes, each with their own certificate and ID. You will now need to configure both nodes to talk to the other and synchronize a common directory.
+Syncthing will have created a template configuration file at `~/.syncthing/config.xml`. This contains the path to the repository directory, the list of cluster members and various configurations settings. You might want to look this file over and possibly change the repository directory.
 
-Syncthing will have created a template configuration file at `~/.syncthing/syncthing.ini`. This contains the repository directory, the list of cluster members and various configurations settings. The list of cluster members should be the same on all nodes and list all nodes that make up the cluster. After adding in the nodes, the file will look something like this;
+The list of cluster members in the configuration should be the same on all nodes and list all nodes that make up the cluster. You can add the cluster nodes in this configuration file. Changes to the configuration file only take effect on restarting syncthing.
 
-    [repository]
-    dir = ~/Sync
-    
-    [nodes]
-    AP2VKIBCC4QY4FT647GP6G6ZY55BISTFV6LYUZCVYMLLVSXC3RYQ = dynamic
-    XNYUM3SCMTDEJQ5ASGAI74ZKJAWGTRA7F3FP6262OS4XAXMKGUYQ = dynamic
-    
-    [settings]
-    ...
+You can also use the GUI, by default available on http://127.0.0.1:8080/ to add each node to the other.
 
 If the nodes are running on the same network, or are reachable on port 22000 from the outside world, you can set all addresses to "dynamic" and they will find each other using automatic discovery.
-
-Start syncthing on both nodes.
-
-    $ syncthing
-    [XNYUM] 2014/01/26 14:27:55 INFO: Version v0.4.3-7-gea5ef28
-    [XNYUM] 2014/01/26 14:27:55 INFO: My ID: XNYUM3SCMTDEJQ5ASGAI74ZKJAWGTRA7F3FP6262OS4XAXMKGUYQ
-    [XNYUM] 2014/01/26 14:27:55 INFO: Starting web GUI on http://127.0.0.1:8080
-    [XNYUM] 2014/01/26 14:27:55 INFO: Populating repository index
-    [XNYUM] 2014/01/26 14:28:30 INFO: Listening for incoming connections
-    [XNYUM] 2014/01/26 14:28:30 INFO: Attempting to connect to other nodes
-    [XNYUM] 2014/01/26 14:28:30 OK: Ready to synchronize (read only; no external updates accepted)
-    [XNYUM] 2014/01/26 14:28:30 INFO: Sending local discovery announcements
-    [XNYUM] 2014/01/26 14:28:30 INFO: Sending external discovery announcements
-    [XNYUM] 2014/01/26 14:29:30 INFO:   2558 files,   1.82 GiB in cluster
-    [XNYUM] 2014/01/26 14:29:30 INFO:   2558 files,   1.82 GiB in local repo
-    [XNYUM] 2014/01/26 14:29:30 INFO:      0 files,        0 B to synchronize
-    [XNYUM] 2014/01/26 14:33:30 INFO: AP2VK: 32.1 kb/s in, 0 b/s out
-    ...
 
 # Accessing the GUI
 
