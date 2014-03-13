@@ -28,7 +28,7 @@ For the second setup, this is the `config.xml` from the laptop:
         <followSymlinks>true</followSymlinks>
         <guiEnabled>true</guiEnabled>
         <guiAddress>127.0.0.1:8080</guiAddress>
-        <globalAnnounceServer>announe.syncthing.net:22025</globalAnnounceServer>
+        <globalAnnounceServer>announce.syncthing.net:22025</globalAnnounceServer>
         <globalAnnounceEnabled>true</globalAnnounceEnabled>
         <localAnnounceEnabled>true</localAnnounceEnabled>
         <parallelRequests>32</parallelRequests>
@@ -51,3 +51,5 @@ total 16
 lrwxr-xr-x  1 jb  staff  12 Mar 13 21:55 Documents@ -> ../Documents
 lrwxr-xr-x  1 jb  staff  12 Jan 31 19:54 Lightroom@ -> ../Lightroom
 ```
+
+Since `followSymlinks` is `true` (the default), these will be followed and the cluster will see the files as if they were actually in those two directories. Other nodes can do similar things if the two directories should be on different partitions or something similar.
