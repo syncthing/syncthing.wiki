@@ -79,3 +79,49 @@ On the laptop I keep syncthing running by using a LaunchAgent, a Mac OS X specif
 	</dict>
 </plist>
 ```
+
+On the offsite server, the `config.xml` is almost the same as on the laptop, but not read only and with the `Sync` directory on a separate partition with more space than `/home`:
+
+```xml
+<configuration version="1">
+    <repository directory="/data/Sync">
+        <node id="AWTTGVQIJJTBUI5XEES4NHYELTCJ5Q6QSVDAVZPVKCY2PPTSQTVQ" name="offsite-server">
+            <address>dynamic</address>
+        </node>
+        <node id="HYRGTFWXKDLRPD7CNBYVCE3DRCP4XGNYLKHEZ43SZM5TKZJ7ZHUA" name="home-server">
+            <address>dynamic</address>
+        </node>
+        <node id="XNYUM3SCMTDEJQ5ASGAI74ZKJAWGTRA7F3FP6262OS4XAXMKGUYQ" name="laptop">
+            <address>dynamic</address>
+        </node>
+    </repository>
+    <options>
+        <listenAddress>:22000</listenAddress>
+        <readOnly>false</readOnly>
+        <allowDelete>true</allowDelete>
+        <followSymlinks>true</followSymlinks>
+        <guiEnabled>true</guiEnabled>
+        <guiAddress>:8080</guiAddress>
+        <globalAnnounceServer>announce.syncthing.net:22025</globalAnnounceServer>
+        <globalAnnounceEnabled>true</globalAnnounceEnabled>
+        <localAnnounceEnabled>true</localAnnounceEnabled>
+        <parallelRequests>16</parallelRequests>
+        <maxSendKbps>0</maxSendKbps>
+        <rescanIntervalS>60</rescanIntervalS>
+        <reconnectionIntervalS>60</reconnectionIntervalS>
+        <maxChangeKbps>1000</maxChangeKbps>
+        <startBrowser>true</startBrowser>
+    </options>
+</configuration>
+```
+
+Here, I keep syncthing running with the help of a `runit` service:
+
+```
+$ cat /etc/service/syncthing/run 
+#!/bin/bash
+
+exec su - jb -c ~jb/bin/syncthing
+```
+
+The home server setup is almost identical, apart from using SMF to keep syncthing running. If you run that kind of thing you already know how to set that up...
