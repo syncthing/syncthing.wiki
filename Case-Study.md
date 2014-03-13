@@ -1,12 +1,16 @@
-This is a walkthrough of my syncthing setup. It shows one way to utilize the capabilities of syncthing and illustrates how it's tested in day to day development. I have two clusters running for two separate use cases. The first is a simple backup mirroring of my photo collection, with one side being read only for safety reasons. This is about 375 GB of data in 78.000 files originating on my "Home Server".
+This is a walkthrough of my syncthing setup. It shows one way to utilize the capabilities of syncthing and illustrates how it's tested in day to day development. I have two clusters running for two separate use cases. 
 
-[[case1.png]]
-
-The second case is backup and syncing of the Lightroom catalog and Documents folder from my laptop to both the "Home Server" and the "Offsite Server". This is less data, about 5 GB, but still about 22.000 files. In this setup the "Laptop" node is set to read only, since it will be the master source of data. Remember, "read only" in this case means from the cluster point of view i.e. it will never overwrite local files with data from the cluster, however it will introduce new data *into* the cluster as it is changed locally.
+The first case is backup and syncing of the Lightroom catalog and Documents folder from my laptop to both the "Home Server" and the "Offsite Server". This is about 5 GB of data in 22.000 files. In this setup the "Laptop" node is set to read only, since it will be the master source of data. Remember, "read only" in this case means from the cluster point of view i.e. it will never overwrite local files with data from the cluster, however it will introduce new data *into* the cluster as it is changed locally.
 
 [[case2.png]]
 
-For the second setup, this is the `config.xml` from the laptop:
+The second is a simple backup mirroring of my photo collection, with one side being read only for safety reasons. This is about 375 GB of data in 78.000 files originating on my "Home Server". Since these change fairly rarely I've decreased the scan interval from once every minute to once every hour. The listening port has been changed from `:22000` to `:22001` to avoid conflicts with the first cluster.
+
+[[case1.png]]
+
+## Configuration
+
+For the first cluster setup, this is the `config.xml` from the laptop:
 
 ```xml
 <configuration version="1">
