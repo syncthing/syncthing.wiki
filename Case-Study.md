@@ -53,3 +53,29 @@ lrwxr-xr-x  1 jb  staff  12 Jan 31 19:54 Lightroom@ -> ../Lightroom
 ```
 
 Since `followSymlinks` is `true` (the default), these will be followed and the cluster will see the files as if they were actually in those two directories. Other nodes can do similar things if the two directories should be on different partitions or something similar.
+
+On the laptop I keep syncthing running by using a LaunchAgent, a Mac OS X specific concept of a user specific service. This is the contents of `~/Library/LaunchAgents/se.nym.syncthing.plist` which will make sure syncthing starts on login:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<dict>
+		<key>Label</key>
+		<string>se.nym.syncthing</string>
+		<key>ProgramArguments</key>
+		<array>
+			<string>/Users/jb/bin/syncthing</string>
+		</array>
+		<key>EnvironmentVariables</key>
+		<dict>
+			<key>HOME</key>
+			<string>/Users/jb</string>
+			<key>STNORESTART</key>
+			<string>1</string>
+		</dict>
+		<key>RunAtLoad</key>
+		<true/>
+	</dict>
+</plist>
+```
