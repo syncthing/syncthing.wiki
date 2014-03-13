@@ -2,6 +2,52 @@ This is a walkthrough of my syncthing setup. It shows one way to utilize the cap
 
 [[case1.png]]
 
-The second case is backup and syncing of the Lightroom catalog and Documents folder from my laptop to both the "Home Server" and the "Offsite Server". This one is running with default settings i.e. all nodes are read/write and can potentially introduce new file data into the cluster, although in practice most changes happen on the Laptop side. This is less data, about 5 GB, but still about 22.000 files.
+The second case is backup and syncing of the Lightroom catalog and Documents folder from my laptop to both the "Home Server" and the "Offsite Server". This is less data, about 5 GB, but still about 22.000 files. In this setup the "Laptop" node is set to read only, since it will be the master source of data. Remember, "read only" in this case means from the cluster point of view i.e. it will never overwrite local files with data from the cluster, however it will introduce new data *into* the cluster as it is changed locally.
 
 [[case2.png]]
+
+For the second setup, this is the `config.xml` from the laptop:
+
+```xml
+<configuration version="1">
+    <repository directory="~/Sync">
+        <node id="XNYUM3SCMTDEJQ5ASGAI74ZKJAWGTRA7F3FP6262OS4XAXMKGUYQ" name="laptop">
+            <address>dynamic</address>
+        </node>
+        <node id="AWTTGVQIJJTBUI5XEES4NHYELTCJ5Q6QSVDAVZPVKCY2PPTSQTVQ" name="offsite-server">
+            <address>dynamic</address>
+        </node>
+        <node id="HYRGTFWXKDLRPD7CNBYVCE3DRCP4XGNYLKHEZ43SZM5TKZJ7ZHUA" name="home-server">
+            <address>dynamic</address>
+        </node>
+    </repository>
+    <options>
+        <listenAddress>:22000</listenAddress>
+        <readOnly>true</readOnly>
+        <allowDelete>false</allowDelete>
+        <followSymlinks>true</followSymlinks>
+        <guiEnabled>true</guiEnabled>
+        <guiAddress>127.0.0.1:8080</guiAddress>
+        <globalAnnounceServer>announe.syncthing.net:22025</globalAnnounceServer>
+        <globalAnnounceEnabled>true</globalAnnounceEnabled>
+        <localAnnounceEnabled>true</localAnnounceEnabled>
+        <parallelRequests>32</parallelRequests>
+        <maxSendKbps>0</maxSendKbps>
+        <rescanIntervalS>60</rescanIntervalS>
+        <reconnectionIntervalS>60</reconnectionIntervalS>
+        <maxChangeKbps>1000</maxChangeKbps>
+        <startBrowser>false</startBrowser>
+    </options>
+</configuration>
+```
+
+You can see the ID:s for all three nodes, with descriptive names, and the `readOnly` attribute having been changed to `true`. All addresses are set to `dynamic` so the nodes will find each other by discovery. This works well regardless of where the laptop happens to be, network wise. If it's out roaming it won't be able to connect to the home server behind NAT (I haven't bothered to set up a port forward), however it will sync with the offsite server which will pass on the changes.
+
+Another interesting aspect of this config is that the repository directory is set to it's default of `~/Sync` even though that's not actually where I keep the files in question. Instead, that folder just contains two symlinks:
+
+```
+$ ls -l Sync/
+total 16
+lrwxr-xr-x  1 jb  staff  12 Mar 13 21:55 Documents@ -> ../Documents
+lrwxr-xr-x  1 jb  staff  12 Jan 31 19:54 Lightroom@ -> ../Lightroom
+```
