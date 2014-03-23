@@ -66,6 +66,7 @@ ARMv7 |    -       Untested      -          -         -
 ("Yes" - I build and test on this; "Untested" - It compiles, I guess it ought to work.)
 
 [1] - There are issues with the Go runtime on Solaris, causing segfaults.
+
 [2] - Unknown breakage. Issue #94 and issue #95.
 
 # Further Reading
