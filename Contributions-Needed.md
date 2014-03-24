@@ -8,4 +8,4 @@ Any and all contributions are welcome. These are just some notes on areas where 
 
 * Make the [web site](http://syncthing.net) nicer.
 
-* Make Windows a first class citizen. As it is things are slightly broken, mostly just due to lack of testing and TLC. (issues [#94](/calmh/syncthing/issues/94), [#95](/calmh/syncthing/issues/95)
+* Make Windows a first class citizen. As it is things are slightly broken, mostly just due to lack of testing and TLC. (issues [#94](/calmh/syncthing/issues/94), [#95](/calmh/syncthing/issues/95))
