@@ -1,6 +1,6 @@
-Any and all contributions are welcome. These are just some notes on areas where I know work is necessary and I haven't gotten there myself. Some are probably larger chunks of work than others...
+Any and all contributions are welcome. These are just some notes on areas where I know work is necessary and I haven't gotten there myself. Some are probably larger chunks of work than others. Some have open issues describing the need or bug, others don't. For those that don't, it might be a good idea to open an issue to announce that you're working on it and to collect any relevant discussion.
 
-* Improve the GUI. It could use some sprucing up graphically as well as reorganization and rethinking with actual UX in mind.
+* Improve the GUI. It could use some sprucing up graphically as well as reorganization and rethinking with actual UX in mind. (issues #87, #89, #90, #95)
 
 * Standardize and clean up the local discovery protocol. This should probably use mDNS / DNS-SD.
 
