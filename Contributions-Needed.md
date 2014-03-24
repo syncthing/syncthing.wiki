@@ -4,7 +4,7 @@ Any and all contributions are welcome. These are just some notes on areas where 
 
 * Standardize and clean up the local discovery protocol. This should probably use mDNS / DNS-SD.
 
-* Implement NAT port mapping / UPnP. Something that "just works" together with global discovery to get nodes talking to each other.
+* Implement NAT port mapping / UPnP. Something that "just works" together with global discovery to get nodes talking to each other. (issue [#79](/calmh/syncthing/issues/79))
 
 * Make the [web site](http://syncthing.net) nicer.
 
