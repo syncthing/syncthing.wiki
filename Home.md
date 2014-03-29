@@ -2,7 +2,7 @@ Welcome to the syncthing wiki!
 
 Your first stop should probably be the [[Getting Started]] guide.
 
-If you want to start hacking, you should probably read about [[Building]] syncthing. Take a look at the [[Needed Contributions]] page to get ideas for areas to work on.
+If you want to start hacking, you should probably read about [[Building]] syncthing. Take a look at the [[Contributions Needed]] page to get ideas for areas to work on.
 
 # Features
 
