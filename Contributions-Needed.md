@@ -9,5 +9,3 @@ Any and all contributions are welcome. These are just some notes on areas where 
 * Implement NAT port mapping / UPnP. Something that "just works" together with global discovery to get nodes talking to each other. (issue [#79](/calmh/syncthing/issues/79))
 
 * Make the [web site](http://syncthing.net) nicer.
-
-* Make Windows a first class citizen. As it is things are slightly broken, mostly just due to lack of testing and TLC. (issues [#94](/calmh/syncthing/issues/94), [#95](/calmh/syncthing/issues/95))
