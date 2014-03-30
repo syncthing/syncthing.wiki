@@ -2,7 +2,7 @@ Any and all contributions are welcome. These are just some notes on areas where 
 
 * Vet the [protocol spec](https://github.com/calmh/syncthing/blob/master/protocol/PROTOCOL.md). This is the single most important artefact in the project and it's *essential* that it makes sense and is ambiguous. More eyes are always welcome.
 
-* Improve the GUI. It could use some sprucing up graphically as well as reorganization and rethinking with actual UX in mind. (issues [#87](/calmh/syncthing/issues/87), [#89](/calmh/syncthing/issues/89), [#90](/calmh/syncthing/issues/90), [#95](/calmh/syncthing/issues/95))
+* Improve the GUI. It could use some sprucing up graphically as well as reorganization and rethinking with actual UX in mind. (issues [#87](/calmh/syncthing/issues/87), [#89](/calmh/syncthing/issues/89), [#90](/calmh/syncthing/issues/90))
 
 * Standardize and clean up the local discovery protocol. This should probably use mDNS / DNS-SD.
 
