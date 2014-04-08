@@ -1,6 +1,6 @@
 Welcome to the syncthing wiki!
 
-Your first stop should probably be the [[Getting Started]] guide.
+Your first stop should probably be the [[Getting Started]] guide. See the [[Release Schedule]] about when to expect new versions. Look at the [[Case Study]] for an overview of how syncthing can be used.
 
 If you want to start hacking, you should probably read about [[Building]] syncthing. Take a look at the [[Contributions Needed]] page to get ideas for areas to work on.
 
