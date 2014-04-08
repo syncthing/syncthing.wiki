@@ -1,0 +1,17 @@
+# Structure
+
+Syncthing follows the (Semantic Versioning)[http://semver.org/] scheme of versioning. Each release has a three part version number: /major/./minor/./patch/.
+
+A new /major/ version is released when there are incompatible API or protocol changes, a new /minor/ version is released when there are new features but compatibility with older releases is retained, and a new /patch/ version is released when there are bug fixes (compatibility with older releases always retained).
+
+# Patch Releases
+
+A new patch release is made each sunday, if there have been changes committed since the last release. Serious bugs, such as would crash the client or corrupt data, cause an immediate (out of schedule) patch release.
+
+# Minor Releases
+
+Minor releases are made when new functionality is ready for release. This happen approximately once every few weeks, with the pace slowing as the 1.0 release nears.
+
+# Major Releases
+
+A new major release is a rare event. At the time of writing this has not yet happened and is foreseen to happen only once in the foreseeable future - the 1.0 release.
