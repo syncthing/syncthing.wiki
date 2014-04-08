@@ -4,6 +4,8 @@ Syncthing follows the [Semantic Versioning](http://semver.org/) scheme of versio
 
 A new *major* version is released when there are incompatible API or protocol changes, a new *minor* version is released when there are new features but compatibility with older releases is retained, and a new *patch* version is released when there are bug fixes (compatibility with older releases always retained).
 
+While still in pre-release mode, i.e. versions 0.*x*, breaking changes are made in minor releases rather that major.
+
 # Patch Releases
 
 A new patch release is made each sunday, if there have been changes committed since the last release. Serious bugs, such as would crash the client or corrupt data, cause an immediate (out of schedule) patch release.
