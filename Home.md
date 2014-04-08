@@ -32,6 +32,8 @@ The following features are _currently implemented and working_:
 
  * HTTP GUI.
 
+ * Syncing multiple directories from the same syncthing instance.
+
 The following features are _not yet implemented but planned_:
 
  * Change detection by listening to file system notifications instead of
@@ -39,8 +41,6 @@ The following features are _not yet implemented but planned_:
 
 The following features are _not implemented but may be implemented_ in
 the future:
-
- * Syncing multiple directories from the same syncthing instance.
 
  * Automatic NAT handling via UPNP.
 
