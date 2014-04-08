@@ -1,6 +1,6 @@
 # Structure
 
-Syncthing follows the (Semantic Versioning)[http://semver.org/] scheme of versioning. Each release has a three part version number: *major*.*minor*.*patch*.
+Syncthing follows the [Semantic Versioning](http://semver.org/) scheme of versioning. Each release has a three part version number: *major*.*minor*.*patch*.
 
 A new *major* version is released when there are incompatible API or protocol changes, a new *minor* version is released when there are new features but compatibility with older releases is retained, and a new *patch* version is released when there are bug fixes (compatibility with older releases always retained).
 
