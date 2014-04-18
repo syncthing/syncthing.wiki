@@ -34,6 +34,8 @@ The following features are _currently implemented and working_:
 
  * Syncing multiple directories from the same syncthing instance.
 
+ * Automatic NAT port mapping via UPnP.
+
 The following features are _not yet implemented but planned_:
 
  * Change detection by listening to file system notifications instead of
@@ -42,11 +44,9 @@ The following features are _not yet implemented but planned_:
 The following features are _not implemented but may be implemented_ in
 the future:
 
- * Automatic NAT handling via UPNP.
-
  * Conflict resolution. Currently whichever file has the newest
-   modification time "wins". The correct behavior in the face of
-   conflicts is open for discussion.
+   version stamp. The correct behavior in the face of conflicts is
+   open for discussion.
 
 [discover.go]: https://github.com/calmh/syncthing/blob/master/discover/discover.go
 [issues]: https://github.com/calmh/syncthing/issues
