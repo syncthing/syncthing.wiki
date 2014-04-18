@@ -54,8 +54,8 @@ the future:
 ```
       | Mac OS X    Linux     FreeBSD    Solaris   Windows
       |----------------------------------------------------
- i386 | Untested   Untested   Untested      -      Broken[2]
-AMD64 |   Yes        Yes      Untested  Broken[1]  Broken[2]
+ i386 | Untested   Untested   Untested      -        Yes
+AMD64 |   Yes        Yes      Untested  Broken[1]    Yes
 ARMv5 |    -       Untested      -          -         -
 ARMv6 |    -       Untested      -          -         -
 ARMv7 |    -       Untested      -          -         -
@@ -64,8 +64,6 @@ ARMv7 |    -       Untested      -          -         -
 ("Yes" - I build and test on this; "Untested" - It compiles, I guess it ought to work.)
 
 [1] - There are issues with the Go runtime on Solaris, causing segfaults.
-
-[2] - Unknown breakage. Issue #94 and issue #95.
 
 # Further Reading
 
