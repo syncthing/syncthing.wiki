@@ -36,13 +36,11 @@ The following features are _currently implemented and working_:
 
  * Automatic NAT port mapping via UPnP.
 
-The following features are _not yet implemented but planned_:
+The following features are _not implemented but may be implemented_ in
+the future:
 
  * Change detection by listening to file system notifications instead of
    periodic scanning.
-
-The following features are _not implemented but may be implemented_ in
-the future:
 
  * Conflict resolution. Currently whichever file has the newest
    version stamp. The correct behavior in the face of conflicts is
