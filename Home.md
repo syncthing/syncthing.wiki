@@ -54,7 +54,7 @@ the future:
 ```
       | Mac OS X    Linux     FreeBSD    Solaris   Windows
       |----------------------------------------------------
- i386 | Untested   Untested   Untested      -        Yes
+ i386 | Untested   Untested   Untested      -      Untested
 AMD64 |   Yes        Yes      Untested  Broken[1]    Yes
 ARMv5 |    -       Untested      -          -         -
 ARMv6 |    -       Untested      -          -         -
