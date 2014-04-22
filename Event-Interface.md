@@ -34,7 +34,7 @@ The timeout event is generated to terminate a long polling request after 300 sec
 
 Generated each time a connection to a node has been established.
 
-Extra parameters:
+Parameters:
 
 * `node`: The node ID of the connected node.
 
@@ -42,7 +42,7 @@ Extra parameters:
 
 Generated each time a connection to a node has been terminated.
 
-Extra parameters:
+Parameters:
 
 * `node`: The node ID of the connected node.
 
@@ -50,7 +50,7 @@ Extra parameters:
 
 Generated each time new index information is received from a node.
 
-Extra parameters:
+Parameters:
 
 * `node`: The node ID of the connected node.
 * `repo`: The repository ID the new index updates.
@@ -58,3 +58,34 @@ Extra parameters:
 * `totalBytes`: The number of bytes in all files announced by *any* node (including ourselves) that are of the latest version.
 
 `hasBytes` is the sum of up-to-date files on the node in question, while `totalBytes` is the sum of up-to-date files in the entire cluster. The two are equal if the node is entirely up to date ("in sync"). If `hasBytes` is a lower number than `totalBytes` the node lacks the latest version of some files and is presumably in the process of synchronizing those (or it is read-only). The opposite can't happen.
+
+## PULL_START
+
+Generated when syncthing begins synchronizing a file to a newer version.
+
+Parameters:
+
+* `repo`: The repository ID
+* `file`: The file name
+* `size`: The new file size, in bytes
+* `modified`: The file modification timestamp, in Unix epoch seconds
+* `flags`: The file mode and permission flags, as defined in the BEP protocol spec.
+
+## PULL_COMPLETE
+
+Generated when syncthing finishes synchronizing a file to a newer version.
+
+Parameters:
+
+* `repo`: The repository ID
+* `file`: The file name
+
+## PULL_ERROR
+
+Generated when syncthing failed to synchronize a file to a newer version.
+
+Parameters:
+
+* `repo`: The repository ID
+* `file`: The file name
+* `error`: An error message describing the error
