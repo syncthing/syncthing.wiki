@@ -57,4 +57,4 @@ Extra parameters:
 * `hasBytes`: The number of bytes in all files announced by the node that are of the latest version.
 * `totalBytes`: The number of bytes in all files announced by *any* node (including ourselves) that are of the latest version.
 
-`hasBytes` is the sum of up-to-date files on the node in question, while `totalBytes` is the sum of up-to-date files in the entire cluster. If the node is entirely up to date, the two are equal. If `hasBytes` is a lower number than `totalBytes` the node lacks the latest version of some files and is presumable in the process of synchronizing those (or it is read-only). The reverse can't happen.
+`hasBytes` is the sum of up-to-date files on the node in question, while `totalBytes` is the sum of up-to-date files in the entire cluster. The two are equal if the node is entirely up to date ("in sync"). If `hasBytes` is a lower number than `totalBytes` the node lacks the latest version of some files and is presumably in the process of synchronizing those (or it is read-only). The opposite can't happen.
