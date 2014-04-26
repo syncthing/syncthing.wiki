@@ -2,10 +2,6 @@ Any and all contributions are welcome. These are just some notes on areas where 
 
 * Vet the [protocol spec](https://github.com/calmh/syncthing/blob/master/protocol/PROTOCOL.md). This is the single most important artefact in the project and it's *essential* that it makes sense and is unambiguous. More eyes are always welcome.
 
-* Improve the GUI. It could use some sprucing up graphically as well as reorganization and rethinking with actual UX in mind. (issues [#87](/calmh/syncthing/issues/87), [#89](/calmh/syncthing/issues/89), [#90](/calmh/syncthing/issues/90))
-
-* Standardize and clean up the local discovery protocol. This should probably use mDNS / DNS-SD.
-
-* Implement NAT port mapping / UPnP. Something that "just works" together with global discovery to get nodes talking to each other. (issue [#79](/calmh/syncthing/issues/79))
+* Take a look at the [open issues that I don't plan on fixing myself](https://github.com/calmh/syncthing/issues?labels=wontfix&page=1&state=open). These are all valid points, but something I feel I won't get around to - you maybe could! :)
 
 * Make the [web site](http://syncthing.net) nicer.
