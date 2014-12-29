@@ -3,7 +3,7 @@
 file="$1"
 base="${file%.*}"
 
-pandoc -f markdown_github -t latex -o "$base.pdf" \
+pandoc -f markdown_github-hard_line_breaks -t latex -o "$base.pdf" \
 	--latex-engine xelatex \
 	--template pdf/template.latex \
 	-V geometry:margin=3cm \
