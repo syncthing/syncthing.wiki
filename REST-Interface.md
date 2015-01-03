@@ -252,3 +252,12 @@ Perform an upgrade to the newest released version and restart. Does nothing if t
 ## POST /rest/ignores
 
 Expects a format similar to the output of `GET` call, but only containing the `ignore` field (`patterns` field should be omitted). It takes one parameter, `folder`, and either updates the content of the `.stignore` echoing it back as a response, or returns an error.
+
+## POST /rest/bump
+
+Moves the file to the top of the download queue.
+
+```bash
+curl -X POST http://127.0.0.1:8080/rest/bump?folder=default&file=foo/bar
+```
+Response contains the same output as `GET /rest/need`
