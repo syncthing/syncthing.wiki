@@ -1,70 +1,17 @@
-Welcome to the syncthing wiki!
+[[img/logo-text-256.png|height=64px]]
 
-Your first stop should probably be the [[Getting Started]] guide. See the [[Release Schedule]] about when to expect new versions. Look at the [[Case Study]] for an overview of how syncthing can be used.
+## Documentation
 
-If you want to start hacking, you should probably read about [[Building]] syncthing. Take a look at the [[Contributions Needed]] page to get ideas for areas to work on.
+If you're a new user, [[Getting Started]] is a good place to start. If
+you run into trouble getting devices to connect to each other,
+[[Firewalls and Port Forwards]] explain the networking necessary to get
+it to work.
 
-# Features
+## Contact
 
-> To request features and file bugs, see [the issue tracker][issues].
+* To report bugs or request features, please use the [issue tracker](https://github.com/syncthing/syncthing/issues). Before you do so, make sure you are running the [latest version](https://github.com/syncthing/syncthing/releases/latest), and please do a quick search to see if the issue has already been reported.
 
-The following features are _currently implemented and working_:
+* To get help and support, to discuss scenarios, or just connect with other users and developers you can head over to the [friendly forum](https://discourse.syncthing.net/).
 
- * The formation of a cluster of nodes, certificate authenticated and
-   communicating over TLS over TCP.
+* For a more real time experience, there's also an IRC channel `#syncthing` on Freenode.
 
- * Synchronization of a single directory among the cluster nodes.
-
- * Change detection by periodic scanning of the local repository.
-
- * Static configuration of cluster nodes.
-
- * Automatic discovery of cluster nodes. See [discover.go][discover.go]
-   for the protocol specification. Discovery on the LAN is performed by
-   broadcasts, Internet wide discovery is performed with the assistance
-   of a global server.
-
- * Handling of deleted files. Deletes can be propagated or ignored per
-   client.
-
- * Synchronizing multiple unrelated directory trees by following
-   symlinks directly below the repository level.
-
- * HTTP GUI.
-
- * Syncing multiple directories from the same syncthing instance.
-
- * Automatic NAT port mapping via UPnP.
-
-The following features are _not implemented but may be implemented_ in
-the future:
-
- * Change detection by listening to file system notifications instead of
-   periodic scanning.
-
- * Conflict resolution. Currently whichever file has the newest
-   version stamp. The correct behavior in the face of conflicts is
-   open for discussion.
-
-[discover.go]: https://github.com/calmh/syncthing/blob/master/discover/discover.go
-[issues]: https://github.com/calmh/syncthing/issues
-
-# Supported OS/architectures
-
-```
-      | Mac OS X    Linux     FreeBSD    Solaris   Windows
-      |----------------------------------------------------
- i386 | Untested   Untested   Untested      -      Untested
-AMD64 |   Yes        Yes      Untested  Broken[1]    Yes
-ARMv5 |    -       Untested      -          -         -
-ARMv6 |    -       Untested      -          -         -
-ARMv7 |    -       Untested      -          -         -
-```
-
-("Yes" - I build and test on this; "Untested" - It compiles, I guess it ought to work.)
-
-[1] - There are issues with the Go runtime on Solaris, causing segfaults.
-
-# Further Reading
-
-See the [[Security]] page for the thinking behind the security mechanisms in syncthing.

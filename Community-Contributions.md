@@ -1,0 +1,82 @@
+This page lists integrations, addons and packagings of syncthing created by the community. Like all documentation pages, it's wiki editable so feel free to edit and add your own.
+
+# GUI Wrappers
+
+## Cross-platform
+
+https://github.com/syncthing/syncthing-gtk
+https://github.com/alex2108/syncthing-tray (Tray icon only)
+
+## Android
+
+https://github.com/syncthing/syncthing-android
+
+## Ubuntu
+
+https://github.com/icaruseffect/syncthing-ubuntu-indicator
+
+## Windows
+
+https://github.com/iss0/SyncthingTray
+https://github.com/bloones/SyncThingWin (Windows service helper and tray icon)
+
+## OS-X
+
+https://github.com/m0ppers/syncthing-bar
+
+# Packages and Bundlings
+
+## ArchLinux
+
+https://www.archlinux.org/packages/?q=syncthing
+
+## arkOS
+
+Syncthing is included in arkOS, https://arkos.io/.
+
+## Debian / Ubuntu
+
+PPA: https://launchpad.net/~ytvwld/+archive/ubuntu/syncthing
+Syncthing GTK PPA: https://launchpad.net/~nilarimogard/+archive/ubuntu/webupd8/
+
+## Docker
+
+https://github.com/firecat53/dockerfiles/tree/master/syncthing (runs Syncthing and/or builds the binary from source)
+https://github.com/firecat53/dockerfiles/tree/master/syncthing_discovery (Global announce server in a container)
+
+## Fedora
+
+https://github.com/thunderbirdtr/syncthing_rpm (SRPM, binary packages coming)
+
+## FreeBSD
+
+http://www.freshports.org/net/syncthing/
+
+## OpenSUSE
+
+http://software.opensuse.org/package/syncthing
+
+## Synology NAS
+
+http://cytec.us/spk/    Add url to Package Center in DSM. **(Syno boxes with limited CPU & memory resources may struggle syncing large repos.)
+
+# Integrations
+
+## REST API Bindings
+
+* Ruby: https://github.com/retgoat/syncthing-ruby
+
+## Ports
+
+* Swift: https://github.com/dapperstout/pulse-swift
+* Java: https://github.com/dapperstout/pulse-java
+* PHP: https://github.com/cebe/pulse-php-discover (Only Discovery so far)
+
+## Configuration management
+
+* Saltstack: https://bitbucket.org/StartledPhoenix/saltstack-syncthing
+* Command line interface: https://github.com/syncthing/syncthing-cli
+
+# Other
+
+[Pulse](http://ind.ie/pulse/) is a rebranding / fork of syncthing.
