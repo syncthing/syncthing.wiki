@@ -44,7 +44,7 @@ For Syncthing to be able to synchronize files with another device, it must be to
 
 Two devices will *only* connect and talk to each other if they both know about the others' device ID. Since the configuration must be mutual for a connection to happen, device IDs don't need to be kept secret.
 
-To get your two devices to talk to each other, click "Add Device" at the bottom right on both, and enter the device ID of the other side. You should also select the folder(s) that you want to share with this device. The device name is optional, but you can set it to something that makes sense for your you to remember what device this is.
+To get your two devices to talk to each other, click "Add Device" at the bottom right on both, and enter the device ID of the other side. You should also select the folder(s) that you want to share with this device. The device name is optional, but you can set it to something that makes sense for you to remember what device this is.
 
 [[img/gs2.png]]
 
@@ -56,7 +56,7 @@ Syncthing needs to be restarted for some configuration changes, like sharing fol
 
 [[img/gs4.png]]
 
-... then come back up and after a while (up to a minute) connect to the other device. Remember though that you need to do the above process on both devices, and only once you've done this on both witll they be able to connect.
+... then come back up and after a while (up to a minute) connect to the other device. Remember though that you need to do the above process on both devices, and only once you've done this on both they will be able to connect.
 
 [[img/gs5.png]]
 
