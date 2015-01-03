@@ -2,12 +2,12 @@
 
 ## Documentation
 
-If you're a new user, [[Getting Started]] is a good place to start. If
+As a new user, [[Getting Started]] is a good place to start. If
 you run into trouble getting devices to connect to each other,
 [[Firewalls and Port Forwards]] explain the networking necessary to get
 it to work.
 
-If you're a developer looking to get started with a contribution, see [[Building]], [[Debugging]] and the [contribution guidelines](https://github.com/syncthing/syncthing/blob/master/CONTRIBUTING.md).
+As a developer looking to get started with a contribution, see [[Building]], [[Debugging]] and the [contribution guidelines](https://github.com/syncthing/syncthing/blob/master/CONTRIBUTING.md).
 
 ## Contact
 
