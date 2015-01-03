@@ -5,6 +5,7 @@ This page lists integrations, addons and packagings of syncthing created by the 
 ## Cross-platform
 
 https://github.com/syncthing/syncthing-gtk
+
 https://github.com/alex2108/syncthing-tray (Tray icon only)
 
 ## Android
@@ -18,6 +19,7 @@ https://github.com/icaruseffect/syncthing-ubuntu-indicator
 ## Windows
 
 https://github.com/iss0/SyncthingTray
+
 https://github.com/bloones/SyncThingWin (Windows service helper and tray icon)
 
 ## OS-X
@@ -37,11 +39,13 @@ Syncthing is included in arkOS, https://arkos.io/.
 ## Debian / Ubuntu
 
 PPA: https://launchpad.net/~ytvwld/+archive/ubuntu/syncthing
+
 Syncthing GTK PPA: https://launchpad.net/~nilarimogard/+archive/ubuntu/webupd8/
 
 ## Docker
 
 https://github.com/firecat53/dockerfiles/tree/master/syncthing (runs Syncthing and/or builds the binary from source)
+
 https://github.com/firecat53/dockerfiles/tree/master/syncthing_discovery (Global announce server in a container)
 
 ## Fedora
