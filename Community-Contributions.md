@@ -22,7 +22,7 @@ https://github.com/iss0/SyncthingTray
 
 https://github.com/bloones/SyncThingWin (Windows service helper and tray icon)
 
-## OS-X
+## OS X
 
 https://github.com/m0ppers/syncthing-bar
 
