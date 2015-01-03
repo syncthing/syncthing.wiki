@@ -54,7 +54,7 @@ $ curl -s http://localhost:8080/rest/model?folder=lightroom | jsonpp
 
 Returns the list of current connections and some metadata associated with the connection/peer.
 
-```
+```bash
 $ curl -s http://localhost:8080/rest/connections | jsonpp
 {
   "LGFPDIT7SKNNJVJZA4FC7QNCRKCE753K72BW5QD2FOZ7FRFEP57Q": {
@@ -71,7 +71,7 @@ $ curl -s http://localhost:8080/rest/connections | jsonpp
 
 Returns the completion percentage (0 to 100) for a given device and folder. Takes `device` and `folder` parameters.
 
-```
+```bash
 $ curl -s 'http://localhost:8080/rest/completion?device=ZJCXQL7-M3NP4IC-4KQ7WFU-3NANYUX-AD74QRL-Q5LJ7BH-72KYZHK-GHTAOAK&folder=lightroom' | json
 {
   "completion": 0
@@ -163,7 +163,7 @@ $ curl -s http://localhost:8080/rest/deviceid?id=p56ioi7m--zjnu2iq-gdr-eydm-2mgt
 
 Checks for a possible upgrade and returns an object describing the newest version and upgrade possibility.
 
-```json
+```bash
 $ curl -s http://localhost:8080/rest/upgrade | json
 {
   "latest": "v0.9.17",
@@ -176,7 +176,7 @@ $ curl -s http://localhost:8080/rest/upgrade | json
 
 Takes one parameter, `folder`, and returns the content of the `.stignore` as the `ignore` field. A second field, `patterns`, provides a compiled version of all included ignore patterns in the form of regular expressions. Excluded items in the `patterns` field have a nonstandard `(?exclude)` marker in front of the regular expression.
 
-```json
+```bash
 $ curl -s http://localhost:8080/rest/ignores?folder=default | json_pp
 {
    "ignore" : [
@@ -194,6 +194,46 @@ $ curl -s http://localhost:8080/rest/ignores?folder=default | json_pp
     "(?exclude)(?i)^importantFile$",
     "(?exclude)(?i)^.*/importantFile$"
   ]
+}
+```
+
+## GET /rest/need
+
+Takes one parameter, `folder`, and returns lists of files which are needed by this device in order for it to become in sync. 
+
+```bash
+$ curl -s http://localhost:8080/rest/need?folder=default | json_pp
+{
+   # Files currently being downloaded
+   "progress": [
+      {
+         "Name": "file1",
+         "Flags": 0,
+         "Modified": 123123,
+         "Version": 100,
+         "LocalVersion": 99,
+         "NumBlocks": 999,
+         "Size": 130940928
+      },
+      {
+         "Name": "file2",
+         "Flags": 0,
+         "Modified": 123123,
+         "Version": 100,
+         "LocalVersion": 99,
+         "NumBlocks": 999,
+         "Size": 130940928
+      }
+   ],
+   # Files queued to be downloaded next (as per array order)
+   "queued": [
+      ...   
+   ],
+   # Files to be downloaded after all queued files will be downloaded. 
+   # This happens when we start downloading files, and new files get added while we are downloading.
+   "rest": [
+      ...
+   ]
 }
 ```
 
