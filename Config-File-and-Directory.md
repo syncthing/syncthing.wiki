@@ -1,7 +1,7 @@
 Syncthing uses a single directory to store configuration, crypto keys and index caches. The location defaults to `~/.config/syncthing` (Unixes), `%AppData%/Syncthing` (Windows) or `~/Library/Application Support/Syncthing` (Mac) but is also settable at runtime using the `-home` flag. In this directory you'll generally see something like the following files:
 
-* `cert.pem`: The node's RSA public key, named "cert" for legacy reasons.
-* `key.pem`: The node's RSA private key. This needs to be protected.
+* `cert.pem`: The device's RSA public key, named "cert" for legacy reasons.
+* `key.pem`: The device's RSA private key. This needs to be protected.
 * `config.xml`: The configuration file, in XML format.
 * `https-cert.pem` and `https-key.pem`: The certificate and key for HTTPS GUI connections.
 * `index/`: A directory holding the database with metadata and hashes of the files currently on disk and available from peers.
@@ -13,12 +13,12 @@ The following is an example default configuration file:
 
 ```xml
 <configuration version="2">
-    <repository id="default" directory="/Users/jb/Sync" ro="false" ignorePerms="false">
-        <node id="GXN5ECCWTA2B7EB5FXYL5OWGOADX5EF5VNJAQSIBAY6XHJ24BNOA"></node>
-    </repository>
-    <node id="GXN5ECCWTA2B7EB5FXYL5OWGOADX5EF5VNJAQSIBAY6XHJ24BNOA" name="jborg-mbp">
+    <folder id="default" directory="/Users/jb/Sync" ro="false" ignorePerms="false">
+        <device id="GXN5ECCWTA2B7EB5FXYL5OWGOADX5EF5VNJAQSIBAY6XHJ24BNOA"></device>
+    </folder>
+    <device id="GXN5ECCWTA2B7EB5FXYL5OWGOADX5EF5VNJAQSIBAY6XHJ24BNOA" name="jborg-mbp">
         <address>dynamic</address>
-    </node>
+    </device>
     <gui enabled="true" tls="true">
         <address>127.0.0.1:54096</address>
         <user>jb</user>
@@ -52,31 +52,31 @@ The root element.
 
 * `version`: The config version. `2` is current.
 
-## repository
+## folder
 
-One or more `repository` elements must be present in the file. Each element describes one repository.
+One or more `folder` elements must be present in the file. Each element describes one folder.
 
-Within the `repository` element one or more `node` element should be present. These must contain the `id` attribute and nothing else. Mentioned nodes are those that will be sharing the repository in question. Each mentioned node must have a separate `node` element later in the file. It is customary that the local node ID is included in all repositories. Syncthing will currently add this automatically if it is not present in the configuration file.
+Within the `folder` element one or more `device` element should be present. These must contain the `id` attribute and nothing else. Mentioned devices are those that will be sharing the folder in question. Each mentioned device must have a separate `device` element later in the file. It is customary that the local device ID is included in all repositories. Syncthing will currently add this automatically if it is not present in the configuration file.
 
 ### Attributes
 
-* `id`: The repository ID, must be unique. (mandatory)
-* `directory`: The directory where the repository is stored on this node; not sent to other nodes. (mandatory)
-* `ro`: True if the repository is read only (will not be modified by syncthing) on this node. (optional, defaults to `false`)
-* `ignorePerms`: True if the repository should [ignore permissions](http://discourse.syncthing.net/t/v0-8-10-ignore-permissions/263).
+* `id`: The folder ID, must be unique. (mandatory)
+* `directory`: The directory where the folder is stored on this device; not sent to other devices. (mandatory)
+* `ro`: True if the folder is read only (will not be modified by syncthing) on this device. (optional, defaults to `false`)
+* `ignorePerms`: True if the folder should [ignore permissions](http://discourse.syncthing.net/t/v0-8-10-ignore-permissions/263).
 
 ### Children
 
-* One or mode `node` elements.
+* One or mode `device` elements.
 
-## node
+## device
 
-One or more `node` elements must be present in the file. Each element describes a node participating in the cluster. It is customary to include a `node` element for the local node; syncthing will currently add one if it is not present.
+One or more `device` elements must be present in the file. Each element describes a device participating in the cluster. It is customary to include a `device` element for the local device; syncthing will currently add one if it is not present.
 
 ### Attributes
 
-* `id`: The node ID. This must be written in canonical form, that is without any spaces or dashes. (mandatory)
-* `name`: A friendly name for the node. (optional)
+* `id`: The device ID. This must be written in canonical form, that is without any spaces or dashes. (mandatory)
+* `name`: A friendly name for the device. (optional)
 
 ### Children
 
@@ -84,7 +84,7 @@ One or more `node` elements must be present in the file. Each element describes 
 
 ## address
 
-The address section is only valid inside of `node` elements. It contains a single address, on one of the following forms:
+The address section is only valid inside of `device` elements. It contains a single address, on one of the following forms:
 
 * IPv4 addresses, IPv6 addresses within brackets, or DNS names, all optionally followed by a port number.
 * `dynamic`: The address will be resolved using discovery.
@@ -122,7 +122,7 @@ There must be exactly one `options` element. It contains the following configura
 
 * `rescanIntervalS`: The number of seconds to wait between each scan for modification of the local repositories. (default `60`)
 
-* `reconnectionIntervalS`: The number of seconds to wait between each attempt to connect to currently unconnected nodes. (default `60`)
+* `reconnectionIntervalS`: The number of seconds to wait between each attempt to connect to currently unconnected devices. (default `60`)
 
 * `maxChangeKbps`: The maximum rate of change allowed for a single file. When this rate is exceeded, further changes to the file are not announced, until the rate is reduced below the limit. (default `10000`)
 
