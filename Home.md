@@ -7,6 +7,8 @@ you run into trouble getting devices to connect to each other,
 [[Firewalls and Port Forwards]] explain the networking necessary to get
 it to work.
 
+If you're a developer looking to get started with a contribution, see [[Building]], [[Debugging]] and the [contribution guidelines](https://github.com/syncthing/syncthing/blob/master/CONTRIBUTING.md).
+
 ## Contact
 
 * To report bugs or request features, please use the [issue tracker](https://github.com/syncthing/syncthing/issues). Before you do so, make sure you are running the [latest version](https://github.com/syncthing/syncthing/releases/latest), and please do a quick search to see if the issue has already been reported.
@@ -14,4 +16,3 @@ it to work.
 * To get help and support, to discuss scenarios, or just connect with other users and developers you can head over to the [friendly forum](https://discourse.syncthing.net/).
 
 * For a more real time experience, there's also an IRC channel `#syncthing` on Freenode.
-
