@@ -1,8 +1,8 @@
-Every node is identified by a node ID. The node ID is used for address resolution, authentication and authorization. The term "node ID" could interchangably have been "key ID" since the node ID is a direct properties of the public key in use.
+Every device is identified by a device ID. The device ID is used for address resolution, authentication and authorization. The term "device ID" could interchangably have been "key ID" since the device ID is a direct properties of the public key in use.
 
 # Keys
 
-To understand node IDs we need to look at the underlying mechanisms. At first startup, syncthing will create an public/private key pair.
+To understand device IDs we need to look at the underlying mechanisms. At first startup, syncthing will create an public/private key pair.
 
 Currently this is a 3072 bit RSA key. The keys are saved in the form of the private key (`key.pem`) and a self signed certificate (`cert.pem`). The self signing part doesn't actually add any security or functionality as far as syncthing is concerned but it enables the use of the keys in a standard TLS exchange.
 
@@ -48,32 +48,32 @@ We can see here that the certificate is little more than a container for the pub
 
 An advanced user could replace the `key.pem` and `cert.pem` files with a keypair generated directly by the `openssl` utility or other mechanism.
 
-# Node IDs
+# Device IDs
 
-To form a node ID the SHA-256 hash of the certificate data in DER form is calculated. This means the hash covers all information under the `Certificate:` section above.
+To form a device ID the SHA-256 hash of the certificate data in DER form is calculated. This means the hash covers all information under the `Certificate:` section above.
 
-The hashing results in a 256 bit hash, which we encode using base32. Base32 encodes five bits per character, so we need 256 / 5 = 51.2 characters to encode the node ID. This becomes 52 characters in practice, but 52 characters of base32 would decode to 260 bits which is not an whole number of bytes. The base32 encoding adds padding to 280 bits (the next multiple of both 5 and 8 bits) so the resulting ID looks something like
+The hashing results in a 256 bit hash, which we encode using base32. Base32 encodes five bits per character, so we need 256 / 5 = 51.2 characters to encode the device ID. This becomes 52 characters in practice, but 52 characters of base32 would decode to 260 bits which is not an whole number of bytes. The base32 encoding adds padding to 280 bits (the next multiple of both 5 and 8 bits) so the resulting ID looks something like
 `MFZWI3DBONSGYYLTMRWGC43ENRQXGZDMMFZWI3DBONSGYYLTMRWA====`.
 
-The padding (`====`) is stripped away, the node ID split in four groups, and [check digits](https://discourse.syncthing.net/t/v0-9-0-new-node-id-format/478) are added for each group. For presentation purposes the node ID is grouped with dashes, resulting in the final value: `MFZWI3D-BONSGYC-YLTMRWG-C43ENR5-QXGZDMM-FZWI3DP-BONSGYY-LTMRWAD`.
+The padding (`====`) is stripped away, the device ID split in four groups, and [check digits](https://discourse.syncthing.net/t/v0-9-0-new-device-id-format/478) are added for each group. For presentation purposes the device ID is grouped with dashes, resulting in the final value: `MFZWI3D-BONSGYC-YLTMRWG-C43ENR5-QXGZDMM-FZWI3DP-BONSGYY-LTMRWAD`.
 
 # Connection Establishment
 
-So now we know what node IDs are, here's how they are used in syncthing. When you add a node ID to the syncthing configuration, syncthing will attempt to connect to that node. The first thing we need to do is figure out the IP and port to connect to. There's three possibilities here;
+So now we know what device IDs are, here's how they are used in syncthing. When you add a device ID to the syncthing configuration, syncthing will attempt to connect to that device. The first thing we need to do is figure out the IP and port to connect to. There's three possibilities here;
 
  * The IP and port can be set statically in the configuration. The IP can equally well be a hostname, so if you have a static IP or a dynamic DNS setup this might be a good option.
 
- * Using local discovery, if enabled. Every syncthing instance on a LAN periodically broadcasts information about itself (node ID, address, port number). If we've seen one of these broadcasts for a given node ID that's where we try to connect.
+ * Using local discovery, if enabled. Every syncthing instance on a LAN periodically broadcasts information about itself (device ID, address, port number). If we've seen one of these broadcasts for a given device ID that's where we try to connect.
 
- * Using global discovery, if enabled. Every syncthing instance announces itself to the global discovery service (node ID and external port number - the internal address is not announced to the global server). If we don't have a static address and haven't seen any local announcements the global discovery server will be queried for an address.
+ * Using global discovery, if enabled. Every syncthing instance announces itself to the global discovery service (device ID and external port number - the internal address is not announced to the global server). If we don't have a static address and haven't seen any local announcements the global discovery server will be queried for an address.
 
-Once we have and address and port a TCP connection is established and a TLS handshake performed. As part of the handshake both nodes present their certificates. Once the handshake has completed and the peer certificiate is known, the following steps are performed.
+Once we have and address and port a TCP connection is established and a TLS handshake performed. As part of the handshake both devices present their certificates. Once the handshake has completed and the peer certificiate is known, the following steps are performed.
 
- 1. Calculate the remote node ID by using the process above on the received certificate.
+ 1. Calculate the remote device ID by using the process above on the received certificate.
 
- 2. Weed out a few possible misconfigurations - i.e. if the node ID is that of the local node or of a node we already have an active connection to. Drop the connection in these cases.
+ 2. Weed out a few possible misconfigurations - i.e. if the device ID is that of the local device or of a device we already have an active connection to. Drop the connection in these cases.
 
- 3. Verify the remote node ID against the configuration. If it is not a node ID we are expecting to talk to, drop the connection.
+ 3. Verify the remote device ID against the configuration. If it is not a device ID we are expecting to talk to, drop the connection.
 
  4. Verify the certificate `CommonName` against the configuration. By default, we expect it to be `syncthing`, but when using custom certificates this can be changed.
 
@@ -103,28 +103,28 @@ As far as I know, these are the issues or potential issues with the above mechan
 
 ## Discovery Spoofing
 
-Currently, neither the local nor global discovery mechanism is protected by crypto. This means that any node can in theory announce itself for any node ID and potentially receive connections for that node.
+Currently, neither the local nor global discovery mechanism is protected by crypto. This means that any device can in theory announce itself for any device ID and potentially receive connections for that device.
 
-This could be a denial of service attack (we can't find the real node for a given node ID, so can't connect to it and sync). It could also be an intelligence gathering attack; if I spoof a given ID, I can see which nodes try to connect to it.
+This could be a denial of service attack (we can't find the real device for a given device ID, so can't connect to it and sync). It could also be an intelligence gathering attack; if I spoof a given ID, I can see which devices try to connect to it.
 
 It could be mitigated in several ways;
 
- * Announcements could be signed by the node private key. This requires already having the public key to verify.
+ * Announcements could be signed by the device private key. This requires already having the public key to verify.
 
- * Announcements to the global announce server could be done using TLS, so the server calculates the node ID based on the certificate instead of trusting to the node to tell the truth.
+ * Announcements to the global announce server could be done using TLS, so the server calculates the device ID based on the certificate instead of trusting to the device to tell the truth.
 
- * The user could statically configure IP or hostname for the nodes.
+ * The user could statically configure IP or hostname for the devices.
 
  * The user could run a trusted global server.
 
 It's something we might want to look at at some point, but not a huge problem as I see it.
 
-## Long Node IDs are Painful
+## Long Device IDs are Painful
 
 It's a mouthful to read over the phone, annoying to type into an SMS or even into a computer. And it needs to be done twice, once for each side.
 
 This isn't a vulnerability as such, but a user experience problem. There are various possible solutions;
 
- * Use shorter node IDs with verification based on the full ID ("You entered MFZWI3; I found and connected to a node with the ID MFZWI3-DBONSG-YYLTMR-WGC43E-NRQXGZ-DMMFZW-I3DBON-SGYYLT-MRWA, please confirm that this is correct.").
+ * Use shorter device IDs with verification based on the full ID ("You entered MFZWI3; I found and connected to a device with the ID MFZWI3-DBONSG-YYLTMR-WGC43E-NRQXGZ-DMMFZW-I3DBON-SGYYLT-MRWA, please confirm that this is correct.").
 
- * Use shorter node IDs with an out of band authentication, a la Bluetooth pairing. You enter a one time PIN into syncthing and give that PIN plus a short node ID to another user. On initial connect, both sides verify that the other knows the correct PIN before accepting the connection.
+ * Use shorter device IDs with an out of band authentication, a la Bluetooth pairing. You enter a one time PIN into syncthing and give that PIN plus a short device ID to another user. On initial connect, both sides verify that the other knows the correct PIN before accepting the connection.
