@@ -7,13 +7,17 @@ the GUI from the same machine. Change the `GUI listen address` through
 the web UI from `127.0.0.1:8080` to `0.0.0.0:8080` or change the 
 config.xml:
 
-``` <gui enabled="true" tls="false">
-<address>127.0.0.1:8080</address> ```
+```xml
+<gui enabled="true" tls="false">
+  <address>127.0.0.1:8080</address>
+```
 
 to
 
-``` <gui enabled="true" tls="false">
-<address>0.0.0.0:8080</address> ```
+```xml
+<gui enabled="true" tls="false">
+  <address>0.0.0.0:8080</address>
+```
 
 Then the GUI is accessable from everywhere. You should most likely set a
 password and enable HTTPS now. You can do this from inside the GUI.
