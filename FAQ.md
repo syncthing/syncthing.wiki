@@ -1,12 +1,5 @@
 # Setup & Usage
 
-## How can I exclude files with brackets (`[]`) in the name?
-
-The patterns in .stignore are glob patterns, where brackets are used to
-denote character ranges. That is, the pattern q[abc]x will match the
-files qax, qbx and qcx. To match an actual file called q[abc]x the
-pattern needs to quote the brackets, like so: q\\[abc\\]x.
-
 ## How do I access the web GUI from another computer?
 
 The default listening address is 127.0.0.1:8080, so you can only access
@@ -28,12 +21,26 @@ password and enable HTTPS now. You can do this from inside the GUI.
 You can also leave the GUI settings at default and use and ssh port
 forward to access it.
 
-## Why is the setup more complicated than BTSync?
+## What things are synced?
 
-Security over convenience. In Syncthing you have to setup both sides to
-connect two nodes. An attacker can't do much with a stolen node ID,
-because you have to add the node on the other side too. You have better
-control where your files are transferred.
+The following is *always* synchronized;
+
+* File Contents File Modification Times
+
+The following is synchronized or not, depending;
+
+* File Permissions (When supported by file system. On Windows, only the read only bit is synchronized)
+* Symbolic Links (When supported by the OS. On Windows Vista and up, requires administrator privileges)
+
+The following is *not* synchronized;
+
+* File or Directory Owners and Groups (not preserved) 
+* Directory Modification Times (not preserved) 
+* Symbolic Links (ignored) 
+* Hard Links (followed, not preserved) 
+* Extended Attributes, Resource Forks (not preserved) 
+* Windows, POSIX or NFS ACL:s (not preserved) 
+* Devices, FIFOs, and Other Specials (ignored)
 
 ## Should I keep my device IDs secret?
 
@@ -66,26 +73,19 @@ Hashing, compression and encryption cost CPU time.
 This is by design. One process manages to the other, to capture panic
 logs and manage restarts.
 
-## What things are synced?
+## How can I exclude files with brackets (`[]`) in the name?
 
-The following is *always* synchronized;
+The patterns in .stignore are glob patterns, where brackets are used to
+denote character ranges. That is, the pattern q[abc]x will match the
+files qax, qbx and qcx. To match an actual file called q[abc]x the
+pattern needs to quote the brackets, like so: q\\[abc\\]x.
 
-* File Contents File Modification Times
+## Why is the setup more complicated than BTSync?
 
-The following is synchronized or not, depending;
-
-* File Permissions (When supported by file system. On Windows, only the read only bit is synchronized)
-* Symbolic Links (When supported by the OS. On Windows Vista and up, requires administrator privileges)
-
-The following is *not* synchronized;
-
-* File or Directory Owners and Groups (not preserved) 
-* Directory Modification Times (not preserved) 
-* Symbolic Links (ignored) 
-* Hard Links (followed, not preserved) 
-* Extended Attributes, Resource Forks (not preserved) 
-* Windows, POSIX or NFS ACL:s (not preserved) 
-* Devices, FIFOs, and Other Specials (ignored)
+Security over convenience. In Syncthing you have to setup both sides to
+connect two nodes. An attacker can't do much with a stolen node ID,
+because you have to add the node on the other side too. You have better
+control where your files are transferred.
 
 # Development
 
