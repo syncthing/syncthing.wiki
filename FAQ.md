@@ -1,0 +1,191 @@
+# Setup & Usage
+
+## How can I exclude files with brackets (`[]`) in the name?
+
+The patterns in .stignore are glob patterns, where brackets are used to
+denote character ranges. That is, the pattern q[abc]x will match the
+files qax, qbx and qcx. To match an actual file called q[abc]x the
+pattern needs to quote the brackets, like so: a\[abc\]x.
+
+## How do I access the web GUI from another computer?
+
+The default listening address is 127.0.0.1:8080, so you can only access
+the GUI from the same machine. Change the config.xml:
+
+``` <gui enabled="true" tls="false">
+<address>127.0.0.1:8080</address> ```
+
+to
+
+``` <gui enabled="true" tls="false">
+<address>0.0.0.0:8080</address> ```
+
+Then the GUI is accessable from everywhere. You should most likely set a
+password and enable HTTPS now. You can do this from inside the GUI.
+
+You can also leave the GUI settings at default and use and ssh port
+forward to access it.
+
+## Why is the setup more complicated than BTSync?
+
+Security over convenience. In Syncthing you have to setup both sides to
+connect two nodes. An attacker can't do much with a stolen node ID,
+because you have to add the node on the other side too. You have better
+control where your files are transferred.
+
+## Should I keep my device IDs secret?
+
+No. The IDs are not sensitive. Given a device ID it's possible to find
+the IP address for that node, if global discovery is enabled on it.
+Knowing the device ID doesn't help you actually establish a connection
+to that node or get a list of files, etc.
+
+For a connection to be established, both nodes need to know about the
+other's device ID. It's not possible (in practice) to forge a device ID.
+(To forge a device ID you need to create a TLS certificate with that
+specific SHA-256 hash. If you can do that, you can spoof any TLS
+certificate. The world is your oyster!)
+
+See also [[Device IDs]].
+
+## Why does it use so much CPU?
+
+1. When new or changed files are detected, or syncthing starts for the
+   first time, your files are hashed using SHA-256.
+
+2. Data that is sent over the network is first compressed and then
+   encrypted using AES-128. When receiving data, it must be decrypted
+   and decompressed.
+
+Hashing, compression and encryption cost CPU time.
+
+## Why do I see syncthing twice in task manager?
+
+This is by design. One process manages to the other, to capture panic
+logs and manage restarts.
+
+## What things are synced?
+
+The following is *always* synchronized;
+
+* File Contents File Modification Times
+
+The following is synchronized or not, depending;
+
+* File Permissions. When supported by file system. On Windows, only the
+* read only bit is synchronized.
+
+The following is *not* synchronized;
+
+* File or Directory Owners and Groups (not preserved) Directory
+* Modification Times (not preserved) Symbolic Links (ignored) Hard Links
+* (followed, not preserved) Extended Attributes, Resource Forks (not
+* preserved) Windows, POSIX or NFS ACL:s (not preserved) Devices, FIFOs,
+* and Other Specials (ignored)
+
+# Development
+
+## Why are you being so hard on my pull request?
+
+This isn't actually a frequently asked question as such, but I've
+*thought* it enough times myself when contributing to other projects
+that I think it's worth answering.
+
+The things is, a pull request looks a little bit different depending on
+whether you're on the "contributor" or "maintainer" side. From a
+*contributor* point of view, this is what I might feel when I write and
+submit a pull request:
+
+> I fixed a bug (implemented a new feature) in your project for you!
+
+But here's what I see instead from the *maintainer* point of view:
+
+> I wrote some code. I'd like you to test, support, document and
+> maintain it for me forever!
+
+With that in mind, the maintainer will want to make sure that the code
+is something we feel comfortable taking that responsibility for. That
+means well tested, clear implementation, fits into the overall
+architecture, etc.
+
+But perhaps the existing code doesn't fulfill this to start with; is it
+then fair to expect it from a change in a pull request? For example
+asking for a test, where there is no test before. Well, the existing
+code has some advantage just by being legacy;
+
+ * Perhaps there isn't a test, but we know this code works because it's
+   been running in production for a long time without complaints. Then
+   it's fair to expect tests from code replacing it.
+
+ * Perhaps there isn't a test, and your code fixes a bug with the code.
+   That just highlights that there *should have been* a test to start
+   with, and this is the optimal time to add one.
+
+ * Perhaps how the code works (or what exactly it does) isn't obviously
+   clear to the reviewer. A test will clarify and lock this down, and
+   also prevent us from *inadvertently breaking the code later*.
+
+Another thing that the maintainer might be hard about is whether the
+code actually solves the *entire* problem, or at least enough of it to
+stand on it's own. This will be more relevant to new features than
+bugfixes and includes questions like;
+
+ * Is the feature general enough to be used by other users? If not, do
+   we really need it or can it be implemented as part of something more
+   general?
+
+ * Is the feature completely implemented? That is, if a new feature is
+   added it should be available in the GUI, emit relevant trace
+   information to enable debugging, be correctly saved in the
+   configuration, etc. If components of this are missing, that's work
+   the maintainer will have to do after accepting the pull request.
+
+All in all, a great pull request creates less work for the maintainer,
+not more. If the pull request seems like it would add significantly to
+the maintainer workload, there will probably be some resistance to
+accepting it. ;)
+
+## Why is it written in Go?
+
+Here's a non exhaustive list of the advantages I see in Go. Note that
+these are by no means exclusive to Go - there are other languages that
+are equally good or better each of these things. However, the
+combination is winning.
+
+* The language is modern, small, simple and quite strict. There's a
+  minimalism here that I like - what you see is what you get. Some
+  things that wouldn't even merit a warning in other languages (like
+  unused variables) are errors in Go - your code won't even compile. I
+  like the tidiness this promotes.
+
+* Awesome concurrency. Go's concept of goroutines and channels is
+  simple, beautiful and works well. This is essential for something like
+  syncthing where there's a lot of stuff going on in parallel.
+
+* Simple deployment. Go compiles to a single statically linked binary
+  that you just need to copy to the target system and run. It's trivial
+  to cross compile from one os/architecture into all others supported by
+  the Go compiler.
+
+* Modern standard library, "some batteries included". This includes an
+  HTTP server, a clean (non-OpenSSL) crypto and TLS implementation, JSON
+  and XML serializers, etc.
+
+* Good enough performance. The Go compiler doesn't generate as fast code
+  as the best C or C++ compilers out there, but it's still faster than
+  interpreted languages.
+
+* Tooling and community. Go does things somewhat differently than many
+  other languages and this can be a bit of an acquired taste... But for
+  example the existence and adoption of "go fmt" means there is no
+  discussion about formatting or indenting - there is only one standard.
+  "Go get" simplifies fetching and building, plus results in a
+  standardized repo layout. Etc.
+
+* I think it's a really nifty language to work with.
+
+If you came here by asking "Why didn't you write syncthing in
+$my_favourite_language", the last point above is really all you need. Of
+course you *could* write something like syncthing in Java, C++ or PHP
+for that matter, but I wouldn't want to.
+
