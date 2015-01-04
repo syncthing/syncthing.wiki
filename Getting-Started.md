@@ -6,7 +6,7 @@ The best way to follow this guide is to do the install on both machines and conf
 
 # Installing
 
-Grab the latest release of Syncthing for your operating system at https://github.com/syncthing/syncthing/releases/latest and unpack it. There will be a binary called `syncthing` (or `syncthing.exe` on Windows). Start this in whatever way you are most comfortable with; double clicking should work in any graphical environment, but I'll use the terminal to better illustrate what happens. At first start, syncthing will generate a configuration and some keys and then start the admin GUI in your browser. Something like the following will be printed on the terminal:
+Grab the [latest release](https://github.com/syncthing/syncthing/releases/latest) of Syncthing for your operating system at  and unpack it. There will be a binary called `syncthing` (or `syncthing.exe` on Windows). Start this in whatever way you are most comfortable with; double clicking should work in any graphical environment, but I'll use the terminal to better illustrate what happens. At first start, syncthing will generate a configuration and some keys and then start the admin GUI in your browser. Something like the following will be printed on the terminal:
 
 ```
 $ syncthing
@@ -64,4 +64,4 @@ At this point the two devices share an empty directory. Adding files to the Sync
 
 ---
 
-Good luck and have fun! There is more [documentation](https://github.com/syncthing/syncthing/wiki) and if you run into trouble feel free to post a question in the [support forum](http://discourse.syncthing.net/category/support). If you have problems getting this to connect, first take a look at [[Firewalls and Port Forwards]], then look at any error messages in the GUI or on the console and if necessary move on to [[Debugging]].
+Good luck and have fun! There is more [documentation](https://github.com/syncthing/syncthing/wiki) and if you run into trouble feel free to post a question in the [support forum](http://discourse.syncthing.net/category/support). If you have problems getting this to connect, first take a look at [Firewalls and Port Forwards](https://github.com/syncthing/syncthing/wiki/Firewalls-and-Port-Forwards), then look at any error messages in the GUI or on the console and if necessary move on to [Debugging](https://github.com/syncthing/syncthing/wiki/Debugging).
