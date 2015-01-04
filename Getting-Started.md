@@ -12,12 +12,12 @@ Grab the [latest release](https://github.com/syncthing/syncthing/releases/latest
 $ syncthing
 [monitor] 15:56:58 INFO: Starting syncthing
 15:56:58 INFO: Generating RSA key and certificate for syncthing...
-[ANSMX] 15:57:05 INFO: syncthing v0.10.14 (go1.4 darwin-amd64 default) jb@syno 2014-12-31 12:08:37 UTC
-[ANSMX] 15:57:05 INFO: My ID: ANSMXYD-E6CF3JC-TCVPYGF-GXJPHSJ-MKUXBUQ-ZSPOKXH-RG4SOAL-5447KQW
+[ANSMX] 15:57:05 INFO: syncthing v0.10.14 (go1.4 darwin-amd64 default) jb@syno...
+[ANSMX] 15:57:05 INFO: My ID: ANSMXYD-E6CF3JC-TCVPYGF-GXJPHSJ-MKUXBUQ-ZSPOKXH-...
 [ANSMX] 15:57:05 INFO: No config file; starting with empty defaults
 [ANSMX] 15:57:05 INFO: Edit gs1/config.xml to taste or use the GUI
 [ANSMX] 15:57:05 INFO: Starting web GUI on http://127.0.0.1:8080/
-[ANSMX] 15:57:05 INFO: Loading HTTPS certificate: open gs1/https-cert.pem: no such file or directory
+[ANSMX] 15:57:05 INFO: Loading HTTPS certificate: open gs1/https-cert.pem: no ...
 [ANSMX] 15:57:05 INFO: Creating new HTTPS certificate
 [ANSMX] 15:57:05 INFO: Generating RSA key and certificate for syno...
 [ANSMX] 15:57:07 INFO: Starting UPnP discovery...
@@ -26,7 +26,7 @@ $ syncthing
 [ANSMX] 15:57:13 INFO: Local discovery over IPv4 unavailable
 [ANSMX] 15:57:13 INFO: Starting global discovery announcements
 [ANSMX] 15:57:13 OK: Ready to synchronize default (read-write)
-[ANSMX] 15:57:13 INFO: Device ANSMXYD-E6CF3JC-TCVPYGF-GXJPHSJ-MKUXBUQ-ZSPOKXH-RG4SOAL-5447KQW is "syno" at [dynamic]
+[ANSMX] 15:57:13 INFO: Device ANSMXYD-E6CF3JC-TCVPYGF-GXJPHSJ-MKUXBUQ-ZSPOKXH-...
 [ANSMX] 15:57:13 INFO: Completed initial scan (rw) of folder default
 ```
 
