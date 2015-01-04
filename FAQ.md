@@ -10,7 +10,9 @@ pattern needs to quote the brackets, like so: a\[abc\]x.
 ## How do I access the web GUI from another computer?
 
 The default listening address is 127.0.0.1:8080, so you can only access
-the GUI from the same machine. Change the config.xml:
+the GUI from the same machine. Change the `GUI listen address` through 
+the web UI from `127.0.0.1:8080` to `0.0.0.0:8080` or change the 
+config.xml:
 
 ``` <gui enabled="true" tls="false">
 <address>127.0.0.1:8080</address> ```
@@ -72,16 +74,18 @@ The following is *always* synchronized;
 
 The following is synchronized or not, depending;
 
-* File Permissions. When supported by file system. On Windows, only the
-* read only bit is synchronized.
+* File Permissions (When supported by file system. On Windows, only the read only bit is synchronized)
+* Symbolic Links (When supported by the OS. On Windows Vista and up, requires administrator privileges)
 
 The following is *not* synchronized;
 
-* File or Directory Owners and Groups (not preserved) Directory
-* Modification Times (not preserved) Symbolic Links (ignored) Hard Links
-* (followed, not preserved) Extended Attributes, Resource Forks (not
-* preserved) Windows, POSIX or NFS ACL:s (not preserved) Devices, FIFOs,
-* and Other Specials (ignored)
+* File or Directory Owners and Groups (not preserved) 
+* Directory Modification Times (not preserved) 
+* Symbolic Links (ignored) 
+* Hard Links (followed, not preserved) 
+* Extended Attributes, Resource Forks (not preserved) 
+* Windows, POSIX or NFS ACL:s (not preserved) 
+* Devices, FIFOs, and Other Specials (ignored)
 
 # Development
 
