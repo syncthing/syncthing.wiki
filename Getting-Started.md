@@ -36,7 +36,7 @@ At this point syncthing will also have set up a folder called `default` for you,
 
 The admin GUI starts automatically and remains available on http://localhost:8080/. It should look something like this:
 
-[[img/gs1.png]]
+![img/gs1.png](img/gs1.png)
 
 On the left is the list of "folders", or directories to synchronize. You can see the `default` folder was created for you, and it's currently marked "Unshared" since it's not yet shared with any other device. On the right is the list of devices. Currently there is only one device, the computer you are running this on.
 
@@ -46,19 +46,19 @@ Two devices will *only* connect and talk to each other if they both know about t
 
 To get your two devices to talk to each other, click "Add Device" at the bottom right on both, and enter the device ID of the other side. You should also select the folder(s) that you want to share with this device. The device name is optional, but you can set it to something that makes sense for you to remember what device this is.
 
-[[img/gs2.png]]
+![img/gs2.png](img/gs2.png)
 
 On you click "Save" the new device will appear on right side of the GUI (although disconnected) and a prompt will be shown to indicate the need for a restart.
 
-[[img/gs3.png]]
+![img/gs3.png](img/gs3.png)
 
 Syncthing needs to be restarted for some configuration changes, like sharing folders with new devices, to take effect. When you click restart syncthing will first restart:
 
-[[img/gs4.png]]
+![img/gs4.png](img/gs4.png)
 
 ... then come back up and after a while (up to a minute) connect to the other device. Remember though that you need to do the above process on both devices, and only once you've done this on both they will be able to connect.
 
-[[img/gs5.png]]
+![img/gs5.png](img/gs5.png)
 
 At this point the two devices share an empty directory. Adding files to the Sync directory on either device will synchronize those files to the other side. Each device scans for changes every sixty seconds, so changes can take a bit over a minute to propagate to the other side.
 
