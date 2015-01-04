@@ -5,7 +5,7 @@
 The patterns in .stignore are glob patterns, where brackets are used to
 denote character ranges. That is, the pattern q[abc]x will match the
 files qax, qbx and qcx. To match an actual file called q[abc]x the
-pattern needs to quote the brackets, like so: a\[abc\]x.
+pattern needs to quote the brackets, like so: q\\[abc\\]x.
 
 ## How do I access the web GUI from another computer?
 
