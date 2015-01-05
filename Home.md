@@ -2,7 +2,7 @@
 
 ## Documentation
 
-As a new user, [[Getting Started]] is a good place to start. If
+As a new user, [[Getting Started]] is a good place to start, then perhaps moving on to the [[FAQ]]. If
 you run into trouble getting devices to connect to each other,
 [[Firewalls and Port Forwards]] explain the networking necessary to get
 it to work.
