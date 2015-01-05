@@ -75,7 +75,7 @@ See also [[Device IDs]].
    encrypted using AES-128. When receiving data, it must be decrypted
    and decompressed.
 
-Hashing, compression and encryption cost CPU time.
+Hashing, compression and encryption cost CPU time. Also, using the GUI causes a certain amount of CPU usage. Note however that once things are *in sync* CPU usage should be negligible.
 
 ## Why do I see syncthing twice in task manager?
 
