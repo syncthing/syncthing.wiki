@@ -84,9 +84,9 @@ One process manages to the other, to capture logs and manage restarts. This make
 ## How can I exclude files with brackets (`[]`) in the name?
 
 The patterns in .stignore are glob patterns, where brackets are used to
-denote character ranges. That is, the pattern q[abc]x will match the
-files qax, qbx and qcx. To match an actual file called q[abc]x the
-pattern needs to quote the brackets, like so: q\\[abc\\]x.
+denote character ranges. That is, the pattern `q[abc]x` will match the
+files `qax`, `qbx` and `qcx`. To match an actual file called `q[abc]x` the
+pattern needs to quote the brackets, like so: `q\\[abc\\]x`.
 
 ## Why is the setup more complicated than BTSync?
 
