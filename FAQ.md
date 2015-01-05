@@ -79,8 +79,7 @@ Hashing, compression and encryption cost CPU time. Also, using the GUI causes a 
 
 ## Why do I see syncthing twice in task manager?
 
-This is by design. One process manages to the other, to capture panic
-logs and manage restarts.
+One process manages to the other, to capture logs and manage restarts. This makes it easier to handle upgrades from within Syncthing itself, and also ensures that we get a nice log file to help us narrow down the cause for crashes and other bugs.
 
 ## How can I exclude files with brackets (`[]`) in the name?
 
