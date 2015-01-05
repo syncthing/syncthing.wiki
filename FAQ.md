@@ -22,8 +22,13 @@ to
 Then the GUI is accessable from everywhere. You should most likely set a
 password and enable HTTPS now. You can do this from inside the GUI.
 
-You can also leave the GUI settings at default and use and ssh port
-forward to access it.
+If both your computers are Unixy (Linux, Mac, etc) You can also leave the GUI settings at default and use an ssh port forward to access it. For example,
+
+```bash
+$ ssh -L 9090:127.0.0.1:8080 user@othercomputer.example.com
+```
+
+will log you into othercomputer.example.com, and present the *remote* Syncthing GUI on http://localhost:9090 on your *local* computer.
 
 ## What things are synced?
 
