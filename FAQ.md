@@ -64,7 +64,7 @@ other's device ID. It's not possible (in practice) to forge a device ID.
 specific SHA-256 hash. If you can do that, you can spoof any TLS
 certificate. The world is your oyster!)
 
-See also [[Device IDs]].
+See also [Device IDs](https://github.com/syncthing/syncthing/wiki/Device-IDs).
 
 ## Why does it use so much CPU?
 
@@ -201,4 +201,3 @@ If you came here by asking "Why didn't you write syncthing in
 $my_favourite_language", the last point above is really all you need. Of
 course you *could* write something like syncthing in Java, C++ or PHP
 for that matter, but I wouldn't want to.
-
