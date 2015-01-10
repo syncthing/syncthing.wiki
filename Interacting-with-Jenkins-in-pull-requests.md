@@ -1,4 +1,12 @@
-Jenkins will test pull requests from recognized authors. If the pull request is not from a recognized author, an *admin* needs to tell Jenkins to perform the tests, after giving the patch a manual look over to prevent shenanigans.
+Jenkins will test pull requests from recognized authors. The tests performed are currently these:
+
+ - "Merged build": This does a regular build of all platforms plus runs unit tests for the merged pull request. Must be successful for the PR to be mergeable.
+
+ - "gofmt": A simple style check that all Go source files are compliant with gofmt formatting. Must be successful for the PR to be mergeable.
+
+ - "authors": Checks whether the PR author is listed in the AUTHORS file. Will fail for all first time contributors, which is fine. This is merely a flag for the merging developer to make sure AUTHORS, NICKS and the contributor list in the GUI is made up to date before merging the PR.
+
+If the pull request is not from a recognized author, an *admin* needs to tell Jenkins to perform the tests, after giving the patch a manual look over to prevent shenanigans.
 
 To enable testing for this pull request only:
 
