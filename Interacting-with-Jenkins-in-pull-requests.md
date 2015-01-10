@@ -26,4 +26,4 @@ For pull requests where Jenkins has already run it's tests, but should run them 
 @st-jenkins test this please
 ```
 
-This is not necessary when new commits are pushed (tests will be rerun for the new commits), but if something has changed server side for example.
+This is not necessary when new commits are pushed (tests will be rerun for the new commits), but is useful if something has changed server side or to verify that everything is still OK if `master` has been updated.
