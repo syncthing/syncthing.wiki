@@ -15,7 +15,7 @@ To enable testing for this pull request, and all future pull requests from the s
 For pull requests where Jenkins has already run it's tests, but should run them again:
 
 ```
-@st-jenkins retest this please
+@st-jenkins test this please
 ```
 
 This is not necessary when new commits are pushed, but if something has changed server side for example.
