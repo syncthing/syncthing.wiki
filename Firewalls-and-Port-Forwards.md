@@ -1,6 +1,6 @@
 # Port Forwards
 
-If you have a NAT router which support UPnP, the easiest way to get a working port forward is to make sure UPnP is enabled – syncthing will try to handle the rest. If it succeeds you will see a message in the console saying:
+If you have a NAT router which support UPnP, the easiest way to get a working port forward is to make sure UPnP setting is enabled – syncthing will try to handle the rest. If it succeeds you will see a message in the console saying:
 ```
 Created UPnP port mapping for external port XXXXX on UPnP device YYYYY. 
 ```
