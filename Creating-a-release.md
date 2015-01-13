@@ -17,7 +17,7 @@ Make sure the build seems sane. I.e. the build is clean on the build server, the
 Create a new, signed tag on master, with the version as comment, and push it:
 
 ```bash
-$ git tag -a -s -m v0.10.15 v0.10.15
+$ git tag -a -s -u release@syncthing.net -m v0.10.15 v0.10.15
 $ git push
 ```
 
