@@ -6,7 +6,7 @@ Created UPnP port mapping for external port XXXXX on UPnP device YYYYY.
 ```
 If this is not possible or desirable you should set up a port forward for port **22000/TCP**, or the port set in the *Sync Protocol Listen Address* setting.
 
-Please note that the external port mapping and the internal port has to be the same.
+Please note that the external forwarded port and the internal destination port has to be the same.
 
 # Local Firewall
 
