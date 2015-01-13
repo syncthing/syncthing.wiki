@@ -21,7 +21,7 @@ $ git tag -a -s -u release@syncthing.net -m v0.10.15 v0.10.15
 $ git push
 ```
 
-Log in on the Jenkins web interface and force a rebuild of the `syncthing` and `syncthing-solaris` jobs so these get built with the correct version tagged. Let the build complete and verify the generated archives are named correctly.
+Log in on the Jenkins web interface and force a rebuild of the `syncthing` and `syncthing-solaris` jobs so these get built with the correct version tagged. Let the build complete and verify the generated archives are named correctly.
 
 Run `./changelog.sh` (in the repo) to create the changelog comparison from the previous release. Copy to clipboard.
 
