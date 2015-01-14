@@ -42,6 +42,8 @@ PPA: https://launchpad.net/~ytvwld/+archive/ubuntu/syncthing
 
 Syncthing GTK PPA: https://launchpad.net/~nilarimogard/+archive/ubuntu/webupd8/
 
+https://discourse.syncthing.net/t/lxle-a-respin-of-lubuntu-now-has-syncthing-included-by-default/1392
+
 ## Docker
 
 https://github.com/firecat53/dockerfiles/tree/master/syncthing (runs Syncthing and/or builds the binary from source)
