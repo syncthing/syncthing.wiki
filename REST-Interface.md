@@ -107,7 +107,7 @@ $ curl -s http://localhost:8080/rest/system | jsonpp
 {
   "alloc": 32147752,  # allocated memory, in use
   "cpuPercent": 0.669829340548344,
-  "extAnnounceOK": true,  # true if we are registered with the global announce server, false on failure, absent if disabled
+  "extAnnounceOK":{"udp4://announce.syncthing.net:22026":true},  # one entry for each configured announce server, true if we are registered with the announce server, false on failure, absent if disabled
   "goroutines": 34,
   "myID": "P56IOI7MZJNU2IQGDREYDM2MGTMGL3BXNPQ6W5BTBBZ4TJXZWICQ",
   "sys": 66463976  # allocated memory, total
