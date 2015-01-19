@@ -11,8 +11,8 @@ TODO
 2. Open 'Startup Applications'.
 3. Click 'Add'.
 4. Fill out the form:
-    * Name: 'Syncthing'
-    * Command: '/path/to/syncthing/binary -no-browser -home="/home/your_user/.config/syncthing"'
+    * Name: Syncthing
+    * Command: /path/to/syncthing/binary -no-browser -home="/home/your_user/.config/syncthing"
 
 ## Supervisord
 Add following to your /etc/supervisord.conf.
