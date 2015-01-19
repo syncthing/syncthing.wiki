@@ -19,7 +19,7 @@ to
   <address>0.0.0.0:8080</address>
 ```
 
-Then the GUI is accessable from everywhere. You should most likely set a
+Then the GUI is accessible from everywhere. You should most likely set a
 password and enable HTTPS now. You can do this from inside the GUI.
 
 If both your computers are Unixy (Linux, Mac, etc) You can also leave the GUI settings at default and use an ssh port forward to access it. For example,
@@ -48,7 +48,7 @@ The following is *not* synchronized;
 * Symbolic Links (ignored) 
 * Hard Links (followed, not preserved) 
 * Extended Attributes, Resource Forks (not preserved) 
-* Windows, POSIX or NFS ACL:s (not preserved) 
+* Windows, POSIX or NFS ACLs (not preserved) 
 * Devices, FIFOs, and Other Specials (ignored)
 
 ## Should I keep my device IDs secret?
@@ -79,7 +79,7 @@ Hashing, compression and encryption cost CPU time. Also, using the GUI causes a 
 
 ## Why do I see syncthing twice in task manager?
 
-One process manages to the other, to capture logs and manage restarts. This makes it easier to handle upgrades from within Syncthing itself, and also ensures that we get a nice log file to help us narrow down the cause for crashes and other bugs.
+One process manages the other, to capture logs and manage restarts. This makes it easier to handle upgrades from within Syncthing itself, and also ensures that we get a nice log file to help us narrow down the cause for crashes and other bugs.
 
 ## How can I exclude files with brackets (`[]`) in the name?
 
