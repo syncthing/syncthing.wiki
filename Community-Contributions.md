@@ -81,6 +81,7 @@ http://cytec.us/spk/    Add url to Package Center in DSM. **(Syno boxes with lim
 ## Configuration management
 
 * Saltstack: https://bitbucket.org/StartledPhoenix/saltstack-syncthing
+* Puppet: https://github.com/whefter/puppet-syncthing
 * Command line interface: https://github.com/syncthing/syncthing-cli
 
 # Other
