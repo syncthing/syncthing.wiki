@@ -22,3 +22,10 @@ Add following to your /etc/supervisord.conf.
     directory = /home/some_user/
     autorestart = True
     user = some_user
+
+## systemd
+
+To start and/or enable syncthing execute the following, replacing 'user' with your username.
+
+    systemctl start syncthing@user
+    systemctl enable syncthing@user
