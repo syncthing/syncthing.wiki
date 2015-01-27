@@ -30,7 +30,7 @@ https://github.com/m0ppers/syncthing-bar
 
 ## ArchLinux
 
-https://www.archlinux.org/packages/?q=syncthing
+https://www.archlinux.org/packages/?name=syncthing
 
 ## arkOS
 
