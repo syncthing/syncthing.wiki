@@ -50,6 +50,8 @@ https://github.com/firecat53/dockerfiles/tree/master/syncthing (runs Syncthing a
 
 https://github.com/firecat53/dockerfiles/tree/master/syncthing_discovery (Global announce server in a container)
 
+https://github.com/joeybaker/docker-syncthing/ A fully baked docker container that allows custom config and will keep your settings and data past docker image restarts.
+
 ## Fedora
 
 https://github.com/thunderbirdtr/syncthing_rpm (SRPM, binary packages coming)
