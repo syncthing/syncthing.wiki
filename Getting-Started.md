@@ -48,7 +48,7 @@ To get your two devices to talk to each other, click "Add Device" at the bottom 
 
 ![img/gs2.png](img/gs2.png)
 
-On you click "Save" the new device will appear on right side of the GUI (although disconnected) and a prompt will be shown to indicate the need for a restart.
+Once you click "Save" the new device will appear on right side of the GUI (although disconnected) and a prompt will be shown to indicate the need for a restart.
 
 ![img/gs3.png](img/gs3.png)
 
