@@ -45,7 +45,6 @@ The following is *not* synchronized;
 
 * File or Directory Owners and Groups (not preserved) 
 * Directory Modification Times (not preserved) 
-* Symbolic Links (ignored) 
 * Hard Links (followed, not preserved) 
 * Extended Attributes, Resource Forks (not preserved) 
 * Windows, POSIX or NFS ACLs (not preserved) 
