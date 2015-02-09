@@ -175,12 +175,37 @@ Generated when syncthing begins synchronizing a file to a newer version.
     "time": "2014-07-13T21:22:03.414609034+02:00",
     "data": {
         "item": "test.txt",
-        "folder": "default"
+        "folder": "default",
+        "details": {
+            "Name": "test.txt",
+            "Flags": 4123,
+            "Modified": 1423492248,
+            "Version": 100,
+            "LocalVersion": 99,
+            "NumBlocks": 10
+        }
     }
 }
 ```
 
-> :exclamation: There is currently no event for completion of an item. LocalIndexUpdated will be emitted on success, however.
+## ItemFinished
+
+Generated when syncthing ends synchronizing a file to a newer version.
+
+```json
+{
+    "id": 93,
+    "type": "ItemFinished",
+    "time": "2014-07-13T21:22:03.414609034+02:00",
+    "data": {
+        "item": "test.txt",
+        "folder": "default",
+        "error": null
+    }
+}
+```
+
+> :exclamation: If error is not null, synchronizing the file has failed!
 
 ## StateChanged
 
