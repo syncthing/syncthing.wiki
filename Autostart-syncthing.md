@@ -25,7 +25,7 @@ Add following to your /etc/supervisord.conf.
 
 ### systemd
 
-systemd is a suite of system management daemons, libraries, and utilities designed as a central management and configuration platform for the Linux computer operating system. It also offers users the ability to manage services under the user's control with a per-user systemd instance, enabling users to start, stop, enable, and disable their own units. Service files for system are provided by syncthing and can be found in `etc/linux-systemd`. Several distros (including arch linux) ship these service files with the syncthing package. If your distro provides a system service file for syncthing you can skip step 2.
+systemd is a suite of system management daemons, libraries, and utilities designed as a central management and configuration platform for the Linux computer operating system. It also offers users the ability to manage services under the user's control with a per-user systemd instance, enabling users to start, stop, enable, and disable their own units. Service files for system are provided by syncthing and can be found in `etc/linux-systemd`. Several distros (including arch linux) ship these service files with the syncthing package. If your distro provides a systemd service file for syncthing you can skip step 2.
 
 #### How to use the system instance 
 
