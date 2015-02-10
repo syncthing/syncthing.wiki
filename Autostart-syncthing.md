@@ -25,7 +25,35 @@ Add following to your /etc/supervisord.conf.
 
 ## systemd
 
-To start and/or enable syncthing execute the following, replacing 'user' with your username.
+This directory contains configuration files for running syncthing under the **systemd** service manager on Linux both as either a system service or a user service.
 
-    systemctl start syncthing@user
-    systemctl enable syncthing@user
+### How to use the system instance 
+
+Running synchting as a system service ensures that syncthing is run at startup even if the syncthing user has no active session.
+
+1. Create the user who should run the service, or choose an existing one.
+2. Copy the `system/syncthing@.service` file into the [load path of the system instance](http://www.freedesktop.org/software/systemd/man/systemd.unit.html#Unit%20Load%20Path).
+3. Enable and start the service. Append the syncthing user after the `@`: `systemctl enable syncthing@myuser.service` and `systemctl start syncthing@myuser.service`.
+
+### How to use the user instance
+
+Running synchting as a user service ensures that syncthing is run after the syncthing user has created a session. This could be used e.g. on a multiuser desktop computer when you want to avoid unnecessarly running syncthing instances.
+
+1. Create the user who should run the service, or choose an existing one.
+2. Copy the `user/syncthing.service` file into the [load path of the user instance](http://www.freedesktop.org/software/systemd/man/systemd.unit.html#Unit%20Load%20Path). To do this without root privileges you can use `~/.config/systemd/user/`.
+3. Enable and start the service: `systemctl --user enable syncthing.service` and `systemctl --user start syncthing.service`.
+
+To check if syncthing runs properly you can use the `status` subcommand: `systemctl status syncthing@myuser.service` alternatively `systemctl --user status syncthing.service`
+
+### Using the journal
+
+Systemd logs everything into the journal. You can easily acces syncthing log messages (`-e` lets the pager jump to the very end):
+
+```
+journalctl -e -u syncthing@myuser.service
+journalctl -e --user-unit=syncthing
+```
+
+### Debugging
+
+If you are asked on the bugtracker to start syncthing with specific environment variables it will not work the easy way. Systemd isolates each service and it cannot access global environment variables. The solution is to add this variables to the service file instead. Just use `systemctl edit syncthing@myuser.service` or `systemctl --user edit syncthing.service`. This will create an additional configuration file automatically and you can define (or overwrite) further service parameters like e.g. `Environment=STTRACE=model`.
