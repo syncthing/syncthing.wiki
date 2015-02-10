@@ -25,7 +25,7 @@ Add following to your /etc/supervisord.conf.
 
 ## systemd
 
-This directory contains configuration files for running syncthing under the **systemd** service manager on Linux both as either a system service or a user service.
+systemd is a suite of system management daemons, libraries, and utilities designed as a central management and configuration platform for the Linux computer operating system. It also offers users the ability to manage services under the user's control with a per-user systemd instance, enabling users to start, stop, enable, and disable their own units.
 
 ### How to use the system instance 
 
