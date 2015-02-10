@@ -68,6 +68,10 @@ http://software.opensuse.org/package/syncthing
 
 http://cytec.us/spk/    Add url to Package Center in DSM. **(Syno boxes with limited CPU & memory resources may struggle syncing large repos.)
 
+## QNAP NAS
+
+http://forum.qnap.com/viewtopic.php?f=320&t=97035&start=45#p429896 QPKG (Qnap Package) Available for ALL models x86, x86_64, Arm (all including new models)
+
 # Integrations
 
 ## REST API Bindings
