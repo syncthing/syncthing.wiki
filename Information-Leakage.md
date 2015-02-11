@@ -92,5 +92,5 @@ only**.
 Parties doing surveillance on your network (whether that be corporate
 IT, the NSA or someone else) will be able to see that you use syncthing,
 and your device ID's [are OK to share
-anyway](https://github.com/syncthing/syncthing/wiki/FAQ#should-i-keep-my-device-ids-secret), but the actual
+anyway](https://github.com/syncthing/syncthing/wiki/FAQ#should-i-keep-my-device-ids-secret) if you are okay sharing your IP address, but the actual
 transmitted data is protected as well as we can.
