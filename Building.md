@@ -1,4 +1,4 @@
-> If you're on Linux and want the quickest possible start, check out [Building with Docker].
+> :information_source: If you're on Linux and want the quickest possible start, check out [[Building with Docker]].
 
 ## Prerequisites
 
