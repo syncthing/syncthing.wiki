@@ -1,3 +1,5 @@
+> If you're on Linux and want the quickest possible start, check out [Building with Docker].
+
 ## Prerequisites
 
 * Go **1.3**
