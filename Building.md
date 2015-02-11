@@ -1,4 +1,6 @@
-> :information_source: If you're on Linux and want the quickest possible start, check out [[Building with Docker]].
+If you're on Linux and want the quickest possible start, check out [[Building with Docker]]. Otherwise follow the guide below to set up the development environment on your computer.
+
+---
 
 ## Prerequisites
 
