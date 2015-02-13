@@ -4,9 +4,9 @@ There is currently no installer available for Windows. However automatically run
 
 1. Find the correct link of the windows binary from the [syncthing website](https://github.com/syncthing/syncthing/releases), choose amd64 if you have a 64 bit version of Windows. 
 2. Download this file to the folder C:/syncthing/  (you have to create it yourself)
-3. Go to the C:/syncthing/ folder, make a file named syncthing.bat. Right click and choose edit
-3. Paste this command "start "Syncthing" syncthing.exe -no-console -no-browser"
-4. Right click on syncthing.bat and create shortcut
+3. Go to the C:/syncthing/ folder, make a file named syncthing.bat  Right click the file and choose edit
+3. Paste this command "start "Syncthing" syncthing.exe -no-console -no-browser" and save the changes
+4. Right click on syncthing.bat and press "create shortcut"
 5. Right click the shortcut file "syncthing.bat - Shortcut" and click copy
 6. Click start, all programs, find the folder startup, right click, click open (like [this](http://i.imgur.com/cD9gAlF.png))
 7. Paste the shortcut
