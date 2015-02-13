@@ -6,7 +6,8 @@ There is currently no installer available for Windows. However automatically run
 2. Download this file to the folder C:/syncthing/  (you have to create it yourself)
 3. Go to the C:/syncthing/ folder, make a file named syncthing.bat  
 4. Right click the file and choose edit
-5. Paste this command "start "Syncthing" syncthing.exe -no-console -no-browser" and save the changes
+5. Paste this command and save the changes:
+`start "Syncthing" syncthing.exe -no-console -no-browser`
 6. Right click on syncthing.bat and press "create shortcut"
 7. Right click the shortcut file "syncthing.bat - Shortcut" and click copy
 8. Click start, all programs, find the folder startup, right click, click open (like [this](http://i.imgur.com/cD9gAlF.png))
@@ -14,8 +15,9 @@ There is currently no installer available for Windows. However automatically run
 
 Syncthing will now automatically start with the next reboot of windows. No console or browser window will pop-up. Access the interface by browsing to [http://localhost:8080/](http://localhost:8080/)
  
-If you prefer slower indexing but a more responsive system during scans copy this instead of the line at nr 4:
-"Syncthing" syncthing.exe /low -no-console -no-browser"
+If you prefer slower indexing but a more responsive system during scans, copy this instead of the above command line:
+
+`start "Syncthing" /low syncthing.exe -no-console -no-browser`
 
 ## MacOS
 TODO
