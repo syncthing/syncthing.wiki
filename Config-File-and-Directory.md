@@ -120,7 +120,7 @@ There must be exactly one `options` element. It contains the following configura
 
 * `maxSendKbps`: Rate limit 
 
-* `rescanIntervalS`: The number of seconds to wait between each scan for modification of the local repositories. (default `60`)
+* `rescanIntervalS`: The number of seconds to wait between each scan for modification of the local repositories. (default `60`) A value of 0 disables the scanner.
 
 * `reconnectionIntervalS`: The number of seconds to wait between each attempt to connect to currently unconnected devices. (default `60`)
 
