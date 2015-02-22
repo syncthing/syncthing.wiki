@@ -69,7 +69,7 @@ Systemd logs everything into the journal. You can easily acces syncthing log mes
 
 ```
 journalctl -e -u syncthing@myuser.service
-journalctl -e --user-unit=syncthing
+journalctl -e --user-unit=syncthing.service
 ```
 
 #### Debugging
