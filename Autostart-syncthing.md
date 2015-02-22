@@ -55,7 +55,7 @@ Running synchting as a system service ensures that syncthing is run at startup e
 
 #### How to use the user instance
 
-Running synchting as a user service ensures that syncthing is run after the syncthing user has created a session. This could be used e.g. on a multiuser desktop computer when you want to avoid unnecessarly running syncthing instances.
+Running synchting as a user service ensures that syncthing is run after the syncthing user has created a session (e.g. via the graphical login screen or ssh). This could be used e.g. on a multiuser desktop computer when you want to avoid unnecessarly running syncthing instances.
 
 1. Create the user who should run the service, or choose an existing one.
 2. Copy the `user/syncthing.service` file into the [load path of the user instance](http://www.freedesktop.org/software/systemd/man/systemd.unit.html#Unit%20Load%20Path). To do this without root privileges you can use `~/.config/systemd/user/`.
