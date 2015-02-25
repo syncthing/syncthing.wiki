@@ -51,7 +51,12 @@ Running synchting as a system service ensures that syncthing is run at startup e
 
 1. Create the user who should run the service, or choose an existing one.
 2. Copy the `system/syncthing@.service` file into the [load path of the system instance](http://www.freedesktop.org/software/systemd/man/systemd.unit.html#Unit%20Load%20Path).
-3. Enable and start the service. Append the syncthing user after the `@`: `systemctl enable syncthing@myuser.service` and `systemctl start syncthing@myuser.service`.
+3. Enable and start the service. Append the syncthing user after the `@`: 
+
+```
+systemctl enable syncthing@myuser.service
+systemctl start syncthing@myuser.service
+```
 
 #### How to use the user instance
 
@@ -59,9 +64,19 @@ Running synchting as a user service ensures that syncthing is run after the sync
 
 1. Create the user who should run the service, or choose an existing one.
 2. Copy the `user/syncthing.service` file into the [load path of the user instance](http://www.freedesktop.org/software/systemd/man/systemd.unit.html#Unit%20Load%20Path). To do this without root privileges you can use `~/.config/systemd/user/`.
-3. Enable and start the service: `systemctl --user enable syncthing.service` and `systemctl --user start syncthing.service`.
+3. Enable and start the service: 
 
-To check if syncthing runs properly you can use the `status` subcommand: `systemctl status syncthing@myuser.service` alternatively `systemctl --user status syncthing.service`
+```
+systemctl --user enable syncthing.service
+systemctl --user start syncthing.service
+```
+
+To check if syncthing runs properly you can use the `status` subcommand: 
+
+```
+systemctl status syncthing@myuser.service
+systemctl --user status syncthing.service
+```
 
 #### Using the journal
 
