@@ -19,6 +19,23 @@ If you prefer slower indexing but a more responsive system during scans, copy th
 
 `start "Syncthing" /low syncthing.exe -no-console -no-browser`
 
+### Run independent of user login
+
+With the above configuration, syncthing only starts when a user logs in onto the machine. This is not optimal on servers and the like, where a machine can run long times after a reboot without anyone logged in.
+In this case, it is best to create a service that runs as soon as Windows starts.
+This can be achieved using nssm
+
+1. Download and extract [nssm](http://nssm.cc/download) to a folder where it can stay (e.g. _c:\Program Files\nssm_ or the syncthing folder.
+2. run _nssm.exe install syncthing_
+3. Select `syncthing.exe` in the first tab and enter `-no-console -no-browser` as Arguments
+![Configuration Screenshot](http://imgh.us.nyud.net/st1.png)
+4. at the Details tab you can switch to _Automatic (Delayed Start)_ to start it only some time after boot and speed up the boot process (optional)
+5. At the _Log On_ tab you can enter a username and password for the user to run syncthing as. This user needs to have access to all the synced folders. Usually, you can leave it as the System account.
+6. At the Process Tab you can change the priority to low if you want a more responsive system at the cost of longer sync time
+7. Click the _Install Service_ Button
+8. Start the service using the windows service manager, enter `sc start syncthing` in a console window or restart the PC.
+
+
 ## MacOS
 TODO
 
