@@ -28,9 +28,7 @@ This can be achieved using nssm
 1. Download and extract [nssm](http://nssm.cc/download) to a folder where it can stay (e.g. _c:\Program Files\nssm_ or the syncthing folder.
 2. run _nssm.exe install syncthing_
 3. Select `syncthing.exe` in the first tab and enter `-no-console -no-browser` as Arguments
-
-![Configuration Screenshot](http://imgh.us/st1.png)
-
+         ![Configuration Screenshot](http://imgh.us/st1.png)
 4. at the Details tab you can switch to _Automatic (Delayed Start)_ to start it only some time after boot and speed up the boot process (optional)
 5. At the _Log On_ tab you can enter a username and password for the user to run syncthing as. This user needs to have access to all the synced folders. Usually, you can leave it as the System account.
 6. At the Process Tab you can change the priority to low if you want a more responsive system at the cost of longer sync time
