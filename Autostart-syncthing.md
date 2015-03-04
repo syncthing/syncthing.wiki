@@ -2,20 +2,20 @@
 
 There is currently no installer available for Windows. However automatically running syncthing, without a console window or browser opening on start, is relatively easy. 
 
-1. Find the correct link of the windows binary from the [syncthing website](https://github.com/syncthing/syncthing/releases), choose amd64 if you have a 64 bit version of Windows. 
-2. Extract the files in the folder (syncthing-windows-*) in the zip to the folder C:/syncthing/ 
-3. Go to the C:/syncthing/ folder, make a file named syncthing.bat  
-4. Right click the file and choose edit
-5. Paste this command and save the changes:
+1. Find the correct link of the Windows binary from the [Syncthing website](https://github.com/syncthing/syncthing/releases) (choose **amd64** if you have a 64-bit version of Windows)
+2. Extract the files in the folder (`syncthing-windows-*`) in the zip to the folder `C:\syncthing` 
+3. Go to the `C:\syncthing` folder, make a file named `syncthing.bat`  
+4. Right-click the file and choose **Edit**. The file should open in Notepad or your default text editor.
+5. Paste the following command into the file and save the changes:
 `start "Syncthing" syncthing.exe -no-console -no-browser`
-6. Right click on syncthing.bat and press "create shortcut"
-7. Right click the shortcut file "syncthing.bat - Shortcut" and click copy
-8. Click start, all programs, find the folder startup, right click, click open (like [this](http://i.imgur.com/cD9gAlF.png))
-9. Paste the shortcut (right click, paste or ctrl+v)
+6. Right-click on `syncthing.bat` and press "Create Shortcut"
+7. Right-click the shortcut file `syncthing.bat - Shortcut` and click **Copy**
+8. Click **Start**, click **All Programs**, then click **Startup**. Right-click on **Startup** then click **Open** (like [this](http://i.imgur.com/cD9gAlF.png))
+9. Paste the shortcut (right-click in the folder and choose **Paste**, or press `CTRL+V`)
 
-Syncthing will now automatically start with the next reboot of windows. No console or browser window will pop-up. Access the interface by browsing to [http://localhost:8080/](http://localhost:8080/)
+Syncthing will now automatically start the next time Windows boots. No console or browser window will pop-up. Access the interface by browsing to [http://localhost:8080/](http://localhost:8080/)
  
-If you prefer slower indexing but a more responsive system during scans, copy this instead of the above command line:
+If you prefer slower indexing but a more responsive system during scans, copy the following command instead of the command in step 5:
 
 `start "Syncthing" /low syncthing.exe -no-console -no-browser`
 
