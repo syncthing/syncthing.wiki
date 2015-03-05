@@ -1,4 +1,4 @@
-Syncthing uses a single directory to store configuration, crypto keys and index caches. The location defaults to `~/.config/syncthing` (Unixes), `%AppData%/Syncthing` (Windows), ``%localappdata%/Syncthing` (Windows 7) or `~/Library/Application Support/Syncthing` (Mac) but is also settable at runtime using the `-home` flag. In this directory you'll generally see something like the following files:
+Syncthing uses a single directory to store configuration, crypto keys and index caches. The location defaults to `~/.config/syncthing` (Unixes), `%AppData%/Syncthing` (Windows), `%localappdata%/Syncthing` (Windows 7) or `~/Library/Application Support/Syncthing` (Mac) but is also settable at runtime using the `-home` flag. In this directory you'll generally see something like the following files:
 
 * `cert.pem`: The device's RSA public key, named "cert" for legacy reasons.
 * `key.pem`: The device's RSA private key. This needs to be protected.
