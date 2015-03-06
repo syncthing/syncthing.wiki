@@ -237,6 +237,55 @@ $ curl -s http://localhost:8080/rest/need?folder=default | json_pp
 }
 ```
 
+## GET /rest/tree
+
+Returns the directory tree of the global model. 
+Directories are always JSON objects (map/dictionary), and files are always arrays with two integers.
+The first integer is the files modification time, and the second integer is the file size.
+
+The call takes one mandatory `folder` parameter and two optional parameters.
+Optional parameter `levels` defines how deep within the tree we want to dwell down (0 based, defaults to unlimited depth)
+Optional parameter `prefix` defines a prefix within the tree where to start building the structure.
+
+```bash
+$ curl -s http://localhost:8080/rest/tree?folder=default | json_pp
+{
+   "directory": {
+      "file": [123123, 130940928],
+      "subdirectory": {
+         "another file": [123123, 130940928]
+      }
+   },
+   "rootfile": [123123, 130940928] 
+}
+
+$ curl -s http://localhost:8080/rest/tree?folder=default&levels=0 | json_pp
+{
+   "directory": {},
+   "rootfile": [123123, 130940928] 
+}
+
+$ curl -s http://localhost:8080/rest/tree?folder=default&levels=1 | json_pp
+{
+   "directory": {
+      "file": [123123, 130940928],
+      "subdirectory": {}
+   },
+   "rootfile": [123123, 130940928]
+}
+
+$ curl -s http://localhost:8080/rest/tree?folder=default&prefix=directory/subdirectory | json_pp
+{
+   "another file": [123123, 130940928]
+}
+
+$ curl -s http://localhost:8080/rest/tree?folder=default&prefix=directory&levels=0 | json_pp
+{
+   "file": [123123, 130940928],
+   "subdirectory": {}
+}
+```
+
 ## POST /rest/ping
 
 Returns a `{"ping": "pong"}` object.
