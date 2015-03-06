@@ -36,8 +36,16 @@ This can be achieved using nssm
 8. Start the service using the windows service manager, enter `sc start syncthing` in a console window or restart the PC.
 
 
-## MacOS
-TODO
+## Mac OS X
+First, download `syncthing.plist` from github: https://github.com/syncthing/syncthing/tree/master/etc/macosx-launchd (This directory contains an example for running Syncthing in the background under Mac OS X.)
+
+1. Install the syncthing binary (the file you would open to launch syncthing) in a directory called `bin` in your home directory. If "bin" does not exist, create it.   
+2. Edit the `syncthing.plist` file in the two places that refer to your home directory; that is, replace /Users/jb with your actual home directory location.   
+3. Copy the `syncthing.plist` file to `~/Library/LaunchAgents`. If you have trouble finding this location select the "Go" menu in Finder and choose "Computer" and then your hard drive. Copying to ~/Library/LaunchAgents will require admin password in most cases.   
+4. Log out and back in again. Or, if you do not want to log out, you can run this command in terminal: 
+`launchctl load ~/Library/LaunchAgents/syncthing.plist`
+
+**Note:** You probably want to turn off "Start Browser" in the web GUI settings to avoid it opening a browser window on each login. Then, to access the GUI type 127.0.0.1:8080 (by default) into Safari.
 
 ## Linux
 ### Ubuntu like systems
