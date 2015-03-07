@@ -1,6 +1,6 @@
 # General
 
-# Is it "syncthing", "Syncthing" or "SyncThing"?
+## Is it "syncthing", "Syncthing" or "SyncThing"?
 
 It's "Syncthing", although the command is called `syncthing` so it may be referred to in that way as well. It's definitely not "SyncThing"!
 
