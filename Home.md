@@ -13,6 +13,10 @@ As a developer looking to get started with a contribution, see [[Building]], [[D
 
 * To report bugs or request features, please use the [issue tracker](https://github.com/syncthing/syncthing/issues). Before you do so, make sure you are running the [latest version](https://github.com/syncthing/syncthing/releases/latest), and please do a quick search to see if the issue has already been reported.
 
+* To report security issues, please follow the instructions on http://syncthing.net/security.html.
+
 * To get help and support, to discuss scenarios, or just connect with other users and developers you can head over to the [friendly forum](https://discourse.syncthing.net/).
 
 * For a more real time experience, there's also an IRC channel `#syncthing` on Freenode.
+
+* For other concerns you may reach out to members of the core team, currently @calmh, @AudriusButkevicius, @krozycki and @Zillode.
