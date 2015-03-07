@@ -22,6 +22,8 @@ https://github.com/iss0/SyncthingTray
 
 https://github.com/bloones/SyncThingWin (Windows service helper and tray icon)
 
+https://github.com/canton7/SyncTrayzor (Windows host for Syncthing. Installer, auto-start, built-in browser, tray icon, folder watcher, and more) 
+
 ## OS X
 
 https://github.com/m0ppers/syncthing-bar
