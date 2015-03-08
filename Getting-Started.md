@@ -6,6 +6,10 @@ The best way to follow this guide is to do the install on both machines and conf
 
 # Installing
 
+We suggest you have a look to many of the [community contributions](https://github.com/syncthing/syncthing/wiki/Community-Contributions) which let you to pick a flavor of Syncthing that fits your scenario best. For example, if you are interested in a cross-platform GUI application you can check out [Syncthing-GTK](https://github.com/syncthing/syncthing-gtk). The community has also developed [Windows](https://github.com/syncthing/syncthing/wiki/Community-Contributions#windows), [Android](https://github.com/syncthing/syncthing/wiki/Community-Contributions#android) ([Play](https://play.google.com/store/apps/details?id=com.nutomic.syncthingandroid&hl=nl_BE) & [F-Droid](https://f-droid.org/repository/browse/?fdfilter=syncthing&fdid=com.nutomic.syncthingandroid) store) and [many more!](https://github.com/syncthing/syncthing/wiki/Community-Contributions) specific flavors that help you run Syncthing on your devices. Currently all community flavors run the same Syncthing core underneath, so don't worry about changing your flavor at a later point in time. The remainder of this page will explain how to set up two devices with the core Syncthing flavor.
+
+## Syncthing
+
 Grab the [latest release](https://github.com/syncthing/syncthing/releases/latest) of Syncthing for your operating system at  and unpack it. There will be a binary called `syncthing` (or `syncthing.exe` on Windows). Start this in whatever way you are most comfortable with; double clicking should work in any graphical environment, but I'll use the terminal to better illustrate what happens. At first start, syncthing will generate a configuration and some keys and then start the admin GUI in your browser. Something like the following will be printed on the terminal:
 
 ```
