@@ -44,6 +44,8 @@ The following is *not* synchronized;
 
 Syncthing segments files into pieces, called blocks, to transfer data from one device to another. Therefore, multiple devices can share the synchronization load, in a similar way as the torrent protocol. The more devices you have online (and synchronized), the faster an additional device will receive the data because small blocks will be fetched from all devices in parallel.
 
+Syncthing handles renaming files and updating their metadata in an efficient manner. This means that renaming a large file will not cause a retransmission of that file. Additionally, appending data to existing large files should be handled efficiently as well.
+
 ## Should I keep my device IDs secret?
 
 No. The IDs are not sensitive. Given a device ID it's possible to find
