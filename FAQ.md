@@ -1,5 +1,9 @@
 # General
 
+## What is this?
+
+Syncthing synchronises data between multiple devices. 
+
 ## Is it "syncthing", "Syncthing" or "SyncThing"?
 
 It's **Syncthing**, although the command and source repository is spelled `syncthing` so it may be referred to in that way as well. It's definitely not ~~SyncThing~~, even though the abbreviation `st` is used in some circumstances and file names.
@@ -14,37 +18,7 @@ Syncthing uses an open and documented protocol, and likewise the security mechan
 
 [1]: http://en.wikipedia.org/wiki/BitTorrent_Sync
 
-# Setup & Usage
-
-## How do I access the web GUI from another computer?
-
-The default listening address is 127.0.0.1:8080, so you can only access
-the GUI from the same machine. Change the `GUI listen address` through 
-the web UI from `127.0.0.1:8080` to `0.0.0.0:8080` or change the 
-config.xml:
-
-```xml
-<gui enabled="true" tls="false">
-  <address>127.0.0.1:8080</address>
-```
-
-to
-
-```xml
-<gui enabled="true" tls="false">
-  <address>0.0.0.0:8080</address>
-```
-
-Then the GUI is accessible from everywhere. You should most likely set a
-password and enable HTTPS now. You can do this from inside the GUI.
-
-If both your computers are Unixy (Linux, Mac, etc) You can also leave the GUI settings at default and use an ssh port forward to access it. For example,
-
-```bash
-$ ssh -L 9090:127.0.0.1:8080 user@othercomputer.example.com
-```
-
-will log you into othercomputer.example.com, and present the *remote* Syncthing GUI on http://localhost:9090 on your *local* computer.
+# Usage
 
 ## What things are synced?
 
@@ -81,9 +55,29 @@ certificate. The world is your oyster!)
 
 See also [Device IDs](https://github.com/syncthing/syncthing/wiki/Device-IDs).
 
+## What if there is a conflict?
+
+Syncthing does not recognize conflicts. When a file has been modified on two nodes since the last sync the newer file will be synced over top of the older file. Versioning can be used to retain old data. See [Issue 22](https://github.com/syncthing/syncthing/issues/220)
+
+## How to configure multiple users on a single machine?
+
+Each user should run their own Syncthing instance. Be aware that you might need to configure ports such that they do not overlap (see the config.xml).
+
+## Is Syncthing my ideal backup application?
+
+No, Syncthing is not a backup application because all changes to your files (modification, deletion, etc) will be propagated to all your devices. You can enable versioning, but we (highly) encourage the use of other tools to keep your data safe from your (or our) mistakes.
+
+## Synchronisation does not complete when using multiple Android devices
+
+Android does not support modification times (mtime) of arbitrary files. Therefore Syncthing cannot know which file has file has been updated last causing endless synchronisation efforts. This is [Issue 831](https://github.com/syncthing/syncthing/issues/831).
+
+## Why is there no iOS client?
+
+Alternative implementation Syncthing (using the Syncthing protocol) are being developed at this point in time to enable iOS support. Additionally, it seems that the next version of Go will support the darwin-arm architecture such that we can compile the mainstream code for the iOS platform.
+
 ## Why does it use so much CPU?
 
-1. When new or changed files are detected, or syncthing starts for the
+1. When new or changed files are detected, or Syncthing starts for the
    first time, your files are hashed using SHA-256.
 
 2. Data that is sent over the network is first compressed and then
@@ -91,10 +85,6 @@ See also [Device IDs](https://github.com/syncthing/syncthing/wiki/Device-IDs).
    and decompressed.
 
 Hashing, compression and encryption cost CPU time. Also, using the GUI causes a certain amount of CPU usage. Note however that once things are *in sync* CPU usage should be negligible.
-
-## Why do I see syncthing twice in task manager?
-
-One process manages the other, to capture logs and manage restarts. This makes it easier to handle upgrades from within Syncthing itself, and also ensures that we get a nice log file to help us narrow down the cause for crashes and other bugs.
 
 ## How can I exclude files with brackets (`[]`) in the name?
 
@@ -110,6 +100,40 @@ Security over convenience. In Syncthing you have to setup both sides to
 connect two nodes. An attacker can't do much with a stolen node ID,
 because you have to add the node on the other side too. You have better
 control where your files are transferred.
+## How do I access the web GUI from another computer?
+
+The default listening address is 127.0.0.1:8080, so you can only access
+the GUI from the same machine. Change the `GUI listen address` through 
+the web UI from `127.0.0.1:8080` to `0.0.0.0:8080` or change the 
+config.xml:
+
+```xml
+<gui enabled="true" tls="false">
+  <address>127.0.0.1:8080</address>
+```
+
+to
+
+```xml
+<gui enabled="true" tls="false">
+  <address>0.0.0.0:8080</address>
+```
+
+Then the GUI is accessible from everywhere. You should most likely set a
+password and enable HTTPS now. You can do this from inside the GUI.
+
+If both your computers are Unixy (Linux, Mac, etc) You can also leave the GUI settings at default and use an ssh port forward to access it. For example,
+
+```bash
+$ ssh -L 9090:127.0.0.1:8080 user@othercomputer.example.com
+```
+
+will log you into othercomputer.example.com, and present the *remote* Syncthing GUI on http://localhost:9090 on your *local* computer.
+You should not open more than one Syncthing GUI in a single browser due to conflicting X-CSRFTokens. Any modification will be rejected. See [Issue 720](https://github.com/syncthing/syncthing/issues/720#issuecomment-58159631) to work around this limitation.
+
+## Why do I see syncthing twice in task manager?
+
+One process manages the other, to capture logs and manage restarts. This makes it easier to handle upgrades from within Syncthing itself, and also ensures that we get a nice log file to help us narrow down the cause for crashes and other bugs.
 
 # Development
 
@@ -188,7 +212,7 @@ combination is winning.
 
 * Awesome concurrency. Go's concept of goroutines and channels is
   simple, beautiful and works well. This is essential for something like
-  syncthing where there's a lot of stuff going on in parallel.
+  Syncthing where there's a lot of stuff going on in parallel.
 
 * Simple deployment. Go compiles to a single statically linked binary
   that you just need to copy to the target system and run. It's trivial
@@ -212,7 +236,7 @@ combination is winning.
 
 * I think it's a really nifty language to work with.
 
-If you came here by asking "Why didn't you write syncthing in
+If you came here by asking "Why didn't you write Syncthing in
 $my_favourite_language", the last point above is really all you need. Of
-course you *could* write something like syncthing in Java, C++ or PHP
+course you *could* write something like Syncthing in Java, C++ or PHP
 for that matter, but I wouldn't want to.
