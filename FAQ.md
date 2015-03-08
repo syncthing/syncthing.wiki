@@ -40,6 +40,10 @@ The following is *not* synchronized;
 * Windows, POSIX or NFS ACLs (not preserved) 
 * Devices, FIFOs, and Other Specials (ignored)
 
+## Is synchronization fast?
+
+Syncthing segments files into pieces, called blocks, to transfer data from one device to another. Therefore, multiple devices can share the synchronization load, in a similar way as the torrent protocol. The more devices you have online (and synchronized), the faster an additional device will receive the data because small blocks will be fetched from all devices in parallel.
+
 ## Should I keep my device IDs secret?
 
 No. The IDs are not sensitive. Given a device ID it's possible to find
