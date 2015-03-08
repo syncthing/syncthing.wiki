@@ -1,5 +1,9 @@
 # General
 
+## What is Syncthing?
+
+Syncthing is an application that lets you synchronize your files across multiple devices. This means the creation, modification or deletion of files on one machine will automatically be replicated to your other devices. We believe your data is your data alone and you deserve to choose where it is stored. Therefore Syncthing does not upload your data to the cloud but exchanges your data across your machines as soon as they are online at the same time.
+
 ## Is it "syncthing", "Syncthing" or "SyncThing"?
 
 It's **Syncthing**, although the command and source repository is spelled `syncthing` so it may be referred to in that way as well. It's definitely not ~~SyncThing~~, even though the abbreviation `st` is used in some circumstances and file names.
@@ -63,9 +67,9 @@ Each user should run their own Syncthing instance. Be aware that you might need 
 
 No, Syncthing is not a backup application because all changes to your files (modification, deletion, etc) will be propagated to all your devices. You can enable versioning, but we (highly) encourage the use of other tools to keep your data safe from your (or our) mistakes.
 
-## Synchronisation does not complete when using multiple Android devices
+## Synchronization does not complete when using multiple Android devices
 
-Android does not support modification times (mtime) of arbitrary files. Therefore Syncthing cannot know which file has file has been updated last causing endless synchronisation efforts. This is [Issue 831](https://github.com/syncthing/syncthing/issues/831).
+Android does not support modification times (mtime) of arbitrary files. Therefore Syncthing cannot know which file has file has been updated last causing endless synchronization efforts. This is [Issue 831](https://github.com/syncthing/syncthing/issues/831).
 
 ## Why is there no iOS client?
 
