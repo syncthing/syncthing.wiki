@@ -1,14 +1,14 @@
-# General
+## General
 
-## What is Syncthing?
+### What is Syncthing?
 
 Syncthing is an application that lets you synchronize your files across multiple devices. This means the creation, modification or deletion of files on one machine will automatically be replicated to your other devices. We believe your data is your data alone and you deserve to choose where it is stored. Therefore Syncthing does not upload your data to the cloud but exchanges your data across your machines as soon as they are online at the same time.
 
-## Is it "syncthing", "Syncthing" or "SyncThing"?
+### Is it "syncthing", "Syncthing" or "SyncThing"?
 
 It's **Syncthing**, although the command and source repository is spelled `syncthing` so it may be referred to in that way as well. It's definitely not ~~SyncThing~~, even though the abbreviation `st` is used in some circumstances and file names.
 
-## How does Syncthing differ from BitTorrent Sync?
+### How does Syncthing differ from BitTorrent Sync?
 
 The two are different and not related. Syncthing and BitTorrent Sync accomplish some of the same things, namely syncing files between two or more computers.
 
@@ -18,9 +18,9 @@ Syncthing uses an open and documented protocol, and likewise the security mechan
 
 [1]: http://en.wikipedia.org/wiki/BitTorrent_Sync
 
-# Usage
+## Usage
 
-## What things are synced?
+### What things are synced?
 
 The following is *always* synchronized;
 
@@ -40,13 +40,13 @@ The following is *not* synchronized;
 * Windows, POSIX or NFS ACLs (not preserved) 
 * Devices, FIFOs, and Other Specials (ignored)
 
-## Is synchronization fast?
+### Is synchronization fast?
 
 Syncthing segments files into pieces, called blocks, to transfer data from one device to another. Therefore, multiple devices can share the synchronization load, in a similar way as the torrent protocol. The more devices you have online (and synchronized), the faster an additional device will receive the data because small blocks will be fetched from all devices in parallel.
 
 Syncthing handles renaming files and updating their metadata in an efficient manner. This means that renaming a large file will not cause a retransmission of that file. Additionally, appending data to existing large files should be handled efficiently as well.
 
-## Should I keep my device IDs secret?
+### Should I keep my device IDs secret?
 
 No. The IDs are not sensitive. Given a device ID it's possible to find
 the IP address for that node, if global discovery is enabled on it.
@@ -61,27 +61,27 @@ certificate. The world is your oyster!)
 
 See also [Device IDs](https://github.com/syncthing/syncthing/wiki/Device-IDs).
 
-## What if there is a conflict?
+### What if there is a conflict?
 
 Syncthing does not recognize conflicts. When a file has been modified on two nodes since the last sync the newer file will be synced over top of the older file. Versioning can be used to retain old data. See [Issue 22](https://github.com/syncthing/syncthing/issues/220)
 
-## How to configure multiple users on a single machine?
+### How to configure multiple users on a single machine?
 
 Each user should run their own Syncthing instance. Be aware that you might need to configure ports such that they do not overlap (see the config.xml).
 
-## Is Syncthing my ideal backup application?
+### Is Syncthing my ideal backup application?
 
 No, Syncthing is not a backup application because all changes to your files (modification, deletion, etc) will be propagated to all your devices. You can enable versioning, but we (highly) encourage the use of other tools to keep your data safe from your (or our) mistakes.
 
-## Synchronization does not complete when using multiple Android devices
+### Synchronization does not complete when using multiple Android devices
 
 Android does not support modification times (mtime) of arbitrary files. Therefore Syncthing cannot know which file has file has been updated last causing endless synchronization efforts. This is [Issue 831](https://github.com/syncthing/syncthing/issues/831).
 
-## Why is there no iOS client?
+### Why is there no iOS client?
 
 Alternative implementation Syncthing (using the Syncthing protocol) are being developed at this point in time to enable iOS support. Additionally, it seems that the next version of Go will support the darwin-arm architecture such that we can compile the mainstream code for the iOS platform.
 
-## Why does it use so much CPU?
+### Why does it use so much CPU?
 
 1. When new or changed files are detected, or Syncthing starts for the
    first time, your files are hashed using SHA-256.
@@ -92,7 +92,7 @@ Alternative implementation Syncthing (using the Syncthing protocol) are being de
 
 Hashing, compression and encryption cost CPU time. Also, using the GUI causes a certain amount of CPU usage. Note however that once things are *in sync* CPU usage should be negligible.
 
-## How can I exclude files with brackets (`[]`) in the name?
+### How can I exclude files with brackets (`[]`) in the name?
 
 The patterns in .stignore are glob patterns, where brackets are used to
 denote character ranges. That is, the pattern `q[abc]x` will match the
@@ -100,13 +100,14 @@ files `qax`, `qbx` and `qcx`.
 
 To match an actual file *called* `q[abc]x` the pattern needs to "escape" the brackets, like so: `q\[abc\]x`.
 
-## Why is the setup more complicated than BTSync?
+### Why is the setup more complicated than BTSync?
 
 Security over convenience. In Syncthing you have to setup both sides to
 connect two nodes. An attacker can't do much with a stolen node ID,
 because you have to add the node on the other side too. You have better
 control where your files are transferred.
-## How do I access the web GUI from another computer?
+
+### How do I access the web GUI from another computer?
 
 The default listening address is 127.0.0.1:8080, so you can only access
 the GUI from the same machine. Change the `GUI listen address` through 
@@ -137,13 +138,13 @@ $ ssh -L 9090:127.0.0.1:8080 user@othercomputer.example.com
 will log you into othercomputer.example.com, and present the *remote* Syncthing GUI on http://localhost:9090 on your *local* computer.
 You should not open more than one Syncthing GUI in a single browser due to conflicting X-CSRFTokens. Any modification will be rejected. See [Issue 720](https://github.com/syncthing/syncthing/issues/720#issuecomment-58159631) to work around this limitation.
 
-## Why do I see syncthing twice in task manager?
+### Why do I see syncthing twice in task manager?
 
 One process manages the other, to capture logs and manage restarts. This makes it easier to handle upgrades from within Syncthing itself, and also ensures that we get a nice log file to help us narrow down the cause for crashes and other bugs.
 
-# Development
+## Development
 
-## Why are you being so hard on my pull request?
+### Why are you being so hard on my pull request?
 
 This isn't actually a frequently asked question as such, but I've
 *thought* it enough times myself when contributing to other projects
@@ -203,7 +204,7 @@ not more. If the pull request seems like it would add significantly to
 the maintainer workload, there will probably be some resistance to
 accepting it. ;)
 
-## Why is it written in Go?
+### Why is it written in Go?
 
 Here's a non exhaustive list of the advantages I see in Go. Note that
 these are by no means exclusive to Go - there are other languages that
