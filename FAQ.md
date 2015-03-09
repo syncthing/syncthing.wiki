@@ -63,7 +63,7 @@ See also [Device IDs](https://github.com/syncthing/syncthing/wiki/Device-IDs).
 
 ### What if there is a conflict?
 
-Syncthing does not recognize conflicts. When a file has been modified on two nodes since the last sync the newer file will be synced over top of the older file. Versioning can be used to retain old data. See [Issue 22](https://github.com/syncthing/syncthing/issues/220)
+Syncthing does not recognize conflicts. When a file has been modified on two devices simultaneously, it is not deterministic which file will get synced by peer devices. Also, different peers might end up with different version (different side of the conflict) of the file. Versioning can be used to retain old data. See [Issue 22](https://github.com/syncthing/syncthing/issues/220)
 
 ### How to configure multiple users on a single machine?
 
