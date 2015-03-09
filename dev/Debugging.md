@@ -4,17 +4,15 @@ There's a lot that happens behind the covers, and syncthing is generally quite s
 
 The environment variable `STTRACE` can be set to a comma separated list of "facilities", to enable extra debugging information for said facility. A facility generally maps to a Go package, although there are a few extra that map to parts of the `main` package. Currently, the following facilities are supported (an up to date list is always printed by `syncthing --help`):
 
-```
-               - "beacon"   (the beacon package)
-               - "discover" (the discover package)
-               - "files"    (the files package)
-               - "net"      (the main package; connections & network messages)
-               - "model"    (the model package)
-               - "scanner"  (the scanner package)
-               - "upnp"     (the upnp package)
-               - "xdr"      (the xdr package)
-               - "all"      (all of the above)
-```
+- `beacon`   (the beacon package)
+- `discover` (the discover package)
+- `files`    (the files package)
+- `net`      (the main package; connections & network messages)
+- `model`    (the model package)
+- `scanner`  (the scanner package)
+- `upnp`     (the upnp package)
+- `xdr`      (the xdr package)
+- `all`      (all of the above)
 
 The debug output is often of the kind that it doesn't make much sense without looking at the code. The purpose of the different packages / facilities are something like this:
 
