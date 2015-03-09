@@ -30,6 +30,7 @@ This page lists integrations, addons and packagings of syncthing created by the 
 ### ArchLinux
 
 * https://www.archlinux.org/packages/?name=syncthing
+* https://www.archlinux.org/packages/?name=syncthing-gtk
 * https://aur.archlinux.org/packages/syncthing-inotify/
 
 ### arkOS
