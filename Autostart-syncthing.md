@@ -114,4 +114,11 @@ journalctl -e --user-unit=syncthing.service
 
 #### Debugging
 
-If you are asked on the bugtracker to start syncthing with specific environment variables it will not work the easy way. Systemd isolates each service and it cannot access global environment variables. The solution is to add this variables to the service file instead. Just use `systemctl edit syncthing@myuser.service` or `systemctl --user edit syncthing.service`. This will create an additional configuration file automatically and you can define (or overwrite) further service parameters like e.g. `Environment=STTRACE=model`.
+If you are asked on the bugtracker to start syncthing with specific environment variables it will not work the easy way. Systemd isolates each service and it cannot access global environment variables. The solution is to add this variables to the service file instead. Just use:
+
+```
+systemctl edit syncthing@myuser.service  
+systemctl --user edit syncthing.service
+```
+
+This will create an additional configuration file automatically and you can define (or overwrite) further service parameters like e.g. `Environment=STTRACE=model`.
