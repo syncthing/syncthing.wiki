@@ -1,97 +1,91 @@
 This page lists integrations, addons and packagings of syncthing created by the community. Like all documentation pages, it's wiki editable so feel free to edit and add your own.
 
-# GUI Wrappers
+## GUI Wrappers
 
-## Cross-platform
+### Cross-platform
 
-https://github.com/syncthing/syncthing-gtk
+* https://github.com/syncthing/syncthing-gtk
+* https://github.com/alex2108/syncthing-tray (Tray icon only)
 
-https://github.com/alex2108/syncthing-tray (Tray icon only)
+### Android
 
-## Android
+* https://github.com/syncthing/syncthing-android
 
-https://github.com/syncthing/syncthing-android
+### Ubuntu
 
-## Ubuntu
+* https://github.com/icaruseffect/syncthing-ubuntu-indicator
 
-https://github.com/icaruseffect/syncthing-ubuntu-indicator
+### Windows
 
-## Windows
+* https://github.com/iss0/SyncthingTray
+* https://github.com/bloones/SyncThingWin (Windows service helper and tray icon)
+* https://github.com/canton7/SyncTrayzor (Windows host for Syncthing. Installer, auto-start, built-in browser, tray icon, folder watcher, and more) 
 
-https://github.com/iss0/SyncthingTray
+### OS X
 
-https://github.com/bloones/SyncThingWin (Windows service helper and tray icon)
+* https://github.com/m0ppers/syncthing-bar
 
-https://github.com/canton7/SyncTrayzor (Windows host for Syncthing. Installer, auto-start, built-in browser, tray icon, folder watcher, and more) 
+## Packages and Bundlings
 
-## OS X
+### ArchLinux
 
-https://github.com/m0ppers/syncthing-bar
+* https://www.archlinux.org/packages/?name=syncthing
+* https://aur.archlinux.org/packages/syncthing-inotify/
 
-# Packages and Bundlings
-
-## ArchLinux
-
-https://www.archlinux.org/packages/?name=syncthing
-
-## arkOS
+### arkOS
 
 Syncthing is included in arkOS, https://arkos.io/.
 
-## Debian / Ubuntu
+### Debian / Ubuntu
 
-PPA: https://launchpad.net/~ytvwld/+archive/ubuntu/syncthing
+* PPA: https://launchpad.net/~ytvwld/+archive/ubuntu/syncthing
+* Syncthing GTK PPA: https://launchpad.net/~nilarimogard/+archive/ubuntu/webupd8/
+* https://discourse.syncthing.net/t/lxle-a-respin-of-lubuntu-now-has-syncthing-included-by-default/1392
 
-Syncthing GTK PPA: https://launchpad.net/~nilarimogard/+archive/ubuntu/webupd8/
+### Docker
 
-https://discourse.syncthing.net/t/lxle-a-respin-of-lubuntu-now-has-syncthing-included-by-default/1392
+* https://github.com/firecat53/dockerfiles/tree/master/syncthing (runs Syncthing and/or builds the binary from source)
+* https://github.com/firecat53/dockerfiles/tree/master/syncthing_discovery (Global announce server in a container)
+* https://github.com/joeybaker/docker-syncthing/ A fully baked docker container that allows custom config and will keep your settings and data past docker image restarts.
 
-## Docker
+### Fedora
 
-https://github.com/firecat53/dockerfiles/tree/master/syncthing (runs Syncthing and/or builds the binary from source)
+* https://github.com/thunderbirdtr/syncthing_rpm (SRPM, binary packages coming)
 
-https://github.com/firecat53/dockerfiles/tree/master/syncthing_discovery (Global announce server in a container)
+### FreeBSD
 
-https://github.com/joeybaker/docker-syncthing/ A fully baked docker container that allows custom config and will keep your settings and data past docker image restarts.
+* http://www.freshports.org/net/syncthing/
 
-## Fedora
+### OpenSUSE
 
-https://github.com/thunderbirdtr/syncthing_rpm (SRPM, binary packages coming)
+* http://software.opensuse.org/package/syncthing
 
-## FreeBSD
+### Synology NAS
 
-http://www.freshports.org/net/syncthing/
+* http://cytec.us/spk/    Add url to Package Center in DSM. **(Syno boxes with limited CPU & memory resources may struggle syncing large repos.)
 
-## OpenSUSE
+### QNAP NAS
 
-http://software.opensuse.org/package/syncthing
+* http://forum.qnap.com/viewtopic.php?f=320&t=97035&start=45#p429896 QPKG (Qnap Package) Available for ALL models x86, x86_64, Arm (all including new models)
 
-## Synology NAS
+## Integrations
 
-http://cytec.us/spk/    Add url to Package Center in DSM. **(Syno boxes with limited CPU & memory resources may struggle syncing large repos.)
-
-## QNAP NAS
-
-http://forum.qnap.com/viewtopic.php?f=320&t=97035&start=45#p429896 QPKG (Qnap Package) Available for ALL models x86, x86_64, Arm (all including new models)
-
-# Integrations
-
-## REST API Bindings
+### REST API Bindings
 
 * Ruby: https://github.com/retgoat/syncthing-ruby
 
-## Ports
+### Ports
 
 * Swift: https://github.com/dapperstout/pulse-swift
 * Java: https://github.com/dapperstout/pulse-java
 * PHP: https://github.com/cebe/pulse-php-discover (Only Discovery so far)
 
-## Configuration management
+### Configuration management
 
 * Saltstack: https://bitbucket.org/StartledPhoenix/saltstack-syncthing
 * Puppet: https://github.com/whefter/puppet-syncthing
 * Command line interface: https://github.com/syncthing/syncthing-cli
 
-# Other
+## Other
 
 [Pulse](http://ind.ie/pulse/) is a rebranding / fork of syncthing.
