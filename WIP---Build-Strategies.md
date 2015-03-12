@@ -8,7 +8,7 @@
 
 The last one is non-negotiable. The first one is highly desirable.
 
-## Current
+## Current system
 
 Version is decided by git tag, defaults to `unknown-dev`, can be overridden manually.
 
