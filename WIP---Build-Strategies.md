@@ -28,7 +28,7 @@ We could keep a release branch. At each release point, we merge master into the 
 
  2. Version is `unknown-dev` for `go get` and `go install` (because they build from master).
 
- 3. Builds from master will have an at best meaningless version (something like v0.10+167 for a build between v0.10.27 an v0.10.28) since the relevant tags will be on the release branch instead.
+ 3. Builds from master will have an at best meaningless version (something like `v0.10+167` for a build between `v0.10.27` an `v0.10.28`) since the relevant tags will be on the release branch instead.
 
 Number three is the pain point, and is worse than in the current setup since it happens *all the time*.
 
