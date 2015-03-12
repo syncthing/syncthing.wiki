@@ -42,4 +42,4 @@ We could tag releases from master as currently. First we do a commit that update
 
  3. Builds from master will be tagged `v0.10.27+10` and so on like now.
 
-It's a bunch of busywork at release time, but maybe acceptable...
+It's a bunch of busywork at release time, but maybe acceptable... Scriptable, of course.
