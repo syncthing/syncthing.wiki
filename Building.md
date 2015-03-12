@@ -84,3 +84,9 @@ The options `-no-upgrade`, `-goos` and `-goarch` can be given to influence `inst
  * `go run build.go -goos linux -goarch 386 tar` -- build a tar.gz distribution of syncthing for linux-386.
 
  * `go run build.go -goos windows -no-upgrade zip` -- build a zip distribution of syncthing for Windows (current architecture) with upgrading disabled.
+
+## Building without Git
+
+Syncthing can be built perfectly fine from a source tarball of course. The only difference is that it doesn't know what version it is, because that is determined from Git tags. To overcome this, you must pass the `-version` flag to build.go, like so:
+
+`go run build.go -version v0.10.26 tar` -- build a tar.gz distribution of syncthing for the current OS/arch, tagged as `v0.10.26`.
