@@ -40,6 +40,6 @@ We could tag releases from master as currently. First we do a commit that update
 
  2. Version is `v0.10.27-dev` for `go get` and `go install` (because they build from master).
 
- 3. Builds from master will be tagged `v0.10.27+10` and so on like now,
+ 3. Builds from master will be tagged `v0.10.27+10` and so on like now.
 
 It's a bunch of busywork at release time, but maybe acceptable...
