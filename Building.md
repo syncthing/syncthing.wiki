@@ -87,6 +87,6 @@ The options `-no-upgrade`, `-goos` and `-goarch` can be given to influence `inst
 
 ## Building without Git
 
-Syncthing can be built perfectly fine from a source tarball of course. The process is almost the same as above, with the difference being that it doesn't know what version it is because that is determined from Git tags. To overcome this you must pass the `-version` flag to build.go, like so:
+Syncthing can be built perfectly fine from a source tarball of course. The process is almost the same as above, with the difference being that it doesn't know what version it is because that is determined from Git tags. To overcome this you must pass the `-version` flag to build.go. If you are building something that will be installed as a package (Debian, RPM, ...) you almost certainly want to use `-no-upgrade` as well to prevent the built in upgrade system from being activated.
 
-`go run build.go -version v0.10.26 tar` -- build a tar.gz distribution of syncthing for the current OS/arch, tagged as `v0.10.26`.
+ * `go run build.go -version v0.10.26 -no-upgrade tar` -- build a tar.gz distribution of syncthing for the current OS/arch, tagged as `v0.10.26`, with upgrades disabled.
