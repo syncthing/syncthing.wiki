@@ -36,10 +36,10 @@ Number three is the pain point, and is worse than in the current setup since it 
 
 We could tag releases from master as currently. First we do a commit that updates the version in source to the release version (`v0.10.27`). This is tagged, built and released. Then we immediately have another commit that updates the version in the source to a dev version. (`v0.10.27-dev`).
 
- 1. Version is the correct release version when building from tarball
+ 1. Version is the correct release version when building from tarball.
 
  2. Version is `v0.10.27-dev` for `go get` and `go install` (because they build from master).
 
- 3. Builds from master will be tagged `v0.10.27-dev+10` and so on, which is OK.
+ 3. Builds from master will be tagged `v0.10.27+10` and so on like now,
 
 It's a bunch of busywork at release time, but maybe acceptable...
