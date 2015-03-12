@@ -1,0 +1,27 @@
+## Current
+
+Version is decided by git tag, defaults to `unknown-dev`, can be overridden manually.
+
+ 1. `go get` and plain `go install` result in `unknown-dev`. This is desired because we have no idea what source the binary was built from.
+
+ 2. Builds from master are nicely tagged as previous-version + increasing-number so they are at a glance identifiable for what they are.
+
+ 3. Building from tarball is annoying, defaulting to `unknown-dev` so version must be provided manually.
+
+ Number three is the pain point.
+
+## With release branch
+
+We could keep a release branch. At each release point, we merge master into the release branch, update the version in the source, tag it, and release.
+
+ 1. Version is the correct release version when building from tarball
+
+ 2. Version is `unknown-dev` for `go get` and `go install` (because they build from master).
+
+ 3. Builds from master will have an at best meaningless version (something like v0.10+167) for a build between v0.10.27 an v0.10.28 since the relevant tags will be on the release branch instead.
+
+Number three is the pain point, and is worse than in the current setup since it happens *all the time*.
+
+## ???
+
+What else?
