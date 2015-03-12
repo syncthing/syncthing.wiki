@@ -1,3 +1,13 @@
+## Desirable properties
+
+ - Builds from git source should describe where they came from - i.e. closest version number, commits since then, and a hash.
+
+ - Builds from release tarballs should have the right version by default.
+
+ - Builds of tarballs from random commits on master *should not* pretend to be a real release version.
+
+The last one is non-negotiable. The first one is highly desirable.
+
 ## Current
 
 Version is decided by git tag, defaults to `unknown-dev`, can be overridden manually.
@@ -8,7 +18,7 @@ Version is decided by git tag, defaults to `unknown-dev`, can be overridden manu
 
  3. Building from tarball is annoying, defaulting to `unknown-dev` so version must be provided manually.
 
- Number three is the pain point.
+Number three is the pain point.
 
 ## With release branch
 
@@ -18,7 +28,7 @@ We could keep a release branch. At each release point, we merge master into the 
 
  2. Version is `unknown-dev` for `go get` and `go install` (because they build from master).
 
- 3. Builds from master will have an at best meaningless version (something like v0.10+167) for a build between v0.10.27 an v0.10.28 since the relevant tags will be on the release branch instead.
+ 3. Builds from master will have an at best meaningless version (something like v0.10+167 for a build between v0.10.27 an v0.10.28) since the relevant tags will be on the release branch instead.
 
 Number three is the pain point, and is worse than in the current setup since it happens *all the time*.
 
