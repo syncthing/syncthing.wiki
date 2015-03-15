@@ -16,7 +16,7 @@ Create a new, signed tag on master, with the version as comment, and push it:
 
 ```bash
 $ git tag -a -s -u release@syncthing.net -m v0.10.15 v0.10.15
-$ git push origin v0.10.15
+$ git push --tags
 ```
 
 The build server will build packages under the job `syncthing-release`. Wait for this to complete successfully before moving on.
