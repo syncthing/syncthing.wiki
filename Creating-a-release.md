@@ -19,7 +19,7 @@ $ git tag -a -s -u release@syncthing.net -m v0.10.15 v0.10.15
 $ git push
 ```
 
-The build server will build packages under the job `syncthing-release`.
+The build server will build packages under the job `syncthing-release`. Wait for this to complete successfully before moving on.
 
 Run `./changelog.sh` (in the repo) to create the changelog comparison from the previous release. Copy to clipboard.
 
