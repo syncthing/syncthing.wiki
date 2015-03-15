@@ -2,8 +2,6 @@
 
  - Push access to the syncthing repo, for pushing a new tag.
 
- - Web account on build server, for forcing a rebuild.
-
  - SSH account on build server, member of the `jenkins` group, for accessing and signing the releases.
 
  - The release signing key on your GPG keyring on your own computer (for signing the tag) and your account on the build server (for signing the release). In a pinch, having it just on the build server will do since you can run git there to create, sign and push the tag.
@@ -21,7 +19,7 @@ $ git tag -a -s -u release@syncthing.net -m v0.10.15 v0.10.15
 $ git push
 ```
 
-Log in on the Jenkins web interface and force a rebuild of the `syncthing` and `syncthing-solaris` jobs so these get built with the correct version tagged. Let the build complete and verify the generated archives are named correctly.
+The build server will build packages under the job `syncthing-release`.
 
 Run `./changelog.sh` (in the repo) to create the changelog comparison from the previous release. Copy to clipboard.
 
