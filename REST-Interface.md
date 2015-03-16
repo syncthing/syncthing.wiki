@@ -8,6 +8,13 @@ To use the POST methods, or any method when authentication is enabled, an API ke
 
 Returns a `{"ping": "pong"}` object.
 
+```bash
+$ curl -s http://localhost:8080/rest/ping | json
+{
+  "ping": "pong"
+}
+```
+
 ## GET /rest/version
 
 Restuns the current syncthing version information.
@@ -16,9 +23,9 @@ Restuns the current syncthing version information.
 $ curl -s http://localhost:8080/rest/version | json
 {
   "arch": "amd64",
-  "longVersion": "syncthing v0.9.17+2-gd7956dd-dirty (go1.3.1 darwin-amd64 default) jb@jborg-mbp.local 2014-09-18 10:52:45 UTC",
+  "longVersion": "syncthing v0.10.27+3-gea8c3de (go1.4 darwin-amd64 default) jb@syno 2015-03-16 11:01:29 UTC",
   "os": "darwin",
-  "version": "v0.9.17+2-gd7956dd-dirty"
+  "version": "v0.10.27+3-gea8c3de"
 }
 ```
 
@@ -29,24 +36,28 @@ Returns information about the current status of a folder.
 Parameters: `folder`, the ID of a folder.
 
 ```bash
-$ curl -s http://localhost:8080/rest/model?folder=lightroom | jsonpp
+$ curl -s http://localhost:8080/rest/model?folder=lightroom | json
 {
   # latest version according to cluster:
-  "globalBytes": 5429128994,
-  "globalDeleted": 452,
-  "globalFiles": 23547,
+  "globalBytes": 13173473780,
+  "globalDeleted": 1847,
+  "globalFiles": 42106,
   # what we have locally:
-  "localBytes": 5428313970,
-  "localDeleted": 452,
-  "localFiles": 23536,
+  "localBytes": 13173473780,
+  "localDeleted": 1847,
+  "localFiles": 42106,
   # which part of what we have locally is the latest cluster verision:
-  "inSyncBytes": 5428313970,
-  "inSyncFiles": 13280,
+  "inSyncBytes": 13173473780,
+  "inSyncFiles": 42106,
   # which part of what we have locally should be fetched from the cluster:
-  "needBytes": 815024,
-  "needFiles": 10267,
-  "state": "idle"  # idle, scanning, cleaning or syncing
-  "invalid": "",  # non-empty if the folder is stopped due to being invalid
+  "needBytes": 0,
+  "needFiles": 0,
+  # various other metadata
+  "ignorePatterns": true,
+  "invalid": "",
+  "state": "idle",
+  "stateChanged": "2015-03-16T21:47:28.750853241+01:00",
+  "version": 71989
 }
 ```
 
@@ -55,14 +66,21 @@ $ curl -s http://localhost:8080/rest/model?folder=lightroom | jsonpp
 Returns the list of current connections and some metadata associated with the connection/peer.
 
 ```bash
-$ curl -s http://localhost:8080/rest/connections | jsonpp
+$ curl -s http://localhost:8080/rest/connections | json
 {
-  "LGFPDIT7SKNNJVJZA4FC7QNCRKCE753K72BW5QD2FOZ7FRFEP57Q": {
-    "At": "2014-05-12T22:15:29.554958764-03:00",
-    "InBytesTotal": 3064376,
-    "OutBytesTotal": 2661387,
-    "Address": "192.162.129.11:22000",
-    "ClientVersion": "v0.8.5"
+  "SMAHWLH-AP74FAB-QWLDYGV-Q65ASPL-GAAR2TB-KEF5FLB-DRLZCPN-DJBFZAG": {
+    "address": "172.21.20.78:22000",
+    "at": "2015-03-16T21:51:38.672758819+01:00",
+    "clientVersion": "v0.10.27",
+    "inBytesTotal": 415980,
+    "outBytesTotal": 396300
+  },
+  "total": {
+    "address": "",
+    "at": "2015-03-16T21:51:38.672868814+01:00",
+    "clientVersion": "",
+    "inBytesTotal": 415980,
+    "outBytesTotal": 396300
   }
 }
 ```
@@ -83,7 +101,7 @@ $ curl -s 'http://localhost:8080/rest/completion?device=ZJCXQL7-M3NP4IC-4KQ7WFU-
 Returns the current configuration.
 
 ```bash
-$ curl -s http://localhost:8080/rest/config | jsonpp
+$ curl -s http://localhost:8080/rest/config | json
 {
  # etc
 }
@@ -94,8 +112,10 @@ $ curl -s http://localhost:8080/rest/config | jsonpp
 Returns whether the config is in sync, i.e. whether the running configuration is the same as that on disk.
 
 ```bash
-$ curl -s http://localhost:8080/rest/config/sync
-{"configInSync":true}
+$ curl -s http://localhost:8080/rest/config/sync | json
+{
+  "configInSync": true
+}
 ```
 
 ## GET /rest/system
@@ -103,14 +123,19 @@ $ curl -s http://localhost:8080/rest/config/sync
 Returns information about current system status and resource usage.
 
 ```bash
-$ curl -s http://localhost:8080/rest/system | jsonpp
+$ curl -s http://localhost:8080/rest/system | json
 {
-  "alloc": 32147752,  # allocated memory, in use
-  "cpuPercent": 0.669829340548344,
-  "extAnnounceOK":{"udp4://announce.syncthing.net:22026":true},  # one entry for each configured announce server, true if we are registered with the announce server, false on failure, absent if disabled
-  "goroutines": 34,
-  "myID": "P56IOI7MZJNU2IQGDREYDM2MGTMGL3BXNPQ6W5BTBBZ4TJXZWICQ",
-  "sys": 66463976  # allocated memory, total
+  "alloc": 30618136,
+  "cpuPercent": 0.006944836512046966,
+  "extAnnounceOK": {
+    "udp4://announce.syncthing.net:22026": true,
+    "udp6://announce-v6.syncthing.net:22026": true
+  },
+  "goroutines": 49,
+  "myID": "P56IOI7-MZJNU2Y-IQGDREY-DM2MGTI-MGL3BXN-PQ6W5BM-TBBZ4TJ-XZWICQ2",
+  "pathSeparator": "/",
+  "sys": 42092792,
+  "tilde": "/Users/jb"
 }
 ```
 
@@ -123,8 +148,8 @@ $ curl -s http://localhost:8080/rest/errors | json
 {
   "errors": [
     {
-      "Time": "2014-09-18T12:59:26.549953186+02:00",
-      "Error": "This is an error string"
+      "time": "2014-09-18T12:59:26.549953186+02:00",
+      "error": "This is an error string"
     }
   ]
 }
@@ -166,9 +191,9 @@ Checks for a possible upgrade and returns an object describing the newest versio
 ```bash
 $ curl -s http://localhost:8080/rest/upgrade | json
 {
-  "latest": "v0.9.17",
-  "newer": false,  # whether the latest released version is newer than the currently running
-  "running": "v0.9.17+5-gb1a31d3"
+  "latest": "v0.10.27",
+  "newer": false,
+  "running": "v0.10.27+5-g36c93b7"
 }
 ```
 
@@ -177,22 +202,14 @@ $ curl -s http://localhost:8080/rest/upgrade | json
 Takes one parameter, `folder`, and returns the content of the `.stignore` as the `ignore` field. A second field, `patterns`, provides a compiled version of all included ignore patterns in the form of regular expressions. Excluded items in the `patterns` field have a nonstandard `(?exclude)` marker in front of the regular expression.
 
 ```bash
-$ curl -s http://localhost:8080/rest/ignores?folder=default | json_pp
+$ curl -s http://localhost:8080/rest/ignores?folder=lightroom | json
 {
-   "ignore" : [
-      "Thumbs.db",
-      "#include anotherfile",
-      "",
-      "// Comment",
-      "somefile"
-   ],
-   "patterns": [
-    "(?i)^\\.DS_Store$",
-    "(?i)^.*/\\.DS_Store$",
-    "(?i)^Thumbs\\.db$",
-    "(?i)^.*/Thumbs\\.db$",
-    "(?exclude)(?i)^importantFile$",
-    "(?exclude)(?i)^.*/importantFile$"
+  "ignore": [
+    "/Backups"
+  ],
+  "patterns": [
+    "(?i)^Backups$",
+    "(?i)^Backups/.*$"
   ]
 }
 ```
@@ -207,22 +224,22 @@ $ curl -s http://localhost:8080/rest/need?folder=default | json_pp
    # Files currently being downloaded
    "progress": [
       {
-         "Name": "file1",
-         "Flags": 0,
-         "Modified": 123123,
-         "Version": 100,
-         "LocalVersion": 99,
-         "NumBlocks": 999,
-         "Size": 130940928
+         "name": "file1",
+         "flags": 0,
+         "modified": 123123,
+         "version": 100,
+         "localVersion": 99,
+         "numBlocks": 999,
+         "size": 130940928
       },
       {
-         "Name": "file2",
-         "Flags": 0,
-         "Modified": 123123,
-         "Version": 100,
-         "LocalVersion": 99,
-         "NumBlocks": 999,
-         "Size": 130940928
+         "name": "file2",
+         "flags": 0,
+         "modified": 123123,
+         "version": 100,
+         "localVersion": 99,
+         "numBlocks": 999,
+         "size": 130940928
       }
    ],
    # Files queued to be downloaded next (as per array order)
