@@ -259,7 +259,7 @@ $ curl -s http://localhost:8080/rest/need?folder=default | json_pp
 Returns the data sent in the anonymous usage report.
 
 ```bash
-$ $ curl -s http://localhost:8080/rest/report | json
+$ curl -s http://localhost:8080/rest/report | json
 {
   "folderMaxFiles": 42106,
   "folderMaxMiB": 12563,
