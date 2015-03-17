@@ -29,7 +29,7 @@ The following is *always* synchronized;
 The following is synchronized or not, depending;
 
 * File Permissions (When supported by file system. On Windows, only the read only bit is synchronized)
-* Symbolic Links (When supported by the OS. On Windows Vista and up, requires administrator privileges)
+* Symbolic Links (When supported by the OS. On Windows Vista and up, requires administrator privileges. Links are synced as is and are not followed.)
 
 The following is *not* synchronized;
 
