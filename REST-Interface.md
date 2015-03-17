@@ -17,7 +17,7 @@ $ curl -s http://localhost:8080/rest/ping | json
 
 ## GET /rest/version
 
-Restuns the current syncthing version information.
+Returns the current syncthing version information.
 
 ```bash
 $ curl -s http://localhost:8080/rest/version | json
