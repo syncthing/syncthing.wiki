@@ -20,6 +20,7 @@ This page lists integrations, addons and packagings of syncthing created by the 
 * https://github.com/iss0/SyncthingTray
 * https://github.com/bloones/SyncThingWin (Windows service helper and tray icon)
 * https://github.com/canton7/SyncTrayzor (Windows host for Syncthing. Installer, auto-start, built-in browser, tray icon, folder watcher, and more) 
+* https://github.com/kreischweide/metrothing (Windows UI to monitor multiple Synchthing instances through the REST API)
 
 ### OS X
 
