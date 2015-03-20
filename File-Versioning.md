@@ -1,5 +1,3 @@
-[SyncThing version at the time of writing: __0.10.24__] 
-
 There are 3 types of File Versioning. Note: When you select each in the web interface, a short description of each is shown to help you decide.
 
 ## No File Versioning
