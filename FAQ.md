@@ -75,7 +75,7 @@ No, Syncthing is not a backup application because all changes to your files (mod
 
 ### Synchronization does not complete when using multiple Android devices
 
-Android does not support modification times (mtime) of arbitrary files. Therefore Syncthing cannot know which file has file has been updated last causing endless synchronization efforts. This is [Issue 831](https://github.com/syncthing/syncthing/issues/831).
+Android does not support modification times (mtime) of arbitrary files. Therefore Syncthing cannot know which file has been updated last causing endless synchronization efforts. This is [Issue 831](https://github.com/syncthing/syncthing/issues/831).
 
 ### Why is there no iOS client?
 
