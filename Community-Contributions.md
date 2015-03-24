@@ -54,6 +54,8 @@ Syncthing is included in arkOS, https://arkos.io/.
 
 * https://github.com/thunderbirdtr/syncthing_rpm (SRPM, binary packages coming)
 
+* https://copr.fedoraproject.org/coprs/tune2fs/syncthing/ (RPMs, based on https://github.com/thunderbirdtr/syncthing_rpm)
+
 ### FreeBSD
 
 * http://www.freshports.org/net/syncthing/
