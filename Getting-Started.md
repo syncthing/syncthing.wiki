@@ -20,7 +20,7 @@ $ syncthing
 [ANSMX] 15:57:05 INFO: My ID: ANSMXYD-E6CF3JC-TCVPYGF-GXJPHSJ-MKUXBUQ-ZSPOKXH-...
 [ANSMX] 15:57:05 INFO: No config file; starting with empty defaults
 [ANSMX] 15:57:05 INFO: Edit gs1/config.xml to taste or use the GUI
-[ANSMX] 15:57:05 INFO: Starting web GUI on http://127.0.0.1:8080/
+[ANSMX] 15:57:05 INFO: Starting web GUI on http://127.0.0.1:8384/
 [ANSMX] 15:57:05 INFO: Loading HTTPS certificate: open gs1/https-cert.pem: no ...
 [ANSMX] 15:57:05 INFO: Creating new HTTPS certificate
 [ANSMX] 15:57:05 INFO: Generating RSA key and certificate for syno...
@@ -38,7 +38,7 @@ At this point syncthing will also have set up a folder called `default` for you,
 
 ## Configuring
 
-The admin GUI starts automatically and remains available on http://localhost:8080/. It should look something like this:
+The admin GUI starts automatically and remains available on http://localhost:8384/. It should look something like this:
 
 ![img/gs1.png](img/gs1.png)
 

@@ -109,21 +109,21 @@ control where your files are transferred.
 
 ### How do I access the web GUI from another computer?
 
-The default listening address is 127.0.0.1:8080, so you can only access
+The default listening address is 127.0.0.1:8384, so you can only access
 the GUI from the same machine. Change the `GUI listen address` through 
-the web UI from `127.0.0.1:8080` to `0.0.0.0:8080` or change the 
+the web UI from `127.0.0.1:8384` to `0.0.0.0:8384` or change the 
 config.xml:
 
 ```xml
 <gui enabled="true" tls="false">
-  <address>127.0.0.1:8080</address>
+  <address>127.0.0.1:8384</address>
 ```
 
 to
 
 ```xml
 <gui enabled="true" tls="false">
-  <address>0.0.0.0:8080</address>
+  <address>0.0.0.0:8384</address>
 ```
 
 Then the GUI is accessible from everywhere. You should most likely set a
@@ -132,7 +132,7 @@ password and enable HTTPS now. You can do this from inside the GUI.
 If both your computers are Unixy (Linux, Mac, etc) You can also leave the GUI settings at default and use an ssh port forward to access it. For example,
 
 ```bash
-$ ssh -L 9090:127.0.0.1:8080 user@othercomputer.example.com
+$ ssh -L 9090:127.0.0.1:8384 user@othercomputer.example.com
 ```
 
 will log you into othercomputer.example.com, and present the *remote* Syncthing GUI on http://localhost:9090 on your *local* computer.

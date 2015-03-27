@@ -13,7 +13,7 @@ There is currently no installer available for Windows. However automatically run
 8. Click **Start**, click **All Programs**, then click **Startup**. Right-click on **Startup** then click **Open** (like [this](http://i.imgur.com/cD9gAlF.png))
 9. Paste the shortcut (right-click in the folder and choose **Paste**, or press `CTRL+V`)
 
-Syncthing will now automatically start the next time Windows boots. No console or browser window will pop-up. Access the interface by browsing to [http://localhost:8080/](http://localhost:8080/)
+Syncthing will now automatically start the next time Windows boots. No console or browser window will pop-up. Access the interface by browsing to [http://localhost:8384/](http://localhost:8384/)
  
 If you prefer slower indexing but a more responsive system during scans, copy the following command instead of the command in step 5:
 
@@ -45,7 +45,7 @@ First, download syncthing for Mac: https://github.com/syncthing/syncthing/releas
 4. Log out and back in again. Or, if you do not want to log out, you can run this command in terminal: 
 `launchctl load ~/Library/LaunchAgents/syncthing.plist`
 
-**Note:** You probably want to turn off "Start Browser" in the web GUI settings to avoid it opening a browser window on each login. Then, to access the GUI type 127.0.0.1:8080 (by default) into Safari.
+**Note:** You probably want to turn off "Start Browser" in the web GUI settings to avoid it opening a browser window on each login. Then, to access the GUI type 127.0.0.1:8384 (by default) into Safari.
 
 ## Linux
 ### Ubuntu like systems

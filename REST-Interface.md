@@ -9,7 +9,7 @@ To use the POST methods, or any method when authentication is enabled, an API ke
 Returns a `{"ping": "pong"}` object.
 
 ```bash
-$ curl -s http://localhost:8080/rest/ping | json
+$ curl -s http://localhost:8384/rest/ping | json
 {
   "ping": "pong"
 }
@@ -20,7 +20,7 @@ $ curl -s http://localhost:8080/rest/ping | json
 Returns the current syncthing version information.
 
 ```bash
-$ curl -s http://localhost:8080/rest/version | json
+$ curl -s http://localhost:8384/rest/version | json
 {
   "arch": "amd64",
   "longVersion": "syncthing v0.10.27+3-gea8c3de (go1.4 darwin-amd64 default) jb@syno 2015-03-16 11:01:29 UTC",
@@ -36,7 +36,7 @@ Returns information about the current status of a folder.
 Parameters: `folder`, the ID of a folder.
 
 ```bash
-$ curl -s http://localhost:8080/rest/model?folder=lightroom | json
+$ curl -s http://localhost:8384/rest/model?folder=lightroom | json
 {
   # latest version according to cluster:
   "globalBytes": 13173473780,
@@ -66,7 +66,7 @@ $ curl -s http://localhost:8080/rest/model?folder=lightroom | json
 Returns the list of current connections and some metadata associated with the connection/peer.
 
 ```bash
-$ curl -s http://localhost:8080/rest/connections | json
+$ curl -s http://localhost:8384/rest/connections | json
 {
   "SMAHWLH-AP74FAB-QWLDYGV-Q65ASPL-GAAR2TB-KEF5FLB-DRLZCPN-DJBFZAG": {
     "address": "172.21.20.78:22000",
@@ -90,7 +90,7 @@ $ curl -s http://localhost:8080/rest/connections | json
 Returns the completion percentage (0 to 100) for a given device and folder. Takes `device` and `folder` parameters.
 
 ```bash
-$ curl -s 'http://localhost:8080/rest/completion?device=ZJCXQL7-M3NP4IC-4KQ7WFU-3NANYUX-AD74QRL-Q5LJ7BH-72KYZHK-GHTAOAK&folder=lightroom' | json
+$ curl -s 'http://localhost:8384/rest/completion?device=ZJCXQL7-M3NP4IC-4KQ7WFU-3NANYUX-AD74QRL-Q5LJ7BH-72KYZHK-GHTAOAK&folder=lightroom' | json
 {
   "completion": 0
 }
@@ -101,7 +101,7 @@ $ curl -s 'http://localhost:8080/rest/completion?device=ZJCXQL7-M3NP4IC-4KQ7WFU-
 Returns the current configuration.
 
 ```bash
-$ curl -s http://localhost:8080/rest/config | json
+$ curl -s http://localhost:8384/rest/config | json
 {
  # etc
 }
@@ -112,7 +112,7 @@ $ curl -s http://localhost:8080/rest/config | json
 Returns whether the config is in sync, i.e. whether the running configuration is the same as that on disk.
 
 ```bash
-$ curl -s http://localhost:8080/rest/config/sync | json
+$ curl -s http://localhost:8384/rest/config/sync | json
 {
   "configInSync": true
 }
@@ -123,7 +123,7 @@ $ curl -s http://localhost:8080/rest/config/sync | json
 Returns information about current system status and resource usage.
 
 ```bash
-$ curl -s http://localhost:8080/rest/system | json
+$ curl -s http://localhost:8384/rest/system | json
 {
   "alloc": 30618136,
   "cpuPercent": 0.006944836512046966,
@@ -144,7 +144,7 @@ $ curl -s http://localhost:8080/rest/system | json
 Returns the list of recent errors.
 
 ```bash
-$ curl -s http://localhost:8080/rest/errors | json
+$ curl -s http://localhost:8384/rest/errors | json
 {
   "errors": [
     {
@@ -160,7 +160,7 @@ $ curl -s http://localhost:8080/rest/errors | json
 Returns the contents of the local discovery cache.
 
 ```bash
-$ curl -s http://localhost:8080/rest/discovery | jsonpp
+$ curl -s http://localhost:8384/rest/discovery | jsonpp
 {
   "LGFPDIT7SKNNJVJZA4FC7QNCRKCE753K72BW5QD2FOZ7FRFEP57Q": [
     "192.162.129.11:22000"
@@ -173,12 +173,12 @@ $ curl -s http://localhost:8080/rest/discovery | jsonpp
 Verifies and formats a device ID. Accepts all currently valid formats (52 or 56 characters with or without separators, upper or lower case, with trivial substitutions). Takes one parameter, `id`, and returns either a valid device ID in modern format, or an error.
 
 ```bash
-$ curl -s http://localhost:8080/rest/deviceid?id=1234 | json
+$ curl -s http://localhost:8384/rest/deviceid?id=1234 | json
 {
   "error": "device ID invalid: incorrect length"
 }
 
-$ curl -s http://localhost:8080/rest/deviceid?id=p56ioi7m--zjnu2iq-gdr-eydm-2mgtmgl3bxnpq6w5btbbz4tjxzwicq | json
+$ curl -s http://localhost:8384/rest/deviceid?id=p56ioi7m--zjnu2iq-gdr-eydm-2mgtmgl3bxnpq6w5btbbz4tjxzwicq | json
 {
   "id": "P56IOI7-MZJNU2Y-IQGDREY-DM2MGTI-MGL3BXN-PQ6W5BM-TBBZ4TJ-XZWICQ2"
 }
@@ -189,7 +189,7 @@ $ curl -s http://localhost:8080/rest/deviceid?id=p56ioi7m--zjnu2iq-gdr-eydm-2mgt
 Checks for a possible upgrade and returns an object describing the newest version and upgrade possibility.
 
 ```bash
-$ curl -s http://localhost:8080/rest/upgrade | json
+$ curl -s http://localhost:8384/rest/upgrade | json
 {
   "latest": "v0.10.27",
   "newer": false,
@@ -202,7 +202,7 @@ $ curl -s http://localhost:8080/rest/upgrade | json
 Takes one parameter, `folder`, and returns the content of the `.stignore` as the `ignore` field. A second field, `patterns`, provides a compiled version of all included ignore patterns in the form of regular expressions. Excluded items in the `patterns` field have a nonstandard `(?exclude)` marker in front of the regular expression.
 
 ```bash
-$ curl -s http://localhost:8080/rest/ignores?folder=lightroom | json
+$ curl -s http://localhost:8384/rest/ignores?folder=lightroom | json
 {
   "ignore": [
     "/Backups"
@@ -219,7 +219,7 @@ $ curl -s http://localhost:8080/rest/ignores?folder=lightroom | json
 Takes one parameter, `folder`, and returns lists of files which are needed by this device in order for it to become in sync. 
 
 ```bash
-$ curl -s http://localhost:8080/rest/need?folder=default | json_pp
+$ curl -s http://localhost:8384/rest/need?folder=default | json_pp
 {
    # Files currently being downloaded
    "progress": [
@@ -259,7 +259,7 @@ $ curl -s http://localhost:8080/rest/need?folder=default | json_pp
 Returns the data sent in the anonymous usage report.
 
 ```bash
-$ curl -s http://localhost:8080/rest/report | json
+$ curl -s http://localhost:8384/rest/report | json
 {
   "folderMaxFiles": 42106,
   "folderMaxMiB": 12563,
@@ -288,7 +288,7 @@ Optional parameter `levels` defines how deep within the tree we want to dwell do
 Optional parameter `prefix` defines a prefix within the tree where to start building the structure.
 
 ```bash
-$ curl -s http://localhost:8080/rest/tree?folder=default | json_pp
+$ curl -s http://localhost:8384/rest/tree?folder=default | json_pp
 {
    "directory": {
       "file": [123123, 130940928],
@@ -299,13 +299,13 @@ $ curl -s http://localhost:8080/rest/tree?folder=default | json_pp
    "rootfile": [123123, 130940928] 
 }
 
-$ curl -s http://localhost:8080/rest/tree?folder=default&levels=0 | json_pp
+$ curl -s http://localhost:8384/rest/tree?folder=default&levels=0 | json_pp
 {
    "directory": {},
    "rootfile": [123123, 130940928] 
 }
 
-$ curl -s http://localhost:8080/rest/tree?folder=default&levels=1 | json_pp
+$ curl -s http://localhost:8384/rest/tree?folder=default&levels=1 | json_pp
 {
    "directory": {
       "file": [123123, 130940928],
@@ -314,12 +314,12 @@ $ curl -s http://localhost:8080/rest/tree?folder=default&levels=1 | json_pp
    "rootfile": [123123, 130940928]
 }
 
-$ curl -s http://localhost:8080/rest/tree?folder=default&prefix=directory/subdirectory | json_pp
+$ curl -s http://localhost:8384/rest/tree?folder=default&prefix=directory/subdirectory | json_pp
 {
    "another file": [123123, 130940928]
 }
 
-$ curl -s http://localhost:8080/rest/tree?folder=default&prefix=directory&levels=0 | json_pp
+$ curl -s http://localhost:8384/rest/tree?folder=default&prefix=directory&levels=0 | json_pp
 {
    "file": [123123, 130940928],
    "subdirectory": {}
@@ -359,9 +359,9 @@ Post with empty to body to remove all recent errors.
 Post with the query parameters `device` and `addr` to add entries to the discovery cache.
 
 ```bash
-curl -X POST http://127.0.0.1:8080/rest/discovery/hint?device=LGFPDIT7SKNNJVJZA4FC7QNCRKCE753K72BW5QD2FOZ7FRFEP57Q\&addr=192.162.129.11:22000
+curl -X POST http://127.0.0.1:8384/rest/discovery/hint?device=LGFPDIT7SKNNJVJZA4FC7QNCRKCE753K72BW5QD2FOZ7FRFEP57Q\&addr=192.162.129.11:22000
 # Or with the X-API-Key header:
-curl -X POST --header "X-API-Key: TcE28kVPdtJ8COws1JdM0b2nodj77WeQ" http://127.0.0.1:8080/rest/discovery/hint?device=LGFPDIT7SKNNJVJZA4FC7QNCRKCE753K72BW5QD2FOZ7FRFEP57Q\&addr=192.162.129.11:22000
+curl -X POST --header "X-API-Key: TcE28kVPdtJ8COws1JdM0b2nodj77WeQ" http://127.0.0.1:8384/rest/discovery/hint?device=LGFPDIT7SKNNJVJZA4FC7QNCRKCE753K72BW5QD2FOZ7FRFEP57Q\&addr=192.162.129.11:22000
 ```
 
 ## POST /rest/scan
@@ -373,7 +373,7 @@ Requesting scan of a path that no longer exists, but previously did, is valid an
 Returns status 200 and no content upon success, or status 500 and a plain text error if an error occurred during scanning.
 
 ```bash
-curl -X POST http://127.0.0.1:8080/rest/scan?folder=default&sub=foo/bar
+curl -X POST http://127.0.0.1:8384/rest/scan?folder=default&sub=foo/bar
 ```
 
 ## POST /rest/upgrade
@@ -389,6 +389,6 @@ Expects a format similar to the output of `GET` call, but only containing the `i
 Moves the file to the top of the download queue.
 
 ```bash
-curl -X POST http://127.0.0.1:8080/rest/bump?folder=default&file=foo/bar
+curl -X POST http://127.0.0.1:8384/rest/bump?folder=default&file=foo/bar
 ```
 Response contains the same output as `GET /rest/need`
