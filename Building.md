@@ -2,6 +2,22 @@ If you're on Linux and want the quickest possible start, check out [[Building wi
 
 ---
 
+:warning: You probably only need to go through the build process if you
+are going to do development on syncthing or if you need to do a special
+packaging of it. For all other purposes we recommend using the the
+[official binary
+releases](https://github.com/syncthing/syncthing/releases/latest) instead.
+
+## Branches and Tags
+
+You should base your work on the `master` branch when doing your
+development. This branch is usually what will be going into the next
+release and always what pull requests should be based on.
+
+If you're looking to build and package a release of syncthing you should
+instead use the latest tag (`vX.Y.Z`)  as the contents of `master` may
+be unstable and unsuitable for general consumption.
+
 ## Prerequisites
 
 * Go **1.3**
