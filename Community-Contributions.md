@@ -67,7 +67,8 @@ Syncthing is included in arkOS, https://arkos.io/.
 
 ### Synology NAS
 
-* http://packages.synocommunity.com/  Add url to Package Center in DSM. Numerous CPU architectures are supported. Version may be older, however you can execute version upgrade via Web-GUI after installation on Synology device.
+* http://packages.synocommunity.com/  
+Add url to Package Center in DSM. Numerous CPU architectures are supported. Version may be older, however you can execute version upgrade via Web-GUI after installation on Synology device.
 
 ### QNAP NAS
 
