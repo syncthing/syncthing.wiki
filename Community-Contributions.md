@@ -70,6 +70,7 @@ Syncthing is included in arkOS, https://arkos.io/.
 * http://packages.synocommunity.com/  
 Add url to Package Center in DSM. (NOTE: This page is not readable in your web browser. You can browse the files at https://synocommunity.com/packages). 
 Numerous CPU architectures are supported. SPK's may be older versions, however you can execute a Syncthing version upgrade via Web-GUI after installation on Synology device.
+As Syncthing is marked as beta by the SynoCommunity, you need to enable beta-versions in the settings.
 
 ### QNAP NAS
 
