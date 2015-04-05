@@ -77,6 +77,8 @@ No, Syncthing is not a backup application because all changes to your files (mod
 
 Android does not support modification times (mtime) of arbitrary files. Therefore Syncthing cannot know which file has been updated last causing endless synchronization efforts. This is [Issue 831](https://github.com/syncthing/syncthing/issues/831).
 
+However, you can sync multiple android devices without trouble if you place all your files under directories under     /storage/emulated/0/Android/data/com.nutomic.syncthingandroid AND this is not on an external SD card. See the above github issue for details and discussion.
+
 ### Why is there no iOS client?
 
 Alternative implementation Syncthing (using the Syncthing protocol) are being developed at this point in time to enable iOS support. Additionally, it seems that the next version of Go will support the darwin-arm architecture such that we can compile the mainstream code for the iOS platform.
