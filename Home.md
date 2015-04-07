@@ -15,7 +15,7 @@ As a developer looking to get started with a contribution, see [[Building]], [[D
 
 * To report security issues, please follow the instructions on http://syncthing.net/security.html.
 
-* To get help and support, to discuss scenarios, or just connect with other users and developers you can head over to the [friendly forum](https://discourse.syncthing.net/).
+* To get help and support, to discuss scenarios, or just connect with other users and developers you can head over to the [friendly forum](https://forum.syncthing.net/).
 
 * For a more real time experience, there's also an IRC channel `#syncthing` on Freenode.
 
