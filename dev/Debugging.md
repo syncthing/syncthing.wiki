@@ -6,10 +6,12 @@ The environment variable `STTRACE` can be set to a comma separated list of "faci
 
 - `beacon`   (the beacon package)
 - `discover` (the discover package)
+- `events`   (the events package)
 - `files`    (the files package)
 - `net`      (the main package; connections & network messages)
 - `model`    (the model package)
 - `scanner`  (the scanner package)
+- `stats`    (the stats package)
 - `upnp`     (the upnp package)
 - `xdr`      (the xdr package)
 - `all`      (all of the above)
