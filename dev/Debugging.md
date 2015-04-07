@@ -43,3 +43,46 @@ C:\> syncthing
 ## STPROFILER
 
 The `STPROFILER` environment variable sets the listen address for the HTTP profiler. If set to for example `:9090` the profiler will start and listen on port 9090. http://localhost:9090/debug/pprof is then the address to the profiler. Se `go tool pprof` for more information.
+
+
+
+## STGUIASSETS     
+
+Directory to load GUI assets from. Overrides compiled in assets.
+
+Useful for developing webgui, commonly use `STGUIASSETS=gui bin/syncthing`
+
+
+## STCPUPROFILE    
+
+Write a CPU profile to cpu-$pid.pprof on exit.
+
+
+## STHEAPPROFILE
+
+Write heap profiles to heap-$pid-$timestamp.pprof each time heap usage increases.
+
+
+## STBLOCKPROFILE  
+
+Write block profiles to block-$pid-$timestamp.pprof every 20 seconds.
+
+
+## STPERFSTATS     
+
+Write running performance statistics to perf-$pid.csv. Not supported on Windows.
+
+
+## STNOUPGRADE     
+
+Disable automatic upgrades.
+
+
+## GOMAXPROCS      
+
+Set the maximum number of CPU cores to use. Defaults to all available CPU cores.
+
+
+## GOGC            
+
+Percentage of heap growth at which to trigger GC. Default is 100. Lower numbers keep peak memory usage down, at the price of CPU usage (ie. performance)
