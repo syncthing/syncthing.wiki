@@ -1,1 +1,1 @@
-[[Getting Started]] | [Discussion Forum](https://discourse.syncthing.net/) | [[FAQ]]
+[[Getting Started]] | [Discussion Forum](https://forum.syncthing.net/) | [[FAQ]]

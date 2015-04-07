@@ -19,7 +19,7 @@ This page lists integrations, addons and packagings of syncthing created by the 
 
 * https://github.com/iss0/SyncthingTray
 * https://github.com/bloones/SyncThingWin (Windows service helper and tray icon)
-* https://github.com/canton7/SyncTrayzor (Windows host for Syncthing. Installer, auto-start, built-in browser, tray icon, folder watcher, and more) 
+* https://github.com/canton7/SyncTrayzor (Windows host for Syncthing. Installer, auto-start, built-in browser, tray icon, folder watcher, and more)
 * https://github.com/kreischweide/metrothing (Windows UI to monitor multiple Synchthing instances through the REST API)
 
 ### OS X
@@ -43,7 +43,7 @@ Syncthing is included in arkOS, https://arkos.io/.
 
 * PPA: https://launchpad.net/~ytvwld/+archive/ubuntu/syncthing
 * Syncthing GTK PPA: https://launchpad.net/~nilarimogard/+archive/ubuntu/webupd8/
-* https://discourse.syncthing.net/t/lxle-a-respin-of-lubuntu-now-has-syncthing-included-by-default/1392
+* https://forum.syncthing.net/t/lxle-a-respin-of-lubuntu-now-has-syncthing-included-by-default/1392
 
 ### Docker
 
@@ -67,8 +67,8 @@ Syncthing is included in arkOS, https://arkos.io/.
 
 ### Synology NAS
 
-* http://packages.synocommunity.com/  
-Add url to Package Center in DSM. (NOTE: This page is not readable in your web browser. You can browse the files at https://synocommunity.com/packages). 
+* http://packages.synocommunity.com/
+Add url to Package Center in DSM. (NOTE: This page is not readable in your web browser. You can browse the files at https://synocommunity.com/packages).
 Numerous CPU architectures are supported. SPK's may be older versions, however you can execute a Syncthing version upgrade via Web-GUI after installation on Synology device.
 As Syncthing is marked as beta by the SynoCommunity, you need to enable beta-versions in the settings.
 

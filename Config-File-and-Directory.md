@@ -63,7 +63,7 @@ Within the `folder` element one or more `device` element should be present. Thes
 * `id`: The folder ID, must be unique. (mandatory)
 * `directory`: The directory where the folder is stored on this device; not sent to other devices. (mandatory)
 * `ro`: True if the folder is read only (will not be modified by syncthing) on this device. (optional, defaults to `false`)
-* `ignorePerms`: True if the folder should [ignore permissions](http://discourse.syncthing.net/t/v0-8-10-ignore-permissions/263).
+* `ignorePerms`: True if the folder should [ignore permissions](http://forum.syncthing.net/t/v0-8-10-ignore-permissions/263).
 
 ### Children
 
@@ -118,7 +118,7 @@ There must be exactly one `options` element. It contains the following configura
 
 * `parallelRequests`: The maximum number of outstanding block requests to have against any given peer. (default `16`)
 
-* `maxSendKbps`: Rate limit 
+* `maxSendKbps`: Rate limit
 
 * `rescanIntervalS`: The number of seconds to wait between each scan for modification of the local repositories. (default `60`) A value of 0 disables the scanner.
 
