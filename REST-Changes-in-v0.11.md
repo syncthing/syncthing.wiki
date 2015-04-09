@@ -73,7 +73,7 @@ has now become:
          "InBytesTotal":4758908,
          "OutBytesTotal":4758728,
          "Address":"192.168.79.45:54689",
-         "ClientVersion":"v0.10.27"
+         "ClientVersion":"v0.11.0"
       }
    },
    "total":{  
