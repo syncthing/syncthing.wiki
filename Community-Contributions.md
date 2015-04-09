@@ -26,6 +26,10 @@ This page lists integrations, addons and packagings of syncthing created by the 
 
 * https://github.com/m0ppers/syncthing-bar
 
+### Kindle Touch
+
+* https://github.com/gutenye/syncthing-kindle
+
 ## Packages and Bundlings
 
 ### ArchLinux
