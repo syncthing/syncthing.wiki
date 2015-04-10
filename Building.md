@@ -47,8 +47,6 @@ $ cd syncthing
 
 # You should be inside ~/src/github.com/syncthing/syncthing right now.
 $ go run build.go
-
-
 ```
 
 Unless something goes wrong, you will have a `syncthing` binary built and ready in `~/src/github.com/syncthing/syncthing/bin`.
