@@ -44,7 +44,11 @@ $ git clone https://github.com/syncthing/syncthing
 
 # Now we have the source. Time to build!
 $ cd syncthing
+
+# You should be inside ~/src/github.com/syncthing/syncthing right now.
 $ go run build.go
+
+
 ```
 
 Unless something goes wrong, you will have a `syncthing` binary built and ready in `~/src/github.com/syncthing/syncthing/bin`.
