@@ -283,7 +283,7 @@ By default only a single file in a folder is handled at the same time, but custo
 
 ```json
 {
-    "id": 221
+    "id": 221,
     "type": "DownloadProgress",
     "time": "2014-12-13T00:26:12.9876937Z",
     "data": {
