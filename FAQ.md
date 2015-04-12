@@ -141,6 +141,8 @@ $ ssh -L 9090:127.0.0.1:8384 user@othercomputer.example.com
 will log you into othercomputer.example.com, and present the *remote* Syncthing GUI on http://localhost:9090 on your *local* computer.
 You should not open more than one Syncthing GUI in a single browser due to conflicting X-CSRFTokens. Any modification will be rejected. See [Issue 720](https://github.com/syncthing/syncthing/issues/720#issuecomment-58159631) to work around this limitation.
 
+The CSRF tokens are stored using cookies. Therefore, if you get the message `Syncthing seems to be experiencing a problem processing your request`, you should verify the cookie settings of your browser.
+
 ### Why do I see syncthing twice in task manager?
 
 One process manages the other, to capture logs and manage restarts. This makes it easier to handle upgrades from within Syncthing itself, and also ensures that we get a nice log file to help us narrow down the cause for crashes and other bugs.
