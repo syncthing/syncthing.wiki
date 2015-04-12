@@ -24,7 +24,8 @@ Syncthing uses an open and documented protocol, and likewise the security mechan
 
 The following is *always* synchronized;
 
-* File Contents File Modification Times
+* File Contents
+* File Modification Times
 
 The following is synchronized or not, depending;
 
