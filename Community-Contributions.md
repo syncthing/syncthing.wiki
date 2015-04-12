@@ -85,6 +85,7 @@ As Syncthing is marked as beta by the SynoCommunity, you need to enable beta-ver
 ### REST API Bindings
 
 * Ruby: https://github.com/retgoat/syncthing-ruby
+* Python: https://github.com/Astalaseven/syncthing-python
 
 ### Ports
 
