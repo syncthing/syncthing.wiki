@@ -31,7 +31,7 @@ With the above configuration, syncthing only starts when a user logs in onto the
 In this case, it is best to create a service that runs as soon as Windows starts.
 This can be achieved using nssm.
 
-Note that starting Syncthing on login is the preferred approach for almost any end-user scenario. The only scenario where running Syncthing as a service makes sense if for (mostly) headless servers, administered by a sysadmin who knows enough to understand the security implications.
+Note that starting Syncthing on login is the preferred approach for almost any end-user scenario. The only scenario where running Syncthing as a service makes sense is for (mostly) headless servers, administered by a sysadmin who knows enough to understand the security implications.
 
 1. Download and extract [nssm](http://nssm.cc/download) to a folder where it can stay (e.g. _c:\Program Files\nssm_ or the syncthing folder.
 2. run _nssm.exe install syncthing_
