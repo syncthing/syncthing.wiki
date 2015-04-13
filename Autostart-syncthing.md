@@ -1,6 +1,18 @@
 ## Windows
 
-There is currently no installer available for Windows. However automatically running syncthing, without a console window or browser opening on start, is relatively easy. 
+There is currently no official installer available for Windows. However, there are a number of easy solutions.
+
+### Third-party Tools
+
+There are a number of third-party utilities which aim to address this issue. These typically provide an installer, let Syncthing start automatically, and a more polished user experience (e.g. by behaving as a "proper" Windows application, rather than forcing you to start your browser to interact with Syncthing).
+
+See:
+ - [Windows-specific applications](https://github.com/syncthing/syncthing/wiki/Community-Contributions#windows)
+ - [Cross-platform applications](https://github.com/syncthing/syncthing/wiki/Community-Contributions#cross-platform)
+
+### Start on Login
+
+Starting Syncthing on login, without a console window or browser opening on start, is relatively easy. 
 
 1. Find the correct link of the Windows binary from the [Syncthing website](https://github.com/syncthing/syncthing/releases) (choose **amd64** if you have a 64-bit version of Windows)
 2. Extract the files in the folder (`syncthing-windows-*`) in the zip to the folder `C:\syncthing` 
