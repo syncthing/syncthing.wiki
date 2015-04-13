@@ -58,7 +58,15 @@ Note that starting Syncthing on login is the preferred approach for almost any e
 
 
 ## Mac OS X
-First, download syncthing for Mac: https://github.com/syncthing/syncthing/releases/latest. 
+
+### Using [homebrew](http://brew.sh)
+
+1. `brew install synthing`
+2. Follow the info to autostart syncthing using launchctl. At the moment this is done using this command: `launchctl load ~/Library/LaunchAgents/homebrew.mxcl.syncthing.plist`.
+
+### Without homebrew
+
+Download syncthing for Mac: [https://github.com/syncthing/syncthing/releases/latest](https://github.com/syncthing/syncthing/releases/latest). 
 
 1. Copy the syncthing binary (the file you would open to launch syncthing) in a directory called `bin` in your home directory. If "bin" does not exist, create it.   
 2. Edit the `syncthing.plist` (located in /etc/macosx-launchd) in the two places that refer to your home directory; that is, replace /Users/jb with your actual home directory location.   
