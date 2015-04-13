@@ -21,9 +21,17 @@ If you prefer slower indexing but a more responsive system during scans, copy th
 
 ### Run independent of user login
 
-With the above configuration, syncthing only starts when a user logs in onto the machine. This is not optimal on servers and the like, where a machine can run long times after a reboot without anyone logged in.
+**WARNING! There are very important security considerations with this approach. If you do not secure Syncthing's GUI (and REST API), then *any* process running with *any* permissions can read/write *any* file on your filesystem, by opening a connection with Syncthing.**
+
+**THIS IS AN IMPORTANT ISSUE**
+
+Therefore, you **MUST** ensure that you set a GUI password, or run Syncthing as an unprivileged user. [More information](https://forum.syncthing.net/t/windows-autostart-service-or-start-on-login-comments-please).
+
+With the above configuration, syncthing only starts when a user logs in onto the machine. This is not optimal on servers, where a machine can run long times after a reboot without anyone logged in.
 In this case, it is best to create a service that runs as soon as Windows starts.
-This can be achieved using nssm
+This can be achieved using nssm.
+
+Note that starting Syncthing on login is the preferred approach for almost any end-user scenario. The only scenario where running Syncthing as a service makes sense if for (mostly) headless servers, administered by a sysadmin who knows enough to understand the security implications.
 
 1. Download and extract [nssm](http://nssm.cc/download) to a folder where it can stay (e.g. _c:\Program Files\nssm_ or the syncthing folder.
 2. run _nssm.exe install syncthing_
@@ -34,6 +42,7 @@ This can be achieved using nssm
 6. At the Process Tab you can change the priority to low if you want a more responsive system at the cost of longer sync time
 7. Click the _Install Service_ Button
 8. Start the service using the windows service manager, enter `sc start syncthing` in a console window or restart the PC.
+9. Connect to the Syncthing UI, enable HTTPS, and set a secure username and password.
 
 
 ## Mac OS X
