@@ -85,3 +85,7 @@ has now become:
    }
 }
 ```
+
+## Version changes
+
+It appears file versions are now an array? Haven't confirmed exactly what's going on there, but something to be aware of.
