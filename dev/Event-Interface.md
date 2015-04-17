@@ -1,4 +1,4 @@
-Syncthing, in v0.9 and higher, provides a simple long polling interface for exposing events from the core utility towards a GUI.
+Syncthing provides a simple long polling interface for exposing events from the core utility towards a GUI.
 
 To receive events, perform a HTTP GET of `/rest/events?since=<lastSeenID>`, where `<lastSeenID>` is the ID of the last event you've already seen or zero. Syncthing returns a JSON encoded array of event objects, starting at the event just after the one with the last seen ID. There is a limit to the number of events buffered, so if the rate of events is high or the time between polling calls is long some events might be missed. This can be detected by noting a discontinuity in the event IDs.
 
@@ -61,7 +61,7 @@ Emitted exactly once, when initialization is complete and syncthing is ready to 
 
 ## Ping
 
-The Ping event is generated automatically every five minutes. This means that even in the absence of any other activity, the event polling HTTP request will return within five minutes.
+The Ping event is generated automatically every 60 seconds. This means that even in the absence of any other activity, the event polling HTTP request will return within a minute.
 
 ```json
 {
@@ -145,7 +145,7 @@ Generated each time new index information is received from a device.
 
 ## LocalIndexUpdated
 
-Generated when the local index information has changed, due to synchronizing an item from the cluster.
+Generated when the local index information has changed, due to synchronizing one or more items from the cluster or discovering local changes during a scan.
 
 ```json
 {
@@ -153,16 +153,11 @@ Generated when the local index information has changed, due to synchronizing an 
     "type": "LocalIndexUpdated",
     "time": "2014-07-17T13:27:28.051369434+02:00",
     "data": {
-        "flags": "0644",
-        "modified": "2014-07-17T13:26:55+02:00",
-        "name": "test.txt",
-        "folder": "lightroom",
-        "size": 4
+        "folder": "default",
+        "items": 1000,
     }
 }
 ```
-
-> :exclamation: This event is intentionally light on the details about what changed in the index update, i.e. does not include the new global size or device completion percentage. These statistics are currently somewhat expensive to compute so it's better if an interested client asks for them when seeing this event, after proper debouncing.
 
 ## ItemStarted
 
@@ -176,14 +171,8 @@ Generated when syncthing begins synchronizing a file to a newer version.
     "data": {
         "item": "test.txt",
         "folder": "default",
-        "details": {
-            "Name": "test.txt",
-            "Flags": 4123,
-            "Modified": 1423492248,
-            "Version": 100,
-            "LocalVersion": 99,
-            "NumBlocks": 10
-        }
+        "type": "file",
+        "action": "update"
     }
 }
 ```
@@ -200,7 +189,9 @@ Generated when syncthing ends synchronizing a file to a newer version.
     "data": {
         "item": "test.txt",
         "folder": "default",
-        "error": null
+        "error": null,
+        "type": "file",
+        "action": "update"
     }
 }
 ```
@@ -264,11 +255,11 @@ Emitted after the config has been saved by the user or by Syncthing itself.
 ```json
 {
     "id": 50,
-    "type": "ConfigSaved",    
+    "type": "ConfigSaved",
     "time": "2014-12-13T00:09:13.5166486Z",
     "data":{
         "Version": 7,
-        "Options": { ... },            
+        "Options": { ... },
         "GUI": { ... },
         "Devices": [ ... ],
         "Folders": [ ... ]
@@ -346,6 +337,55 @@ By default only a single file in a folder is handled at the same time, but custo
 
 Where block size is 128KB.
 
-Files/folders appearing in the event data imply that the download has been started for that file/folder, 
+Files/folders appearing in the event data imply that the download has been started for that file/folder,
 where disappearing implies that the downloads has been finished or failed for that file/folder.
 There is always a last event emitted with no data, which implies all downloads being finished/failed.
+
+## FolderSummary
+
+The FolderSummary event is emitted when folder contents have changed locally. This can be used to calculate the current local completion state.
+
+```json
+{
+    "id": 16,
+    "type": "FolderSummary",
+    "time": "2015-04-17T14:12:20.460121585+09:00",
+    "data": {
+        "folder": "default",
+        "summary": {
+            "globalBytes": 0,
+            "globalDeleted": 0,
+            "globalFiles": 0,
+            "ignorePatterns": false,
+            "inSyncBytes": 0,
+            "inSyncFiles": 0,
+            "invalid": "",
+            "localBytes": 0,
+            "localDeleted": 0,
+            "localFiles": 0,
+            "needBytes": 0,
+            "needFiles": 0,
+            "state": "idle",
+            "stateChanged": "2015-04-17T14:12:12.455224687+09:00",
+            "version": 0
+        }
+    }
+}
+```
+
+## FolderCompletion
+
+The `FolderCompletion` event is emitted when the local or remote contents for a folder changes. It contains the completion percentage for a given remote device and is emitted once per currently connected remote device.
+
+```json
+{
+    "id": 84,
+    "type": "FolderCompletion",
+    "time": "2015-04-17T14:14:27.043576583+09:00",
+    "data": {
+        "completion": 100,
+        "device": "I6KAH76-66SLLLB-5PFXSOA-UFJCDZC-YAOMLEK-CP2GB32-BV5RQST-3PSROAU",
+        "folder": "default"
+    }
+}
+```
