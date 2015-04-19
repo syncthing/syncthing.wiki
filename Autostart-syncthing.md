@@ -61,7 +61,7 @@ Note that starting Syncthing on login is the preferred approach for almost any e
 
 ### Using [homebrew](http://brew.sh)
 
-1. `brew install synthing`
+1. `brew install syncthing`
 2. Follow the info to autostart syncthing using launchctl. At the moment this is done using this command: `launchctl load ~/Library/LaunchAgents/homebrew.mxcl.syncthing.plist`.
 
 ### Without homebrew
