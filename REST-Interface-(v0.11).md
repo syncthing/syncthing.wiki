@@ -294,7 +294,7 @@ Expects a format similar to the output of `GET` call, but only containing the `i
 
 Takes one parameter, `folder`, and returns lists of files which are needed by this device in order for it to become in sync. 
 
-```json
+```bash
 {
   # Files currently being downloaded
   "progress": [
@@ -349,7 +349,7 @@ Returns information about the current status of a folder.
 
 Parameters: `folder`, the ID of a folder.
 
-```json
+```bash
 {
   # latest version according to cluster:
   "globalBytes": 13173473780,
