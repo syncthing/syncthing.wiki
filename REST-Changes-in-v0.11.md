@@ -1,6 +1,7 @@
 The REST interface is cleaned up somewhat in the v0.11 release.
 
 ## Path Changes
+
 The paths are have been sorted into categories and in some cases renamed to better reflect the action. The categories are;
 
 * `/rest/db` - Database access. These calls may be expensive in terms of CPU and disk IO.
@@ -45,7 +46,11 @@ The following table maps old paths to new.
 </table>
 
 ## Output Changes
+
+Keys are now consistenly `lowerCamelCase` instead of previously sometimes being `UpperCamelCase`.
+
 The output of `/rest/system/connections` [changed](https://github.com/syncthing/syncthing/pull/1600). It moves the list of devices to a separate `connections` field. Thus the old output,
+
 ```
 {  
    "SJ3BZVN":{  
@@ -64,28 +69,30 @@ The output of `/rest/system/connections` [changed](https://github.com/syncthing/
    }
 }
 ```
+
 has now become:
+
 ```
 {  
    "connections": {  
       "SJ3BZVN": {  
-         "At":"2015-03-18T21:56:46.6428785+01:00",
-         "InBytesTotal":4758908,
-         "OutBytesTotal":4758728,
-         "Address":"192.168.79.45:54689",
-         "ClientVersion":"v0.11.0"
+         "at": "2015-03-18T21:56:46.6428785+01:00",
+         "inBytesTotal": 4758908,
+         "outBytesTotal": 4758728,
+         "address": "192.168.79.45:54689",
+         "clientVersion": "v0.11.0"
       }
    },
    "total":{  
-      "At":"2015-03-18T21:56:46.6428785+01:00",
-      "InBytesTotal":14348332,
-      "OutBytesTotal":14278380,
-      "Address":"",
-      "ClientVersion":""
+      "at": "2015-03-18T21:56:46.6428785+01:00",
+      "inBytesTotal": 14348332,
+      "outBytesTotal": 14278380,
+      "address": "",
+      "clientVersion": ""
    }
 }
 ```
 
 ## Version changes
 
-It appears file versions are now an array? Haven't confirmed exactly what's going on there, but something to be aware of.
+Version fields, where present (`/rest/db/file` and `/rest/db/need`), are now arrays instead of plain counters. What would previously be `"version": 42` is now something along the lines of `"version": ["123456789012345678:42"]`.
