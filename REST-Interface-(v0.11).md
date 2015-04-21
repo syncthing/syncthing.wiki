@@ -10,7 +10,7 @@ To use the POST methods, or any method when authentication is enabled, an API ke
 
 Returns the current configuration.
 
-```json
+```bash
 {
  # etc
 }
