@@ -74,9 +74,9 @@ Returns the contents of the local discovery cache.
 Post with the query parameters `device` and `addr` to add entries to the discovery cache.
 
 ```bash
-curl -X POST http://127.0.0.1:8384/rest/discovery/hint?device=LGFPDIT7SKNNJVJZA4FC7QNCRKCE753K72BW5QD2FOZ7FRFEP57Q\&addr=192.162.129.11:22000
+curl -X POST http://127.0.0.1:8384/rest/system/discovery/hint?device=LGFPDIT7SKNNJVJZA4FC7QNCRKCE753K72BW5QD2FOZ7FRFEP57Q\&addr=192.162.129.11:22000
 # Or with the X-API-Key header:
-curl -X POST --header "X-API-Key: TcE28kVPdtJ8COws1JdM0b2nodj77WeQ" http://127.0.0.1:8384/rest/discovery/hint?device=LGFPDIT7SKNNJVJZA4FC7QNCRKCE753K72BW5QD2FOZ7FRFEP57Q\&addr=192.162.129.11:22000
+curl -X POST --header "X-API-Key: TcE28kVPdtJ8COws1JdM0b2nodj77WeQ" http://127.0.0.1:8384/rest/system/discovery/hint?device=LGFPDIT7SKNNJVJZA4FC7QNCRKCE753K72BW5QD2FOZ7FRFEP57Q\&addr=192.162.129.11:22000
 ```
 
 ### GET /rest/system/error
@@ -331,7 +331,7 @@ Moves the file to the top of the download queue.
 curl -X POST http://127.0.0.1:8384/rest/db/prio?folder=default&file=foo/bar
 ```
 
-Response contains the same output as `GET /rest/need`
+Response contains the same output as `GET /rest/db/need`
 
 ### POST /rest/db/scan
 
@@ -376,6 +376,39 @@ Parameters: `folder`, the ID of a folder.
 }
 ```
 
+## Statistics Services
+
+### GET /rest/stats/device
+
+Returns general statistics about devices.
+Currently, only contains the time the device was last seen.
+
+```json
+$ curl -s http://localhost:8384/rest/stats/device | json
+{
+  "P56IOI7-MZJNU2Y-IQGDREY-DM2MGTI-MGL3BXN-PQ6W5BM-TBBZ4TJ-XZWICQ2": {
+    "lastSeen" : "2015-04-18T11:21:31.3256277+01:00"
+  }
+}
+```
+
+### GET /rest/stats/folder
+
+Returns general statistics about folders.
+Currently, only contains the last synced file.
+
+```json
+$ curl -s http://localhost:8384/rest/stats/folder | json
+{
+  "folderid" : {
+    "lastFile" : {
+      "filename" : "file/name",
+        "at" : "2015-04-16T22:04:18.3066971+01:00"
+      }
+  }
+}
+```
+
 ## Miscellaneous Services
 
 ### GET /rest/svc/deviceid
@@ -394,12 +427,7 @@ $ curl -s http://localhost:8384/rest/svc/deviceid?id=p56ioi7m--zjnu2iq-gdr-eydm-
 }
 ```
 
-
-
-
-
-
-### GET /rest/lang
+### GET /rest/svc/lang
 
 Returns a list of canonicalized localization codes, as picked up from the `Accept-Language` header sent by the browser.
 
