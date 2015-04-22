@@ -342,7 +342,7 @@ Requesting scan of a path that no longer exists, but previously did, is valid an
 Returns status 200 and no content upon success, or status 500 and a plain text error if an error occurred during scanning.
 
 ```bash
-curl -X POST http://127.0.0.1:8384/rest/scan?folder=default&sub=foo/bar
+curl -X POST http://127.0.0.1:8384/rest/db/scan?folder=default&sub=foo/bar
 ```
 
 ### GET /rest/db/status
