@@ -62,6 +62,8 @@ bar2/        # ignored, matched "*2"
     frobble  # ignored, due to parent being ignored; "!frobble" doesn't help
 ```
 
+> :exclamation: Please note that directory patterns ending with a slash `some/directory/` matches the content of the directory, but not the directory itself. If you want the pattern to match the director and it's content, make sure it does not have a `/` at the end of the pattern.
+
 ## Effects on "In Sync" Status
 
 Currently the effects on who is in sync with what can be a bit confusing when using ignore patterns. This should be cleared up in a future version...
