@@ -1,12 +1,14 @@
-If you're on Linux and want the quickest possible start, check out [[Building with Docker]]. Otherwise follow the guide below to set up the development environment on your computer.
-
----
-
-:warning: You probably only need to go through the build process if you
+:bangbang: You probably only need to go through the build process if you
 are going to do development on syncthing or if you need to do a special
 packaging of it. For all other purposes we recommend using the the
 [official binary
 releases](https://github.com/syncthing/syncthing/releases/latest) instead.
+
+---
+
+:warning: If you're on Linux and want the quickest possible start, check out [[Building with Docker]]. Otherwise follow the guide below to set up the development environment on your computer.
+
+---
 
 ## Branches and Tags
 
