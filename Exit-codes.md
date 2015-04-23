@@ -2,7 +2,7 @@ These are the known exit codes returned by syncthing:
 
 | Exit code | Meaning               |
 |-----------|-----------------------|
-| 0         | Success               |
+| 0         | Success/Shutdown      |
 | 1         | Error                 |
 | 2         | Upgrade not available |
 | 3         | Restarting            |
