@@ -18,7 +18,7 @@ The `.stignore` file contains a list of file or path patterns. The *first* patte
 
 * A pattern beginning with `!` negates the pattern, that is matching files are *not* ignored. This can be used to override more general patterns. Note that files in ignored directories can not be excluded this way. This is due to the fact that syncthing stops scanning when it reaches an ignored directory, so doesn't know what files it might contain.
 
-* A pattern beginning with `(?)` enables case-insensitive pattern matching. `(?)test` matches `test`, `TEST` and `tEsT`.
+* A pattern beginning with `(?i)` enables case-insensitive pattern matching. `(?i)test` matches `test`, `TEST` and `tEsT`.
 
 * A line beginning with `//` is a comment and has no effect.
 
