@@ -64,7 +64,7 @@ See also [Device IDs](https://github.com/syncthing/syncthing/wiki/Device-IDs).
 
 ### What if there is a conflict?
 
-Syncthing does not recognize conflicts. When a file has been modified on two devices simultaneously, it is not deterministic which file will get synced by peer devices. Also, different peers might end up with a different version of the file (different side of the conflict). To be more specific, this is usually only the case when two different online peers modify the same file differently within the rescan interval. Given two different peers one of which is offline, all the remaining online peers will get the version of the file which the online peer has modified. When the offline peers comes back online, all other peers will think that the previously online peer is in sync, though the file content might actually be different. As a way around lack of conflict handling, versioning can be used to retain old data. See [Issue 220](https://github.com/syncthing/syncthing/issues/220)
+Syncthing does recognize conflicts. When a file has been modified on two devices simultaneously, one of the files will be renamed to `<filename>.sync-conflict-<date>-<time>.<ext>`. The device which has the larger value of the first 63 bits for his device ID will have his file marked as the conflicting file.
 
 ### How to configure multiple users on a single machine?
 
