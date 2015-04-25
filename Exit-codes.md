@@ -1,4 +1,4 @@
-These are the known exit codes returned by syncthing:
+These are the known exit codes returned by Syncthing:
 
 | Exit code | Meaning               |
 |-----------|-----------------------|
