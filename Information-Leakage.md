@@ -40,7 +40,7 @@ to the download site for releases, currently **hosted at GitHub**.
 Automatic upgrades default to **on** (unless syncthing was compiled with
 upgrades disabled).
 
-Even when automatic upgrades are disabled in the configuration, and
+Even when automatic upgrades are disabled in the configuration, an
 upgrade check as above is done when the GUI is loaded, in order to show
 the "Upgrade to ..." button when necessary. This can be disabled only by
 compiling syncthing with upgrades disabled.
@@ -92,5 +92,5 @@ only**.
 Parties doing surveillance on your network (whether that be corporate
 IT, the NSA or someone else) will be able to see that you use syncthing,
 and your device ID's [are OK to share
-anyway](https://github.com/syncthing/syncthing/wiki/FAQ#should-i-keep-my-device-ids-secret) if you are okay sharing your IP address, but the actual
-transmitted data is protected as well as we can.
+anyway](https://github.com/syncthing/syncthing/wiki/FAQ#should-i-keep-my-device-ids-secret), but the actual
+transmitted data is protected as well as we can. Knowing your device ID can expose your IP address, using global discovery.
