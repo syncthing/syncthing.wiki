@@ -22,10 +22,10 @@ be unstable and unsuitable for general consumption.
 
 ## Prerequisites
 
-* Go **1.3**
+* Go **1.3** or higher
 * Git (`git`) and Mercurial (`hg`)
 
-If you're not a Go developer since before, the easiest way to get going is to download Go 1.3 as instructed in http://golang.org/doc/install and `export GOPATH=~`.
+If you're not a Go developer since before, the easiest way to get going is to download the latest version of Go as instructed in http://golang.org/doc/install and `export GOPATH=~`.
 
 ## Building (Unix)
 
