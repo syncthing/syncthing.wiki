@@ -149,4 +149,4 @@ One process manages the other, to capture logs and manage restarts. This makes i
 
 ### Where do syncthing logs go to?
 Syncthing logs to stdout by default.
-On Windows Syncthing by default also creates `syncthing.log` in syncthing's home directory (check `-help` to see where that is)
+On Windows Syncthing by default also creates `syncthing.log` in Syncthing's home directory (check `-help` to see where that is)
