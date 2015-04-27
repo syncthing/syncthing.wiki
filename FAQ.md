@@ -147,5 +147,5 @@ The CSRF tokens are stored using cookies. Therefore, if you get the message `Syn
 
 One process manages the other, to capture logs and manage restarts. This makes it easier to handle upgrades from within Syncthing itself, and also ensures that we get a nice log file to help us narrow down the cause for crashes and other bugs.
 
-### Where does syncthing logs go to?
+### Where do syncthing logs go to?
 syncthing logs to stdout by default.
