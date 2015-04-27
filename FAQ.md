@@ -143,9 +143,10 @@ You should not open more than one Syncthing GUI in a single browser due to confl
 
 The CSRF tokens are stored using cookies. Therefore, if you get the message `Syncthing seems to be experiencing a problem processing your request`, you should verify the cookie settings of your browser.
 
-### Why do I see syncthing twice in task manager?
+### Why do I see Syncthing twice in task manager?
 
 One process manages the other, to capture logs and manage restarts. This makes it easier to handle upgrades from within Syncthing itself, and also ensures that we get a nice log file to help us narrow down the cause for crashes and other bugs.
 
 ### Where do syncthing logs go to?
-syncthing logs to stdout by default.
+Syncthing logs to stdout by default.
+On Windows Syncthing by default also creates `syncthing.log` in syncthing's home directory (check `-help` to see where that is)
