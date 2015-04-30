@@ -18,7 +18,7 @@ The `.stignore` file contains a list of file or path patterns. The *first* patte
 
 * A pattern beginning with `!` negates the pattern, that is matching files are *not* ignored. This can be used to override more general patterns. Note that files in ignored directories can not be excluded this way. This is due to the fact that syncthing stops scanning when it reaches an ignored directory, so doesn't know what files it might contain.
 
-* A pattern beginning with `(?i)` enables case-insensitive pattern matching. `(?i)test` matches `test`, `TEST` and `tEsT`.
+* A pattern beginning with `(?i)` enables case-insensitive pattern matching. `(?i)test` matches `test`, `TEST` and `tEsT`. The `(?i)` prefix can be combined with other patterns, for example the pattern `(?i)!picture*.png` indicates that `Picture1.PNG` should be synchronized. Note that case-insensitive patterns must start with `(?i)` when combined with other flags.
 
 * A line beginning with `//` is a comment and has no effect.
 
@@ -37,7 +37,7 @@ bar2/
     baz
     frobble
 My Pictures/
-    Cam15.PNG
+    Img15.PNG
 ```
 
 and an `.stignore` file with the contents:
@@ -64,7 +64,7 @@ bar2/         # ignored, matched "*2"
     baz       # ignored, due to parent being ignored
     frobble   # ignored, due to parent being ignored; "!frobble" doesn't help
 My Pictures/  # ignored, matched case insensitive "(?i)my pictures" pattern
-    Cam15.PNG # ignored, due to parent being ignored
+    Img15.PNG # ignored, due to parent being ignored
 ```
 
 > :exclamation: Please note that directory patterns ending with a slash `some/directory/` matches the content of the directory, but not the directory itself. If you want the pattern to match the director and it's content, make sure it does not have a `/` at the end of the pattern.
