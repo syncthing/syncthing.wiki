@@ -36,6 +36,8 @@ bar/
 bar2/
     baz
     frobble
+My Pictures/
+    Cam15.PNG
 ```
 
 and an `.stignore` file with the contents:
