@@ -4,7 +4,7 @@ If some files should not be synchronized to other nodes, a file called `.stignor
 
 The `.stignore` file contains a list of file or path patterns. The *first* pattern that matches will decide the fate of a given file.
 
-* Regular file names match themselves, i.e. the pattern `foo` matches the files `foo`, `subdir/foo` as well as any directory named `foo`.
+* Regular file names match themselves, i.e. the pattern `foo` matches the files `foo`, `subdir/foo` as well as any directory named `foo`. Spaces are treated like regular characters.
 
 * Asterisk matches zero or more characters in a filename, but does not match the directory separator. `te*st` matches `test`, `subdir/telerest` but not `tele/rest`.
 
