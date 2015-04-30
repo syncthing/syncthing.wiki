@@ -46,20 +46,23 @@ and an `.stignore` file with the contents:
 foo
 *2
 qu*
+(i)my pictures
 ```
 
 all files and directories called "foo", ending in a "2" or starting with "qu" will be ignored. The end result becomes
 
 ```xml
-foo          # ignored, matches "foo"
-foofoo       # synced, does not match "foo" but would match "foo*" or "*foo"
-bar/         # synced
-    baz      # synced
-    quux     # ignored, matches "qu*"
-    quuz     # synced, matches "qu*" but is excluded by the preceding "!quuz"
-bar2/        # ignored, matched "*2"
-    baz      # ignored, due to parent being ignored
-    frobble  # ignored, due to parent being ignored; "!frobble" doesn't help
+foo           # ignored, matches "foo"
+foofoo        # synced, does not match "foo" but would match "foo*" or "*foo"
+bar/          # synced
+    baz       # synced
+    quux      # ignored, matches "qu*"
+    quuz      # synced, matches "qu*" but is excluded by the preceding "!quuz"
+bar2/         # ignored, matched "*2"
+    baz       # ignored, due to parent being ignored
+    frobble   # ignored, due to parent being ignored; "!frobble" doesn't help
+My Pictures/  # ignored, matched case insensitive "(i)my pictures" pattern
+    Cam15.PNG # ignored, due to parent being ignored
 ```
 
 > :exclamation: Please note that directory patterns ending with a slash `some/directory/` matches the content of the directory, but not the directory itself. If you want the pattern to match the director and it's content, make sure it does not have a `/` at the end of the pattern.
