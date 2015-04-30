@@ -48,7 +48,7 @@ and an `.stignore` file with the contents:
 foo
 *2
 qu*
-(i)my pictures
+(?i)my pictures
 ```
 
 all files and directories called "foo", ending in a "2" or starting with "qu" will be ignored. The end result becomes
@@ -63,7 +63,7 @@ bar/          # synced
 bar2/         # ignored, matched "*2"
     baz       # ignored, due to parent being ignored
     frobble   # ignored, due to parent being ignored; "!frobble" doesn't help
-My Pictures/  # ignored, matched case insensitive "(i)my pictures" pattern
+My Pictures/  # ignored, matched case insensitive "(?i)my pictures" pattern
     Cam15.PNG # ignored, due to parent being ignored
 ```
 
