@@ -16,7 +16,7 @@ The `.stignore` file contains a list of file or path patterns. The *first* patte
 
 * A pattern beginning with `#include` results in loading patterns from the named file. It is an error for a file to not exist or be included more than once. Note that while this can be used to include patterns from a file in a subdirectory, the patterns themselves are still relative to the repository *root*. Example: `#include more-patterns.txt`.
 
-* A pattern beginning with `!` negates the pattern, that is matching files are *not* ignored. This can be used to override more general patterns. Note that files in ignored directories can not be excluded this way. This is due to the fact that syncthing stops scanning when it reaches an ignored directory, so doesn't know what files it might contain.
+* A pattern beginning with `!` negates the pattern: matching files are *included* (that is, *not* ignored). This can be used to override more general patterns that follow. Note that files in ignored directories can not be re-included this way. This is due to the fact that syncthing stops scanning when it reaches an ignored directory, so doesn't know what files it might contain.
 
 * A pattern beginning with `(?i)` enables case-insensitive pattern matching. `(?i)test` matches `test`, `TEST` and `tEsT`. The `(?i)` prefix can be combined with other patterns, for example the pattern `(?i)!picture*.png` indicates that `Picture1.PNG` should be synchronized. Note that case-insensitive patterns must start with `(?i)` when combined with other flags.
 
