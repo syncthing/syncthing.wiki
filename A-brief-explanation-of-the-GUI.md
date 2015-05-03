@@ -24,6 +24,7 @@ In the information about each folder, you can see information about number of fi
     Show how many files this devices currently has. This represents the number of files that this device has downloaded locally for the given folder.  
 
 > :warning: If this number is less than the one shown in Global State, that implies that this folder it's not yet synchronized or that you have defined **ignore patterns** and not all files for the given folder will be synchronized.
+
 ##Remote State
 
 Bottom right side of the screen shows the overall state of the remote devices (overall completion percentage over all of the common folders between your device and the remote device.)
