@@ -25,3 +25,7 @@ Issues without labels are undecided - that is, we don't yet know if it's a bug, 
 - **pr-wait-or-pending** - This pull request is not ready for merging, even if the tests pass and it looks good. It is incomplete or requires more discussion.
 
 - **protocol** - This requires a change to the protocol.
+
+## Assignee
+
+Users can be assigned to issues. We don't usually do so. Sometimes someone assigns themself to an issue to indicate "I'm working on this" to avoid others doing so too. It's not mandatory.
