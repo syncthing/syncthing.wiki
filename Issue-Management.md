@@ -26,6 +26,10 @@ Issues without labels are undecided - that is, we don't yet know if it's a bug, 
 
 - **protocol** - This requires a change to the protocol.
 
+## Milestone
+
+There are milestones for major and sometimes minor versions. An issues being assigned to a milestone means it is a blocker - the release can't be made without the issue being closed. Issues not assigned to a milestone can be handled whenever.
+
 ## Assignee
 
 Users can be assigned to issues. We don't usually do so. Sometimes someone assigns themself to an issue to indicate "I'm working on this" to avoid others doing so too. It's not mandatory.
