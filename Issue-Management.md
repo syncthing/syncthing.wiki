@@ -16,7 +16,7 @@ Issues without labels are undecided - that is, we don't yet know if it's a bug, 
 
 - **enhancement** - This is a new feature or an improvement of some kind, as opposed to a problem (bug).
 
-- **help-wanted** - The core team can't or won't do this, but someone else is welcome to. This does not mean that help is not wanted on the *other* issues. You can see this as a soft `wontfix`.
+- **help-wanted** - The core team can't or won't do this, but someone else is welcome to. This does not mean that help is not wanted on the *other* issues. You can see this as a soft `wontfix`. (A hard `wontfix` is simply a close with a short explanation why.)
 
 - **pr-bugfix** - This pull request *fixes* a bug. This is different from the `bug` label, as there may also be pull requests with for example tests that *prove* a bug which would then be labeled `bug`.
 
