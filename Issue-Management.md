@@ -12,7 +12,7 @@ Issues without labels are undecided - that is, we don't yet know if it's a bug, 
 
 - **docs** - Something requires documenting.
 
-- **easy** - This could be easily fixed, probably an hours work or less. These issues are good starting points for new contributors.
+- **easy** - This could be easily fixed, probably an hour's work or less. These issues are good starting points for new contributors.
 
 - **enhancement** - This is a new feature or an improvement of some kind, as opposed to a problem (bug).
 
