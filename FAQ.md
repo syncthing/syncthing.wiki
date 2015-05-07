@@ -64,7 +64,11 @@ See also [Device IDs](https://github.com/syncthing/syncthing/wiki/Device-IDs).
 
 ### What if there is a conflict?
 
-Syncthing does recognize conflicts. When a file has been modified on two devices simultaneously, one of the files will be renamed to `<filename>.sync-conflict-<date>-<time>.<ext>`. The device which has the larger value of the first 63 bits for his device ID will have his file marked as the conflicting file.
+Syncthing does recognize conflicts. When a file has been modified on two devices simultaneously, one of the files will be renamed to `<filename>.sync-conflict-<date>-<time>.<ext>`. The device which has the larger value of the first 63 bits for his device ID will have his file marked as the conflicting file. Note that we only create `sync-conflict` files when the actual content differs.
+
+
+Beware that the `<filename>.sync-conflict-<date>-<time>.<ext>` files are treated as normal files after they are created, so they are propagated between devices. We do this because the conflict is detected and resolved on one device, creating the `sync-conflict` file, but it's just as much of a conflict everywhere else and we don't know which of the conflicting files is the "best" from the user point of view. Moreover, if there's something that automatically causes a conflict on change you'll end up with `sync-conflict-...sync-conflict-...-sync-conflict` files.
+
 
 ### How to configure multiple users on a single machine?
 
