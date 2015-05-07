@@ -33,3 +33,14 @@ There are milestones for major and sometimes minor versions. An issues being ass
 ## Assignee
 
 Users can be assigned to issues. We don't usually do so. Sometimes someone assigns themself to an issue to indicate "I'm working on this" to avoid others doing so too. It's not mandatory.
+
+## Locking
+
+We don't normally lock issues (prevent further discussion on them). There are some exceptions though;
+
+ - "Popular" issues that attract lots of "me too" and "+1" comments. These are noise and annoy people with annoying notifications via mail and in the Github interface. Once the issue is clear and it suffers from this symptom I may lock it.
+
+ - Contentious bikeshedding discussions. After two sides in a discussion have clarified their points, there is no point arguing endlessly about it. As above, this may get closed.
+
+ - Duplicates. Once an issue has been identified as a duplicate of another issue, it may be locked to prevent further discussion there. The intention is to move the discussion to the other (referenced) issue, while someone just doing a search and jumping on the first match might otherwise resurrect discussion in the duplicate.
+
