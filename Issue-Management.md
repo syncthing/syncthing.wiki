@@ -38,7 +38,7 @@ Users can be assigned to issues. We don't usually do so. Sometimes someone assig
 
 We don't normally lock issues (prevent further discussion on them). There are some exceptions though;
 
- - "Popular" issues that attract lots of "me too" and "+1" comments. These are noise and annoy people with annoying notifications via mail and in the Github interface. Once the issue is clear and it suffers from this symptom I may lock it.
+ - "Popular" issues that attract lots of "me too" and "+1" comments. These are noise and annoy people with useless notifications via mail and in the Github interface. Once the issue is clear and it suffers from this symptom I may lock it.
 
  - Contentious bikeshedding discussions. After two sides in a discussion have clarified their points, there is no point arguing endlessly about it. As above, this may get closed.
 
