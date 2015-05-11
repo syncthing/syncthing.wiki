@@ -15,7 +15,7 @@ The following intervals are used and they each have a maximum number of files th
 * 30 Days - For the first 30 days, the most recent version is kept every day. 
 * Until Maximum Age - Until the maximum age, the most recent version is kept every week.
 
-### Maxiumum Age
+### Maximum Age
 The "Maximum Age" input is the maximum time to keep a version in days. For example, to keep replaced or deleted files in the ".stversions" folder for an entire year, use 365. If only for 10 days, use 10. **Note: Set to 0 to keep versions forever.**
 
 ### Versions Path
