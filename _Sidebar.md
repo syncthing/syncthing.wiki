@@ -1,7 +1,7 @@
 * [[Home]]
 * [[Getting Started]]
 * Settings and Configuration
- * [[A brief explanation of the GUI]]
+ * [[Explanation of Web Interface]]
  * [[Autostart syncthing]]
  * [[Config File and Directory]]
  * [[Community Contributions]]
