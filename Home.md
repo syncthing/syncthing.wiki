@@ -15,12 +15,12 @@ As a developer looking to get started with a contribution, see [[Building]], [[D
 
 * To report bugs or request features, please use the [issue tracker](https://github.com/syncthing/syncthing/issues). Before you do so, make sure you are running the [latest version](https://github.com/syncthing/syncthing/releases/latest), and please do a quick search to see if the issue has already been reported.
 
-[![search-issues](https://cloud.githubusercontent.com/assets/9103375/7580468/75c75b4a-f82a-11e4-9fd2-cff2b3495a2d.png)](https://github.com/syncthing/syncthing/issues)
+[![search-issues](https://cloud.githubusercontent.com/assets/9103375/7580521/9f43be72-f82b-11e4-9e02-7cf0fb5436c8.png)](https://github.com/syncthing/syncthing/issues)
 
 * To report security issues, please follow the instructions on http://syncthing.net/security.html.
 
 * To get help and support, to discuss scenarios, or just connect with other users and developers you can head over to the [friendly forum](https://forum.syncthing.net/).
 
-* For a more real time experience, there's also an IRC channel `#syncthing` on Freenode.
+* For a more real time experience, there's also an IRC channel `#syncthing` on [Freenode](https://freenode.net/).
 
-* For other concerns you may reach out to members of the core team, currently @calmh, @AudriusButkevicius, @krozycki and @Zillode.
+* For other concerns you may reach out to members of the core team, currently [@calmh](https://github.com/calmh), [AudriusButkevicius](https://github.com/AudriusButkevicius), [@krozycki](https://github.com/krozycki)and [@Zillode](https://github.com/Zillode).
