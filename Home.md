@@ -23,4 +23,4 @@ As a developer looking to get started with a contribution, see [[Building]], [[D
 
 * For a more real time experience, there's also an IRC channel `#syncthing` on [Freenode](https://freenode.net/).
 
-* For other concerns you may reach out to members of the core team, currently [@calmh](https://github.com/calmh), [AudriusButkevicius](https://github.com/AudriusButkevicius), [@krozycki](https://github.com/krozycki)and [@Zillode](https://github.com/Zillode).
+* For other concerns you may reach out to members of the core team, currently [@calmh](https://github.com/calmh), [AudriusButkevicius](https://github.com/AudriusButkevicius), [@krozycki](https://github.com/krozycki) and [@Zillode](https://github.com/Zillode).
