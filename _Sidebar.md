@@ -29,4 +29,4 @@
  * [[Event Interface]]
  * [[Release Schedule]]
 * Wiki documentation
- * [[How to add images to this wiki]]
+ * [[How to add images|How to add images to this wiki]]
