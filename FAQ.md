@@ -151,6 +151,13 @@ The CSRF tokens are stored using cookies. Therefore, if you get the message `Syn
 
 One process manages the other, to capture logs and manage restarts. This makes it easier to handle upgrades from within Syncthing itself, and also ensures that we get a nice log file to help us narrow down the cause for crashes and other bugs.
 
-### Where do syncthing logs go to?
+### Where do Syncthing logs go to?
 Syncthing logs to stdout by default.
 On Windows Syncthing by default also creates `syncthing.log` in Syncthing's home directory (check `-help` to see where that is)
+
+### How do I update Syncthing?
+- The update button will automatically appear in the web GUI if a new version has been released.
+- Use the `-upgrade` commandline flag
+
+###  Where do I find the latest release?
+We release new versions through GitHub, the latest release is found [here](https://github.com/syncthing/syncthing/releases). Unfortunately GitHub does not provide a single URL to automatically download the latest version. We suggest to use the [GitHub v3 API](https://api.github.com/repos/syncthing/syncthing/releases/latest) and parse the JSON response.
