@@ -101,11 +101,11 @@ systemd is a suite of system management daemons, libraries, and utilities design
 
 #### How to use the system instance 
 
-Running synchting as a system service ensures that syncthing is run at startup even if the syncthing user has no active session. Since the system service keeps syncthing running even without an active user session, it is inteded to be used on a *server*.
+Running Syncthing as a system service ensures that Syncthing is run at startup even if the Syncthing user has no active session. Since the system service keeps Syncthing running even without an active user session, it is inteded to be used on a *server*.
 
 1. Create the user who should run the service, or choose an existing one.
 2. Copy the `system/syncthing@.service` file into the [load path of the system instance](http://www.freedesktop.org/software/systemd/man/systemd.unit.html#Unit%20Load%20Path).
-3. Enable and start the service. Append the syncthing user after the `@`: 
+3. Enable and start the service. Append the Syncthing user after the `@`: 
 
 ```
 systemctl enable syncthing@myuser.service
@@ -114,7 +114,7 @@ systemctl start syncthing@myuser.service
 
 #### How to use the user instance
 
-Running synchting as a user service ensures that syncthing is run after the syncthing user has created a session (e.g. via the graphical login screen or ssh). Thus, the user service is intended to be used on a *(multiuser) desktop computer*. It avoids unnecessarly running syncthing instances.
+Running Synchting as a user service ensures that syncthing is run after the Syncthing user has created a session (e.g. via the graphical login screen or ssh). Thus, the user service is intended to be used on a *(multiuser) desktop computer*. It avoids unnecessarly running syncthing instances.
 
 1. Create the user who should run the service, or choose an existing one.
 2. Copy the `user/syncthing.service` file into the [load path of the user instance](http://www.freedesktop.org/software/systemd/man/systemd.unit.html#Unit%20Load%20Path). To do this without root privileges you can use `~/.config/systemd/user/`.
@@ -125,7 +125,7 @@ systemctl --user enable syncthing.service
 systemctl --user start syncthing.service
 ```
 
-To check if syncthing runs properly you can use the `status` subcommand: 
+To check if Syncthing runs properly you can use the `status` subcommand: 
 
 ```
 systemctl status syncthing@myuser.service
@@ -143,7 +143,7 @@ journalctl -e --user-unit=syncthing.service
 
 #### Debugging
 
-If you are asked on the bugtracker to start syncthing with specific environment variables it will not work the easy way. Systemd isolates each service and it cannot access global environment variables. The solution is to add this variables to the service file instead. Just use:
+If you are asked on the bugtracker to start Syncthing with specific environment variables it will not work the easy way. Systemd isolates each service and it cannot access global environment variables. The solution is to add this variables to the service file instead. Just use:
 
 ```
 systemctl edit syncthing@myuser.service  
