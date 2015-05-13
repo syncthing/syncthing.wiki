@@ -1,4 +1,4 @@
-This page lists integrations, addons and packagings of syncthing created by the community. Like all documentation pages, it's wiki editable so feel free to edit and add your own.
+This page lists integrations, addons and packagings of Syncthing created by the community. Like all documentation pages, it's wiki editable so please do edit and add your own.
 
 ## GUI Wrappers
 
@@ -20,7 +20,7 @@ This page lists integrations, addons and packagings of syncthing created by the 
 * https://github.com/iss0/SyncthingTray
 * https://github.com/bloones/SyncThingWin (Windows service helper and tray icon)
 * https://github.com/canton7/SyncTrayzor (Windows host for Syncthing. Installer, auto-start, built-in browser, tray icon, folder watcher, and more)
-* https://github.com/kreischweide/metrothing (Windows UI to monitor multiple Synchthing instances through the REST API)
+* https://github.com/kreischweide/metrothing (Windows UI to monitor multiple Syncthing instances through the REST API)
 
 ### OS X
 
@@ -72,7 +72,7 @@ Syncthing is included in arkOS, https://arkos.io/.
 ### Synology NAS
 
 * http://packages.synocommunity.com/
-Add url to Package Center in DSM. (NOTE: This page is not readable in your web browser. You can browse the files at https://synocommunity.com/packages).
+Add URL to Package Center in DSM. (NOTE: This page is not readable in your web browser. You can browse the files at https://synocommunity.com/packages).
 Numerous CPU architectures are supported. SPK's may be older versions, however you can execute a Syncthing version upgrade via Web-GUI after installation on Synology device.
 As Syncthing is marked as beta by the SynoCommunity, you need to enable beta-versions in the settings.
 
@@ -95,10 +95,10 @@ As Syncthing is marked as beta by the SynoCommunity, you need to enable beta-ver
 
 ### Configuration management
 
-* Saltstack: https://bitbucket.org/StartledPhoenix/saltstack-syncthing
+* SaltStack: https://bitbucket.org/StartledPhoenix/saltstack-syncthing
 * Puppet: https://github.com/whefter/puppet-syncthing
 * Command line interface: https://github.com/syncthing/syncthing-cli
 
 ## Other
 
-[Pulse](http://ind.ie/pulse/) is a rebranding / fork of syncthing.
+[Pulse](http://ind.ie/pulse/) is a rebranding / fork of Syncthing.
