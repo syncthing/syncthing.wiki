@@ -7,7 +7,7 @@ This is the default setting. With no file versioning, files that are replaced or
 With "Simple File Versioning" files are moved to the ".stversions" folder (inside your shared folder) when replaced or deleted on a remote device. This option also takes a value in an input titled "Keep Versions" which tells SyncThing how many old versions of the file it should keep. For example, if you set this value to 5, if a file is replaced 5 times on a remote device, you will see 5 time-stamped versions on that file in the ".stversions" folder on the other devices sharing the same folder.
 
 ## Staggered File Versioning
-With "Staggered File Versioning" files are also moved to the ".stversions" folder (inside your shared folder) when replaced or deleted on a remote device (just like "Simple File Versioning"), however, Version are automatically deleted if they are older then the maximum age or exceed the number of files allowed in an interval.
+With "Staggered File Versioning" files are also moved to the ".stversions" folder (inside your shared folder) when replaced or deleted on a remote device (just like "Simple File Versioning"), however, Version are automatically deleted if they are older than the maximum age or exceed the number of files allowed in an interval.
 
 The following intervals are used and they each have a maximum number of files that will be kept for each.
 * 1 Hour - For the first hour, the most recent version is kept every 30 seconds. 
