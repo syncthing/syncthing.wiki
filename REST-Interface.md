@@ -74,9 +74,9 @@ Returns the contents of the local discovery cache.
 Post with the query parameters `device` and `addr` to add entries to the discovery cache.
 
 ```bash
-curl -X POST http://127.0.0.1:8384/rest/system/discovery/hint?device=LGFPDIT7SKNNJVJZA4FC7QNCRKCE753K72BW5QD2FOZ7FRFEP57Q\&addr=192.162.129.11:22000
+curl -X POST 'http://127.0.0.1:8384/rest/system/discovery/hint?device=LGFPDIT7SKNNJVJZA4FC7QNCRKCE753K72BW5QD2FOZ7FRFEP57Q&addr=192.162.129.11:22000'
 # Or with the X-API-Key header:
-curl -X POST --header "X-API-Key: TcE28kVPdtJ8COws1JdM0b2nodj77WeQ" http://127.0.0.1:8384/rest/system/discovery/hint?device=LGFPDIT7SKNNJVJZA4FC7QNCRKCE753K72BW5QD2FOZ7FRFEP57Q\&addr=192.162.129.11:22000
+curl -X POST --header "X-API-Key: TcE28kVPdtJ8COws1JdM0b2nodj77WeQ" 'http://127.0.0.1:8384/rest/system/discovery/hint?device=LGFPDIT7SKNNJVJZA4FC7QNCRKCE753K72BW5QD2FOZ7FRFEP57Q&addr=192.162.129.11:22000'
 ```
 
 ### GET /rest/system/error
@@ -190,7 +190,7 @@ Optional parameter `levels` defines how deep within the tree we want to dwell do
 Optional parameter `prefix` defines a prefix within the tree where to start building the structure.
 
 ```json
-$ curl -s http://localhost:8384/rest/db/browse?folder=default | json_pp
+$ curl -s 'http://localhost:8384/rest/db/browse?folder=default' | json_pp
 {
    "directory": {
       "file": ["2015-04-20T22:20:45+09:00", 130940928],
@@ -201,13 +201,13 @@ $ curl -s http://localhost:8384/rest/db/browse?folder=default | json_pp
    "rootfile": ["2015-04-20T22:20:45+09:00", 130940928] 
 }
 
-$ curl -s http://localhost:8384/rest/db/browse?folder=default&levels=0 | json_pp
+$ curl -s 'http://localhost:8384/rest/db/browse?folder=default&levels=0' | json_pp
 {
    "directory": {},
    "rootfile": ["2015-04-20T22:20:45+09:00", 130940928] 
 }
 
-$ curl -s http://localhost:8384/rest/db/browse?folder=default&levels=1 | json_pp
+$ curl -s 'http://localhost:8384/rest/db/browse?folder=default&levels=1' | json_pp
 {
    "directory": {
       "file": ["2015-04-20T22:20:45+09:00", 130940928],
@@ -216,12 +216,12 @@ $ curl -s http://localhost:8384/rest/db/browse?folder=default&levels=1 | json_pp
    "rootfile": ["2015-04-20T22:20:45+09:00", 130940928]
 }
 
-$ curl -s http://localhost:8384/rest/db/browse?folder=default&prefix=directory/subdirectory | json_pp
+$ curl -s 'http://localhost:8384/rest/db/browse?folder=default&prefix=directory/subdirectory' | json_pp
 {
    "another file": ["2015-04-20T22:20:45+09:00", 130940928]
 }
 
-$ curl -s http://localhost:8384/rest/db/browse?folder=default&prefix=directory&levels=0 | json_pp
+$ curl -s 'http://localhost:8384/rest/db/browse?folder=default&prefix=directory&levels=0' | json_pp
 {
    "file": ["2015-04-20T22:20:45+09:00", 130940928],
    "subdirectory": {}
@@ -328,7 +328,7 @@ Takes one parameter, `folder`, and returns lists of files which are needed by th
 Moves the file to the top of the download queue.
 
 ```bash
-curl -X POST http://127.0.0.1:8384/rest/db/prio?folder=default&file=foo/bar
+curl -X POST 'http://127.0.0.1:8384/rest/db/prio?folder=default&file=foo/bar'
 ```
 
 Response contains the same output as `GET /rest/db/need`
@@ -342,8 +342,8 @@ Requesting scan of a path that no longer exists, but previously did, is valid an
 Returns status 200 and no content upon success, or status 500 and a plain text error if an error occurred during scanning.
 
 ```bash
-curl -X POST http://127.0.0.1:8384/rest/db/scan?folder=default&sub=foo/bar
-curl -X POST http://127.0.0.1:8384/rest/db/scan?folder=default&sub=foo/bar&next=21600
+curl -X POST 'http://127.0.0.1:8384/rest/db/scan?folder=default&sub=foo/bar'
+curl -X POST 'http://127.0.0.1:8384/rest/db/scan?folder=default&sub=foo/bar&next=21600'
 ```
 
 ### GET /rest/db/status
@@ -385,7 +385,7 @@ Returns general statistics about devices.
 Currently, only contains the time the device was last seen.
 
 ```json
-$ curl -s http://localhost:8384/rest/stats/device | json
+$ curl -s 'http://localhost:8384/rest/stats/device' | json
 {
   "P56IOI7-MZJNU2Y-IQGDREY-DM2MGTI-MGL3BXN-PQ6W5BM-TBBZ4TJ-XZWICQ2": {
     "lastSeen" : "2015-04-18T11:21:31.3256277+01:00"
@@ -399,7 +399,7 @@ Returns general statistics about folders.
 Currently, only contains the last synced file.
 
 ```json
-$ curl -s http://localhost:8384/rest/stats/folder | json
+$ curl -s 'http://localhost:8384/rest/stats/folder' | json
 {
   "folderid" : {
     "lastFile" : {
@@ -417,12 +417,12 @@ $ curl -s http://localhost:8384/rest/stats/folder | json
 Verifies and formats a device ID. Accepts all currently valid formats (52 or 56 characters with or without separators, upper or lower case, with trivial substitutions). Takes one parameter, `id`, and returns either a valid device ID in modern format, or an error.
 
 ```json
-$ curl -s http://localhost:8384/rest/svc/deviceid?id=1234 | json
+$ curl -s 'http://localhost:8384/rest/svc/deviceid?id=1234' | json
 {
   "error": "device ID invalid: incorrect length"
 }
 
-$ curl -s http://localhost:8384/rest/svc/deviceid?id=p56ioi7m--zjnu2iq-gdr-eydm-2mgtmgl3bxnpq6w5btbbz4tjxzwicq | json
+$ curl -s 'http://localhost:8384/rest/svc/deviceid?id=p56ioi7m--zjnu2iq-gdr-eydm-2mgtmgl3bxnpq6w5btbbz4tjxzwicq' | json
 {
   "id": "P56IOI7-MZJNU2Y-IQGDREY-DM2MGTI-MGL3BXN-PQ6W5BM-TBBZ4TJ-XZWICQ2"
 }
