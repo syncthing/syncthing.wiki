@@ -159,5 +159,7 @@ On Windows Syncthing by default also creates `syncthing.log` in Syncthing's home
 - The update button will automatically appear in the web GUI if a new version has been released.
 - Use the `-upgrade` commandline flag
 
+Note that your system should have CA certificates installed which allow a secure connection to GitHub (e.g. FreeBSD requires `sudo pkg install ca_root_nss`)
+
 ###  Where do I find the latest release?
 We release new versions through GitHub, the latest release is found [here](https://github.com/syncthing/syncthing/releases). Unfortunately GitHub does not provide a single URL to automatically download the latest version. We suggest to use the [GitHub v3 API](https://api.github.com/repos/syncthing/syncthing/releases/latest) and parse the JSON response.
