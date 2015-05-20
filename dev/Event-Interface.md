@@ -177,6 +177,8 @@ Generated when syncthing begins synchronizing a file to a newer version.
 }
 ```
 
+* `action` can have the values `update` and `delete`
+
 ## ItemFinished
 
 Generated when syncthing ends synchronizing a file to a newer version.
@@ -197,6 +199,8 @@ Generated when syncthing ends synchronizing a file to a newer version.
 ```
 
 > :exclamation: If error is not null, synchronizing the file has failed!
+
+* `action` can have the values `update` and `delete`
 
 ## StateChanged
 
