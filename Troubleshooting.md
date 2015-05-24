@@ -15,9 +15,8 @@ Why is the sync percentage is stuck (e.g. ~70%)?
 1. Make sure you only have a single GUI open in your browser. Opening two Syncthing GUIs in a single browser, using the same domain name (e.g. localhost) will not work. Read the [FAQ about CSRF tokens](https://github.com/syncthing/syncthing/wiki/FAQ#how-do-i-access-the-web-gui-from-another-computer).
 1. Run Syncthing with the STTRACE=model option. This makes Syncthing much more verbose about the synchronization process.
 1. Analyze the internal state of Syncthing using the REST API:
-`curl -s -k --header "X-API-Key: TcXwi21okj2di3289h" 'https://localhost:8384/rest/db/status?folder=downloads'
-This information is very valuable, if you cannot analyse this yourself, please ask it on [our forum](https://forum.syncthing.net/).
+```curl -s -k --header "X-API-Key: TcXwi21okj2di3289h" 'https://localhost:8384/rest/db/status?folder=camera'```. Customize the API key (`TcXwi21okj2di3289h`) and the folder name (`camera`) with your device-specific information. The output of this command is very valuable, if you cannot analyze this yourself, please ask it on [our forum](https://forum.syncthing.net/).
 
 ## I don't know what to do
-Please open a post on [our forum](https://forum.syncthing.net/) with a detailed summary of your problem.
+Try to analyze why the problem might occur. Is your disk full? Are you connected to the Internet? Is your file in use? etc. If you are still stuck, you can post a detailed summary of your problem on [our forum](https://forum.syncthing.net/) and we will try to help you in our spare time.
 
