@@ -9,6 +9,7 @@
  * [[Firewalls and Port Forwards]]
  * [[Ignoring Files]]
  * [[Information Leakage]]
+ * [[Troubleshooting]]
  * [[Security]]
 * [[FAQ]]
 * [[Project presentation]]
