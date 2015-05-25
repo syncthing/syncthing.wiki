@@ -47,6 +47,8 @@ Syncthing segments files into pieces, called blocks, to transfer data from one d
 
 Syncthing handles renaming files and updating their metadata in an efficient manner. This means that renaming a large file will not cause a retransmission of that file. Additionally, appending data to existing large files should be handled efficiently as well.
 
+Temporary files are used to store partial data downloaded from other devices. They are automatically removed whenever a file transfer has been completed or after the configured amount of time which is set in the configuration file (24 hours by default, see `keepTemporariesH`).
+
 ### Should I keep my device IDs secret?
 
 No. The IDs are not sensitive. Given a device ID it's possible to find
@@ -77,12 +79,6 @@ Each user should run their own Syncthing instance. Be aware that you might need 
 ### Is Syncthing my ideal backup application?
 
 No, Syncthing is not a backup application because all changes to your files (modification, deletion, etc) will be propagated to all your devices. You can enable versioning, but we (highly) encourage the use of other tools to keep your data safe from your (or our) mistakes.
-
-### Synchronization does not complete when using multiple Android devices
-
-Android does not support modification times (mtime) of arbitrary files. Therefore Syncthing cannot know which file has been updated last causing endless synchronization efforts. However, you can sync multiple android devices without trouble if you place all your folders under `Android/data/com.nutomic.syncthingandroid`. 
-
-See [#831](https://github.com/syncthing/syncthing/issues/831) for details and discussion.
 
 ### Why is there no iOS client?
 
