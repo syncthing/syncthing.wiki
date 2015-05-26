@@ -1,5 +1,7 @@
 [[img/logo-text-256.png|height=64px]]
 
+> :bangbang: Documentation is in the progress of being moved to an external site; please see http://docs.syncthing.net/ for the current preview.
+
 ## Documentation
 
 As a new user, [[Getting Started]] is a good place to start, then perhaps moving on to the [[FAQ]]. If
