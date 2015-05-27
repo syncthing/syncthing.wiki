@@ -1,6 +1,10 @@
 [[img/logo-text-256.png|height=64px]]
 
-> :bangbang: Documentation is in the progress of being moved to an external site; please see http://docs.syncthing.net/ for the current preview.
+---
+
+# Documentation is in the progress of being moved to an external site; please see http://docs.syncthing.net/ for the current preview. This Wiki is in read only mode for the migration. #
+
+---
 
 ## Documentation
 
