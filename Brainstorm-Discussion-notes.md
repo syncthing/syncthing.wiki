@@ -96,7 +96,7 @@ This is just random brainstorm/discussion notes which might be relevant in the f
 <calmh> it doesn't help in saying "i have the same index as that other guy"
 ```
 
-**Crypto** talks about: https://github.com/syncthing/specs/wiki/Crypto-Proposal
+**Crypto** talks about: [[Crypto-Proposal]]
 ```
 <calmh> right yeah
 <calmh> it's probably full of holes that need patching, but i did spend a few hours thikning about it today. first in an attempt to not introduce new protocol messages, but that doesn't seem possible to me
