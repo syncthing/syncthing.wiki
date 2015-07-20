@@ -27,12 +27,11 @@ The following implements the suggested algorithm, selecting a block size optimiz
 func sizing(fileSize int) (blockSize, numBlocks int) {
 	const (
 		MinBlockSizeExp = 17   // 2^17 = 128 Kib minimum block size
-		MaxBlockSizeExp = 23   // 2^23 = 8 MiB maximum block size
-		DesiredBlocks   = 1000 // Will aim for between 1000 and 2000 blocks per file
+		MaxBlockSizeExp = 24   // 2^24 = 16 MiB maximum block size
+		DesiredBlocks   = 2000 // Will aim for 0-2000 blocks per file
 	)
 
-	// floor(log2(fileSize / DesiredBlocks)
-	blockSizeExp := int(math.Floor(math.Log2(float64(fileSize / DesiredBlocks))))
+	blockSizeExp := log2(fileSize / DesiredBlocks)
 
 	// Clip to min/max
 	if blockSizeExp < MinBlockSizeExp {
@@ -42,7 +41,7 @@ func sizing(fileSize int) (blockSize, numBlocks int) {
 	}
 
 	// blockSize = 2^blockSizeExp
-	blockSize = int(math.Pow(2, float64(blockSizeExp)))
+	blockSize = 1 << blockSizeExp
 
 	// numBlocks = fileSize/blockSize rounded upwards
 	numBlocks = fileSize / blockSize
@@ -50,6 +49,18 @@ func sizing(fileSize int) (blockSize, numBlocks int) {
 		numBlocks++
 	}
 	return
+}
+
+func log2(n int) uint {
+	if n <= 0 {
+		return 0
+	}
+	for i := uint(1); i < 64; i++ {
+		if n>>i == 0 {
+			return i
+		}
+	}
+	return 64
 }
 ```
 
@@ -65,5 +76,5 @@ Resulting example sizings:
 <tr><td>1 GiB</td><td>1024</td><td>1048576</td>
 <tr><td>2 GiB</td><td>1024</td><td>2097152</td>
 <tr><td>3 GiB</td><td>1536</td><td>2097152</td>
-<tr><td>500 GiB</td><td>64000</td><td>8388608</td>
+<tr><td>500 GiB</td><td>32000</td><td>16777216</td>
 </table>
