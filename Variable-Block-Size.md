@@ -21,7 +21,7 @@ The `FileInfo` gains a new `BlockSize` field.
 Block Size Calculation
 ----------------------
 
-The following implements the suggested algorithm, selecting a block size optimizing for 1000-2000 blocks per file.
+The following implements the suggested algorithm, selecting a block size optimizing for up to 2000 blocks per file.
 
 ```go
 func sizing(fileSize int) (blockSize, numBlocks int) {
