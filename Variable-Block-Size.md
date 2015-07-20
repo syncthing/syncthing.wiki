@@ -45,7 +45,25 @@ func sizing(fileSize int) (blockSize, numBlocks int) {
 	blockSize = int(math.Pow(2, float64(blockSizeExp)))
 
 	// numBlocks = fileSize/blockSize rounded upwards
-	numBlocks = int(float64(fileSize)/float64(blockSize) + 0.5)
+	numBlocks = fileSize / blockSize
+	if fileSize%blockSize != 0 {
+		numBlocks++
+	}
 	return
 }
 ```
+
+Resulting example sizings:
+
+<table>
+<th>File Size</th><th>Blocks</th><th>Block Size</th></tr>
+<tr><td>1 KiB</td><td>1</td><td>131072</td>
+<tr><td>1 MiB</td><td>8</td><td>131072</td>
+<tr><td>499 MiB</td><td>1996</td><td>262144</td>
+<tr><td>500 MiB</td><td>1000</td><td>524288</td>
+<tr><td>501 MiB</td><td>1002</td><td>524288</td>
+<tr><td>1 GiB</td><td>1024</td><td>1048576</td>
+<tr><td>2 GiB</td><td>1024</td><td>2097152</td>
+<tr><td>3 GiB</td><td>1536</td><td>2097152</td>
+<tr><td>500 GiB</td><td>64000</td><td>8388608</td>
+</table>
