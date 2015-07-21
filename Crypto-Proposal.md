@@ -8,7 +8,7 @@ Syncthing devices that store data in encrypted format. Such a device can partici
 
  - Devices that do not know the secret key can only access encrypted data. We call these "insecure devices".
 
- - An insecure device is assumed to be under the control of an adversary. As such, we cannot trust disk nor memory contents to be safe from prying eyes nor malicions modification.
+ - An insecure device is assumed to be under the control of an adversary. As such, we cannot trust disk nor memory contents to be safe from prying eyes nor malicious modification.
 
  - A new secure device must be able to fully initialize from just knowing the secret key and connecting to an insecure device.
 
