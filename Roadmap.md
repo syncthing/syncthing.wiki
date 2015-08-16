@@ -1,4 +1,11 @@
-We don't really have a *roadmap* as such; this is my opinion and best guess on what major (breaking) functionality changes we should integrate and roughly in what order. Subject to change...
+We don't really have a *roadmap* as such; in principle we follow the
+cURL roadmap:
+
+![cURL Roadmap](curl-roadmap.png)
+
+However, this is my opinion and best guess on what major (breaking)
+functionality changes we should integrate and roughly in what order.
+Subject to change...
 
 # v0.12
 
