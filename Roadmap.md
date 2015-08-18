@@ -14,6 +14,7 @@ Subject to change...
 
 # Near Future
 
+- Decoupling folder ID from label
 - Selective Sync (easier and better ignores)
 - DST (UDP based protocol)
 - Delta Indexes (faster connection startup with lower overhead)
