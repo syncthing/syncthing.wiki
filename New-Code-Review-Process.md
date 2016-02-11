@@ -6,7 +6,7 @@ This is the workflow expected from a new or inexperienced contributor, or when t
 2. Given that the change is small and simple enough, review is performed in the pull request.
 3. When the code is mostly acceptable it is merged by a maintainer or core team member. There are two variants on this:
 	- It is fine as is (the code is good, the commit message conforms to standard, etc.): it can be merged with the merge button.
-	- It needs minor tweaks (commit message, comments, spacing): the maintainer does a rebase and amend, then pushes the result and closes the PR with a comment “Merged in <sha1>”.
+	- It needs minor tweaks (commit message, comments, spacing): the maintainer does a rebase and amend, then pushes the result and closes the PR with a comment “Merged in $someSha1”.
 
 ## Full Flow, Future Fantasy Version
 
