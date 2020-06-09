@@ -58,9 +58,11 @@ Options:
 
 (a) Enable case check everywhere, with an opt-out config (aka user promises that their system is case sensitive).
 
-(b) Detect case sensitivity automatically (i.e. no config) by creating two case-conflicting files and observing the outcome.
+(b) Detect case sensitivity automatically (i.e. no config) by creating two case-conflicting files and observing the outcome.  
+Problem: Folder might consist of any weird combination of FSes - what holds at folder root might be moot somewhere else.
 
-(c) Detect the filesystem in use and make conclusions on case-sensitivity from that.
+(c) Detect the filesystem in use and make conclusions on case-sensitivity from that.  
+Problem: Rabbithole.
 
 (d) Use the above detection mechanism to choose a default value for the config, but still allow the user to override that. 
 
