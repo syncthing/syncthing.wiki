@@ -44,11 +44,11 @@ The basic premise is to leave the db alone, and add a way to detect and use the 
 ### Scanner
 
 Walking a filesystem already does report the real names. Case problems arise because of the second scanner step where deletions are detected by stating filenames as present in the db. The proposal here is to avoid that second step by directly comparing db contents while walking the filesystem, i.e. do https://github.com/syncthing/syncthing/pull/4584 again (PR status is merged, but was reverted later).  
-This means after a scan, all filenames in the db correspond to the real case on disk, regardless of the scenario (e.g. picks up case only renames on windows). This does not require any special treatment for windows and is beneficial to other systems as well, as we will do just one iteration instead of the two now.
+This means after a scan, all filenames in the db correspond to the real case on disk, regardless of the scenario (e.g. picks up case only renames on windows). This does not require any special treatment for case-insensitive systems and is beneficial to other systems as well, as we will do just one iteration instead of the two now.
 
 ### Puller
 
-Puller doesn't work in filesystem order, so we can't walk the filesystem at the same time as pulling like with the scanner. Here we need to get case right between the filename that we currently pull and what's on disk. The simplest option would be to list dir contents for every path component and look for a case insensitive match. Improving on that a bit is https://github.com/syncthing/syncthing/pull/6717 by using windows `FindFirstFile` syscall (obviously windows only though). Being able to detect a case difference still leaves the question of what to do with the ability, see 2 below.
+Here we need to get case right between the filename that we currently pull and what's on disk, because we need to be sure that what's on disk is what we expect to be to not lose data.
 
 ### Open questions
 
