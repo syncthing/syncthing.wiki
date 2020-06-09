@@ -64,8 +64,6 @@ Options:
 
 (d) Use the above detection mechanism to choose a default value for the config, but still allow the user to override that. 
 
-For (a): That means on linux by default "case conflicts" (which aren't conflicts there) would lead the effects discussed in 2.. That's probably going to create lots of clamour by linux-people about breaking their perfectly normal workflow for compatibility with generally inferior systems.  
-
 2. What to do when detecting case conflicts?
 
 (a) Make it a sync error, thus the user will have to fix the problem on a case-sensitive peer - just like with invalid filenames on windows currently.  
