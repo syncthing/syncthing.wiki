@@ -39,6 +39,8 @@ This affects virtually every stage of Syncthing and no attempt at doing it came 
 
 Brought up in https://github.com/syncthing/syncthing/issues/1787#issuecomment-640621832
 
+Discussion: https://forum.syncthing.net/t/latest-case-insensitivity-proposal/15161
+
 The basic premise is to leave the db alone, and add a way to detect and use the "real case" of a filename on disk. A universal solution is to use listdir/readdirfilenames for path components.
 
 ### Scanner
