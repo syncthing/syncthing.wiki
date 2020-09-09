@@ -12,7 +12,8 @@ Password token in cluster config to ensure all devices encrypting data for a sin
  - Configuring folder-device encryption passwords in web UI (https://github.com/syncthing/syncthing/pull/6691, depends on https://github.com/syncthing/syncthing/pull/6673)
 
  - Mark a remote devices as untrusted.  
-Ensures that no connection without encryption is established to that device. Sharing UI needs to represent that fact (modal is invalid if no password entered, visual clues to that effect, ...).
+Ensures that no connection without encryption is established to that device. Sharing UI needs to represent that fact (modal is invalid if no password entered, visual clues to that effect, ...).  
+https://github.com/syncthing/syncthing/pull/6787
 
 ### Ongoing
 
