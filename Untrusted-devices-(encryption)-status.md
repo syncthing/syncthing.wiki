@@ -1,7 +1,7 @@
 This wiki page is meant to collaboratively keep a list of on-going and out-standing tasks for the latest encryption proposal. For info on that proposal refer to the main PRs for code and docs:
 
 Original PR (most info): https://github.com/syncthing/syncthing/pull/6214  
-Up-to-date PR (most recent changes): TBD  
+Up-to-date PR (most recent changes): https://github.com/syncthing/syncthing/pull/6727  
 Docs: https://github.com/syncthing/docs/pull/480
 
 ### Done
