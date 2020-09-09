@@ -3,6 +3,7 @@ This wiki page is meant to collaboratively keep a list of on-going and out-stand
 Original PR (most info): https://github.com/syncthing/syncthing/pull/6214  
 Up-to-date PR (most recent changes): https://github.com/syncthing/syncthing/pull/6727  
 Docs: https://github.com/syncthing/docs/pull/480
+Forum discussion: https://forum.syncthing.net/t/latest-encrypted-devices-proposal-what-how/14164
 
 ### Done
 
