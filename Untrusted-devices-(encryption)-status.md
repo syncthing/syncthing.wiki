@@ -21,5 +21,8 @@ https://github.com/syncthing/syncthing/pull/6787
 
 ### Ongoing
 
+ - Testing with feature flag  
+https://forum.syncthing.net/t/encryption-merging-scary-changes-feature-flags/15703  
+
 ### Outstanding
 
