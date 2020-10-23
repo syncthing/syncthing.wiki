@@ -1,8 +1,11 @@
 This wiki page is meant to collaboratively keep a list of on-going and out-standing tasks for the latest encryption proposal. For info on that proposal refer to the main PRs for code and docs:
 
+Issues:  
+https://github.com/syncthing/syncthing/issues/62  
+https://github.com/syncthing/syncthing/issues/109  
 Original PR (most info): https://github.com/syncthing/syncthing/pull/6214  
 Up-to-date PR (most recent changes): https://github.com/syncthing/syncthing/pull/6727  
-Docs: https://github.com/syncthing/docs/pull/480
+Docs: https://github.com/syncthing/docs/pull/480  
 Forum discussion: https://forum.syncthing.net/t/latest-encrypted-devices-proposal-what-how/14164
 
 ### Done
