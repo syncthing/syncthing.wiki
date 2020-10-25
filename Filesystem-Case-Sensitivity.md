@@ -1,4 +1,7 @@
-The intention is to collect/reference all relevant information relating to the "Filesystem Case Sensitivity Problem"™
+A solution has been implemented in [lib: Handle case-insensitive filesystems](https://github.com/syncthing/syncthing/pull/6717] 
+and released in [v1.9.0](https://github.com/syncthing/syncthing/releases/tag/v1.9.0).  
+
+For posterity the text below collects/references relevant information relating to the "Filesystem Case Sensitivity Problem"™:
 
 # What is the problem?
 
