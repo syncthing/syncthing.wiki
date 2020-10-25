@@ -1,3 +1,6 @@
+There is a different proposal/implementation of the same/similar currently being in progress:  
+https://github.com/syncthing/syncthing/wiki/Untrusted-devices-(encryption)-status
+
 # Goals
 
 Syncthing devices that store data in encrypted format. Such a device can participate fully in a cluster, but the information on the device is not directly usable.
