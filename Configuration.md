@@ -60,7 +60,9 @@ In other places there e.g. `FSWatcherEnabled` and `FSWatcherDelayS`.
 
 # Potential Changes
 
-## Always use explicit defaults
+## Defaults
+
+### Always use explicit defaults
 
 When encountering a zero value replace it with the actual default value. We don't need to do anything special before/while deserialising and all defaults can be declared in protobuf with `ext.default`. Anyone looking at a config can directly see what values are actually used.
 
@@ -70,20 +72,22 @@ Problems:
 
  - Sometimes the default is only known at runtime (e.g. based on number of CPU cores).
 
-## Add "sibling" boolean elements
+### (Not) Applying defaults on unset fields when deserialising
+
+Applying defaults on unset fields only works fine for JSON with a bit of care, but is a pain if possible at all with XML [1]. In protobuf there's no such thing as an unset field (it's just a zero field). The only option that's consistent between all these is to not set defaults when deserialising. That's consistent with using explicit defaults and zero always being replaced by the default in a later step after deserialisation.
+
+## "Enabled-ness" (or "magic values")
+
+### Add "sibling" boolean elements
 
 For elements where some value means disabled, instead represent that meaning by an additional config element (as in `FSWatcherEnabled` and `FSWatcherDelayS`).
 
 Downside: Ugly and verbose. And requires changes by config users.
 
-## Use typed config elements
+### Use typed config elements
 
-For elements where the value does not unambiguously represent its meaning, make them a type with. E.g. something generic like having a `state` field that has a value from an enum with values like `enabled`, `disabled`, `unlimited`, `default`. Or just element specific types with simple fields (simple as in bool, int, ... fields, not enums). The advantage is that all meaning is in the config declaration, no meaning encoded in value i.e. a config user doesn't need to know what the value means.
+For elements where the value does not unambiguously represent its meaning, make them a type with. E.g. something generic like having a `state` field that has a value from an enum with values like `enabled`, `disabled`, `unlimited` (and maybe `default` for runtime defaults). Or just element specific types with simple fields (simple as in bool, int, ... fields, not enums). The advantage is that all meaning is in the config declaration, no meaning encoded in value i.e. a config user doesn't need to know what the value means.
 
 Downside: Requires changes by config users.
-
-## (Not) Applying defaults on unset fields when deserialising
-
-Applying defaults on unset fields only works fine for JSON with a bit of care, but is a pain if possible at all with XML [1]. In protobuf there's no such thing as an unset field (it's just a zero field). The only option that's consistent between all these is to not set defaults when deserialising. That's consistent with using explicit defaults and zero always being replaced by the default in a later step after deserialisation.
 
 [1] Details are gory, but the main gist is: The approach with JSON is deserialising once to get a `[][]byte` for all the folders, then iterating over that and applying defaults before deserialising individual folders. Doing something similar with xml's `,innerxml` fail because of the "inner": We lose the attributes. That can likely be solved using `,any,attr` to get attributes and apply them after deserialisation, but it becomes complicated and xml specific.
