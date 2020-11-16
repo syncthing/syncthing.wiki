@@ -2,6 +2,28 @@ This write-up was triggered by looking at defaults and that's the main concern r
 
 Note on terminology: "config users" means any 3rd party coming in contact with our config, notably wrappers and anyone scripting using the rest api.
 
+Table of Contents
+=================
+
+   * [Goal](#goal)
+   * [Status Quo](#status-quo)
+      * [Serialization](#serialization)
+      * [Defaults](#defaults)
+         * [Types of default values](#types-of-default-values)
+         * [Source of defaults](#source-of-defaults)
+         * [Application of defaults](#application-of-defaults)
+      * ["Enabled-ness" (or "magic values")](#enabled-ness-or-magic-values)
+   * [Potential Changes](#potential-changes)
+      * [Defaults](#defaults-1)
+         * [Always use explicit defaults](#always-use-explicit-defaults)
+         * [(Not) Applying defaults on unset fields when deserialising](#not-applying-defaults-on-unset-fields-when-deserialising)
+      * ["Enabled-ness" (or "magic values")](#enabled-ness-or-magic-values-1)
+         * [Add "sibling" boolean elements](#add-sibling-boolean-elements)
+         * [Use typed config elements](#use-typed-config-elements)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
+
+
 # Goal
 
 Consistent behaviour and meaning of config elements in Syncthing's codebase and on APIs/serialisation.
