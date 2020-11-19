@@ -20,6 +20,10 @@ Table of Contents
       * ["Enabled-ness" (or "magic values")](#enabled-ness-or-magic-values-1)
          * [Add "sibling" boolean elements](#add-sibling-boolean-elements)
          * [Use typed config elements](#use-typed-config-elements)
+   * [Actions](#actions)
+      * [Planned](#planned)
+      * [Ongoing](#ongoing)
+      * [Done](#done)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
@@ -111,5 +115,15 @@ Downside: Ugly and verbose. And requires changes by config users.
 For elements where the value does not unambiguously represent its meaning, make them a type with. E.g. something generic like having a `state` field that has a value from an enum with values like `enabled`, `disabled`, `unlimited` (and maybe `default` for runtime defaults). Or just element specific types with simple fields (simple as in bool, int, ... fields, not enums). The advantage is that all meaning is in the config declaration, no meaning encoded in value i.e. a config user doesn't need to know what the value means.
 
 Downside: Requires changes by config users.
+
+# Actions
+
+## Planned
+
+ - Move all default values currently specified as variables/constants in Go to an `ext.default` field in protobuf. Apply these values on directly on config elements (instead of translating the zero value to the default at runtime). Unless of course the zero value has a meaning of it's own (see [Always use explicit defaults](#always-use-explicit-defaults)).
+
+## Ongoing
+
+## Done
 
 [1] Details are gory, but the main gist is: The approach with JSON is deserialising once to get a `[][]byte` for all the folders, then iterating over that and applying defaults before deserialising individual folders. Doing something similar with xml's `,innerxml` fail because of the "inner": We lose the attributes. That can likely be solved using `,any,attr` to get attributes and apply them after deserialisation, but it becomes complicated and xml specific.
