@@ -22,7 +22,9 @@ https://github.com/syncthing/syncthing/pull/6787
 ### Ongoing
 
  - Testing with feature flag  
-https://forum.syncthing.net/t/encryption-merging-scary-changes-feature-flags/15703  
+Testing (v1.15.0): https://forum.syncthing.net/t/testing-untrusted-encrypted-devices/16470
+Early testing: https://forum.syncthing.net/t/early-testing-for-untrusted-encrypted-devices/15873
+Feature flag: https://forum.syncthing.net/t/encryption-merging-scary-changes-feature-flags/15703  
 https://github.com/syncthing/syncthing/pull/7055
 
 ### Outstanding
