@@ -1,3 +1,5 @@
+This feature has been released. It's still considered beta at this time. The docs explain how it works: https://docs.syncthing.net/users/untrusted.html
+
 This wiki page is meant to collaboratively keep a list of on-going and out-standing tasks for the latest encryption proposal. For info on that proposal refer to the main PRs for code and docs:
 
 Issues:  
@@ -19,13 +21,13 @@ Password token in cluster config to ensure all devices encrypting data for a sin
 Ensures that no connection without encryption is established to that device. Sharing UI needs to represent that fact (modal is invalid if no password entered, visual clues to that effect, ...).  
 https://github.com/syncthing/syncthing/pull/6787
 
-### Ongoing
-
  - Testing with feature flag  
 Testing (v1.15.0): https://forum.syncthing.net/t/testing-untrusted-encrypted-devices/16470
 Early testing: https://forum.syncthing.net/t/early-testing-for-untrusted-encrypted-devices/15873
 Feature flag: https://forum.syncthing.net/t/encryption-merging-scary-changes-feature-flags/15703  
 https://github.com/syncthing/syncthing/pull/7055
+
+### Ongoing
 
 ### Outstanding
 
