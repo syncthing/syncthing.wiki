@@ -51,7 +51,7 @@ Currently our handling of defaults is inconsistent:
 
 ### Types of default values
 
- - Implicit
+ - Implicit  
 The zero value means default, i.e. a default value gets used at runtime instead of zero.
 
  - Explicit
