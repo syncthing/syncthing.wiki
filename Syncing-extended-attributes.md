@@ -46,3 +46,5 @@ We will expose some new configuration values on a per folder basis (approximate 
 ## Potential problems, annoyances, and caveats
 
 - We need to be able to pick up extended-attribute-only changes when scanning, as in when a user changes an ACL or removes a quarantine attribute. God knows how this is exposed, as reading the entire attribute list just to check if it changed seems like a significantly slower operation than a regular lstat().
+
+- The FileInfo might grow large. We'll have limits in place to prevent unreasonable things like multi-megabyte attributes, but there is still an increase in size. Of course, if extended attributes are not in use, or the feature is disabled, this isn't an issue.
