@@ -33,7 +33,7 @@ message ExtendedAttribute {
 
 The `{os, name}` tuple must be unique in the list, so this can be viewed also as a map from `{os, name}` to value.
 
-The `OperatingSystem` type is an enum covering the operating systems where we have extended attribute support: `Linux`, `FreeBSD`, `MacOS`, `Windows`. The name and value are self explanatory. On FreeBSD and NetBSD attributes are namespaced into `user` or `system` by a separate namespace integer, while on other systems the namespace is encoded in the name. We convert the integer to and from a `user.` or `system.` prefix on the string. (This is also how for example golang.org/x/sys/unix does it.)
+The `OperatingSystem` type is an enum covering the operating systems where we have extended attribute support: `Linux`, `MacOS`, `Windows`, etc. The name and value are self explanatory. On FreeBSD and NetBSD attributes are namespaced into `user` or `system` by a separate namespace integer, while on other systems the namespace is encoded in the name. We convert the integer to and from a `user.` or `system.` prefix on the string. (This is also how for example golang.org/x/sys/unix does it.)
 
 We will expose some new configuration values on a per folder basis (approximate names inb4 bikeshedding):
 
