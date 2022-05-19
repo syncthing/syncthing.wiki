@@ -45,6 +45,8 @@ We will expose some new configuration values on a per folder basis (approximate 
 
 ## Potential problems, annoyances, and caveats
 
+- In practice the operating systems we would support would be Linux, FreeBSD, Windows, and macOS, plus *maybe* NetBSD and Solaris/Illumos. I've added these as "maybe" because they both round to 0.0% of the user base together, and if it turns out to be annoying I propose skipping them. In practice I think NetBSD has the same API as FreeBSD and might happen "for free" while Solaris/Illumos is going to be wildly different.
+
 - We need to be able to pick up extended-attribute-only changes when scanning, as in when a user changes an ACL or removes a quarantine attribute. God knows how this is exposed, as reading the entire attribute list just to check if it changed seems like a significantly slower operation than a regular lstat().
 
 - We need to implement a read-merge-write thing for syncing extended attributes only, similar to the permission-only shortcut that exists today. This is something that can potentially fail, and if it does I'm not sure how we'd go about rolling it back either.
