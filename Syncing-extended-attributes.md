@@ -16,12 +16,14 @@ Some extended attributes require elevated privileges to read or write. It's up t
 
 ## Implementation
 
-We treat extended attributes as file metadata, similar to permissions, and store it in the file metadata (`FileInfo`). In the `FileInfo`, the extended attributes are represented as an ordered list of messages, similar to the following:
+We treat extended attributes as file metadata, similar to permissions, and store it in the file metadata (`FileInfo`). To detect whether the set of attributes has changed we look at the inode change time (XXX: On macOS and Linux at least, others to be confirmed) and compare to a new local attribute in the FileInfo. In the `FileInfo`, the extended attributes are represented as an ordered list of messages.
 
 ```
 message FileInfo {
   ...
   repeated ExtendedAttribute extended_attributes = 42;
+  ...
+  int64 locale_inode_change_time_ns = 1002; // not sent over the wire
 }
 
 message ExtendedAttribute {
