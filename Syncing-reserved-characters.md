@@ -51,13 +51,13 @@ Alternatively, the FAT encoder could simply reject encoded filenames, or we have
 
 The Default encoder receives encoded filenames, and writes them to disk as-is, but will log warning messages.
 
-If we want, we could easily add a "Ignore encoded filenames" encoder, which is a Default encoder with this extra logic.
+If we want, we could easily add an "Ignore encoded filenames" encoder, which is a Default encoder with this extra logic.
 
 #### A Default encoder receives a re-encoded filename
 
 The Default encoder will send and receive re-encoded filenames, but will log warning messages.
 
-If we implement a "Ignore encoded filenames" encoder, it would ignore re-encoded files, too.
+If we implement an "Ignore encoded filenames" encoder, it would ignore re-encoded files, too.
 
 #### A FAT encoder receives a re-encoded filename
 
