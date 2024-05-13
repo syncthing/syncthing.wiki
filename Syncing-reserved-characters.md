@@ -41,7 +41,7 @@ This issue is most likely a mis-configuration issue, where the sending folder sh
 
 In that case, the FAT encoder will log a warning message. It will then encode (or "re-encode") the encoded filename again. For example, if we are using the Private Use Unicode characters (`\xf000` - `\xf0ff`) for encoding, we could re-encode `\xf0xx` as `\xf05cf0xx` (`\xf05c` is an encoded backslash).
 
-For example, let's say the file `acolon:` was originally encoded as `acolon\xf03a`. When the FAT encoder receives this encoded filename, it would re-encode as `acolon\xf05cf03a\xf03a`. 
+For example, let's say the file `acolon:` was originally encoded as `acolon\xf03a`. When the FAT encoder receives this encoded filename, it would re-encode it as `acolon\xf05cf03a\xf03a`. 
 
 When viewing this filename in a [GitBash](https://gitforwindows.org/#bash), Windows Subsystem for Linux (WSL), Cygwin, or MSYS shell, the file would appear to the user in a directory listing as literally `acolon\xf03a:`. This would visually indicate the filename was re-encoded.
 
