@@ -45,7 +45,7 @@ For example, let's say the file `acolon:` was originally encoded as `acolon\xf03
 
 When viewing this filename in a [GitBash](https://gitforwindows.org/#bash), Windows Subsystem for Linux (WSL), Cygwin, or MSYS shell, the file would appear to the user in a directory listing as literally `acolon\xf03a:`. This would visually indicate the filename was re-encoded.
 
-Alternatively, the FAT encoder could simply reject encoded filenames.
+Alternatively, the FAT encoder could simply reject encoded filenames, or we have a "FAT" encoder that accepts encoded filenames, and a "FAT (Strict)" encoder that rejects them.
 
 #### A Default encoder receives an encoded filename
 
