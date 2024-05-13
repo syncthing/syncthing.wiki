@@ -1,1 +1,113 @@
 # Syncing reserved characters
+
+The following proposal was inspired by @JanKanis' [recent comments](https://github.com/syncthing/syncthing/pull/7876#issuecomment-2080435103).
+
+## Goal
+
+As a user, I want to sync filenames containing reserved characters on any filesystem. For example, I want to sync filenames containing `/\"*:<>?|` characters on NTFS, exFAT, FAT32 and reFS filesystems, which disallows these characters in filenames. For more information, see https://github.com/syncthing/syncthing/pull/7876.
+
+## Proposed changes
+
+Each folder will be configured to use an encoder. Initially, there will be two encoders: "Default" and "FAT".
+
+Both existing, and newly created, folders will work exactly as they do now, and will be configured to use the "Default" encoder. The Default encoder is really a misnomer, as it doesn't actually encode or decode anything. In fact, it works exactly as Syncthing works now, and is described as the "Default encoder" in order to differentiate it from other encoders. We could also call it "None", or "Passthrough encoder", but "Default" seems the best choice for non-technical users. The user can change this setting via folder options.
+
+When a new folder is created, Syncthing could use [shirou/gopsutil](https://github.com/shirou/gopsutil/blob/65b5fa32b9430e1969b688f837bf7467f2a03fac/disk/disk.go#L30) to determine the folder's underlying filesystem. But [according](
+https://github.com/syncthing/syncthing/issues/9395#issuecomment-1923367573) to @AudriusButkevicius: "This is not reliable, esp on android which actively lies to make applications think certain things are supported." Instead, Syncthing could try to create files with `/\"*:<>?|` in the filenames. If it can't, it will set the folder's encoder to FAT. The user can change this setting via folder options.
+
+### The encoders
+
+#### The Default encoder
+
+The Default encoder, as described above, is not really an encoder, as it reads and writes filenames on disk "as is," without any encoding. It does not reject or ignore any filenames it receives. It is designed to be used on filesystems that allow all characters except `/` and `NUL`, but it can be used on any filesystem. If it's used on a FAT-based filesystem, filenames with reserved characters won't be able to be written to disk, leading to out-of-sync errors if it receives them.
+
+#### The FAT encoder
+
+The FAT encoder is designed to be used on filesystems that disallow the characters `/\"*:<>?|` in filenames. When filenames with these characters are written to disk, the FAT encoder encodes the filename in a format that the filesystem will accept. When read from disk, the filename is then decoded before being sent. The FAT encoder can be used on any filesystem, but there is no reason to run it on a non-FAT filesystem.
+
+### Potential Issues
+
+Here's a list of potential issues I can think of, and how we can address them:
+
+#### A Default encoder finds an encoded filename on disk
+
+This may occur when a user has a folder configured to use the FAT encoder, the folder contains encoded filenames, and the user then changes the folder's encoder back to Default (or they downgrade Syncthing). When the Default encoder reads these filenames from disk, it will log warning messages, but will send these filenames "as is."
+
+#### A FAT encoder receives an encoded filename
+
+This may occur when a Default encoder finds an encoded filename on disk (described above) and sends it to a FAT encoder.
+
+This issue is most likely a mis-configuration issue, where the sending folder should be using the FAT encoder, but it's using the Default encoder instead. But it's possible that a user has filenames that just happen to use the same characters that Syncthing uses to encode characters.
+
+In that case, the FAT encoder will log a warning message. It will then encode (or "re-encode") the encoded filename again. For example, if we are using the Private Use Unicode characters (`\xf000` - `\xf0ff`) for encoding, we could re-encode `\xf0xx` as `\xf05cf0xx` (`\xf05c` is an encoded backslash).
+
+For example, let's say the file `acolon:` was originally encoded as `acolon\xf03a`. When the FAT encoder receives this encoded filename, it would re-encoded as `acolon\xf05cf03a\xf03a`. 
+
+When viewing this filename in a Git for Windows, WSL, Cygwin, or MSYS shell, the file would appear to the user in a directory listing as literally `acolon\xf03a:`. This would visually indicate the filename was re-encoded.
+
+Alternatively, the FAT encoder could simply reject encoded filenames.
+
+#### A Default encoder receives an encoded filename
+
+The Default encoder receives encoded filenames, and writes them to disk as-is, but will log warning messages.
+
+#### A Default encoder receives a re-encoded filename
+
+The Default encoder will send and receive re-encoded filenames, but will log warning messages.
+
+#### A FAT encoder receives a re-encoded filename
+
+The FAT encoder rejects re-encoded filenames that it receives, which would cause an out-of-sync error for that folder. It could re-re-encode, but the odds of needing to re-encode are slim, so the odds of re-re-encoding are probably next to none.
+
+#### A user switches a folder's encoder from FAT to Default via the GUI
+
+Syncthing could scan the folder's database, to determine if the folder contains any encoded filenames. If there are, it could explain the ramifications of the switch, and ask the user to confirm their choice, before saving their changes.
+
+#### A user switches a folder's encoder from FAT to Default by editing config.xml
+
+Whenever a user changes a folder's encoder Syncthing could write a file to `.stfolder/settings.yml` in the folder's root. Or on startup, if the file doesn't exist, Syncthing creates it. This file will contain the entry `encoder: default` or `encoder: fat`.
+
+On a following startup, Syncthing compares this file with the folder's current setting, and if they're different, it logs a warning, and displays a warning in the GUI. It doesn't change the folder's encoder. It also doesn't rewrite the file, unless the user starts Syncthing with the `--fix-encoders` option.
+
+### Recovering from folders containing both encoded and decoded filenames
+
+#### Problem
+
+Let's say we have three peers: D, F and H. All three share a folder and all use the Default encoder. Peer F's filesystem is FAT, and so it had an out-of-sync error on the file `acolon:`. Peer F switched its encoder to Default, and the out-of-sync error went away.
+
+Now, Peer F switched the folder's encoder from FAT, back to Default. The default encoder will find the file `acolon\xf03a` on disk and sync this file to peer D, which will see it as a new file, and save it. Peer D now has two files named `acolon:` and `acolon\xf03a`. 
+
+Peer D will then sync both of these files with peer F. Peer F will still accept `acolon\xf03a`, but will reject `acolon:` as it has a reserved character. Peer D will also sync both of these files with peer H, which accepts them both.
+
+#### Possible Solution
+
+A separate CLI program is run on any peer where the folder is not on a FAT filesystem. It searches for files where encoded files (`acolon\xf03a`) coexist with their decoded equivalents (`acolon:`). If a pair is found, it displays the two filenames, along with their timestamps, and asks the user to either:
+1. Choose the encoded filename (i.e, `mv -f acolon\xf03a` > `acolon:`)
+2. Choose the decoded filename (`rm -f acolon\xf03a`)
+
+Syncthing will then propagate the delete (1.), or the delete/update (2.) to the other peers. Peer F will delete `acolon\xf03a`. Peer H will delete `acolon\xf03a`, and update `acolon:` if applicable. Peer F will still have an out-of-sync error as it can't write to `acolon:`.
+
+Startup options could automate the selections:
+1. `--newest` - always select the newest file
+2. `--oldest` - always select the oldest file
+3. `--encoded` - always select the encoded filename
+4. `--decoded` - always select the decoded filename
+
+### Summary of Actions
+
+Here is a summary of the actions described above:
+
+| Action                                    | Default<br/>Encoder   | FAT<br/>Encoder      |
+| ----------------------------------------- | --------------------  | -------------------  |
+| Receives filename that needs encoding     | Saves filename as-is  | Encodes filename     |
+| Finds filename on disk that is encoded    | Sends filename as-is  | Decodes filename     |
+| Receives filename this is already encoded | Saves filename as-is* | Re-encodes filename* |
+| Finds filename on disk that is re-encoded | Sends filename as-is* | Decodes filename*    |
+| Receives filename this is re-encoded      | Sends filename as-is* | Rejects filename!    |
+
+* logs a warning message
+! logs an error message
+
+# Feedback appreciated!
+
+Thanks for reading! Please provide your feedback, suggestions, enhancements, at the end of this wiki page, or in-line, if that's more appropriate.
