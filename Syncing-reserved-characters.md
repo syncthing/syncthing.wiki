@@ -65,7 +65,7 @@ The FAT encoder rejects re-encoded filenames that it receives, which would cause
 
 #### A user switches a folder's encoder from FAT to Default via the GUI
 
-Syncthing could scan the folder's database, to determine if the folder contains any encoded filenames. If there are, it could explain the ramifications of the switch, and ask the user to confirm their choice, before saving their changes.
+Syncthing could scan the folder's database, to determine if the folder contains any encoded filenames. If there are, it could explain the ramifications of the switch, and ask the user to confirm their choice, before saving their change.
 
 #### A user switches a folder's encoder from FAT to Default by editing config.xml
 
