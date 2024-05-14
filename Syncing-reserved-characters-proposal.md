@@ -1,3 +1,5 @@
+Moved to https://github.com/syncthing/syncthing/issues/9539 so people could comment, as the Wiki is restricted.
+
 The following proposal was inspired by @JanKanis' [recent comments](https://github.com/syncthing/syncthing/pull/7876#issuecomment-2080435103).
 
 # Goal
