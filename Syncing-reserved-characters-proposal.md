@@ -37,25 +37,27 @@ This may occur when a Default encoder finds an encoded filename on disk (describ
 
 This issue is most likely a mis-configuration issue, where the sending folder should be using the FAT encoder, but it's using the Default encoder instead. But it's possible that a user has filenames that just happen to use the same characters that Syncthing uses to encode characters.
 
-In that case, the FAT encoder will log a warning message. It will then encode (or "re-encode") the encoded filename again. For example, if we are using the Private Use Unicode characters (`\xf000` - `\xf0ff`) for encoding, we could re-encode `\xf0xx` as `\xf05cf0xx` (`\xf05c` is an encoded backslash).
+When the FAT encoder receives encoded filenames, it will log a warning message. 
+
+In phase 1, the FAT encoder will reject encoded filenames, leading to out-of-sync errors. The GUI displays this encoder as "FAT (Strict)"
+
+In phase 2, we add a FAT encoder that will encode (or "re-encode") the encoded filename again. For example, if we are using the Private Use Unicode characters (`\xf000` - `\xf0ff`) for encoding, we could re-encode `\xf0xx` as `\xf05cf0xx` (`\xf05c` is an encoded backslash). The GUI displays this encoder as simply "FAT".
 
 For example, let's say the file `acolon:` was originally encoded as `acolon\xf03a`. When the FAT encoder receives this encoded filename, it would re-encode it as `acolon\xf05cf03a\xf03a`.
 
 When viewing this filename in a Windows Subsystem for Linux (WSL) or Cygwin shell, the file would appear to the user in a directory listing as literally `acolon\xf03a:`. In a [GitBash](https://gitforwindows.org/#bash) or MSYS shell, it would appear as `'acolon'$'\357\201\234'xf03a:`. This would visually indicate the filename was re-encoded.
 
-Alternatively, the FAT encoder could simply reject encoded filenames, or we have a "FAT" encoder that accepts encoded filenames, and a "FAT (Strict)" encoder that rejects them.
-
 ### 3. A Default encoder receives an encoded filename
 
 The Default encoder receives encoded filenames, and writes them to disk as-is, but will log warning messages.
 
-If we want, we could easily add an "Ignore encoded filenames" encoder, which is a Default encoder with this extra logic.
+In phase 2, we might consider adding an encoder which is a Default encoder, but it rejects receiving encoded filenames, which will lead to out-of-sync errors. The GUI displays this as the "Ignore encoded filenames" encoder.
 
 ### 4. A Default encoder receives a re-encoded filename
 
 The Default encoder will send and receive re-encoded filenames, but will log warning messages.
 
-If we implement an "Ignore encoded filenames" encoder, it would ignore re-encoded files, too.
+In phase 2, the "Ignore encoded filenames" encoder would ignore re-encoded files, too.
 
 ### 5. A FAT encoder receives a re-encoded filename
 
@@ -63,11 +65,11 @@ The FAT encoder rejects re-encoded filenames that it receives, which would cause
 
 ### 6. A user switches a folder's encoder from FAT to Default via the GUI
 
-Syncthing could scan the folder's database, to determine if the folder contains any encoded filenames. If there are, it could explain the ramifications of the switch, and ask the user to confirm their choice, before saving their change.
+In phase 2, Syncthing could scan the folder's database, to determine if the folder contains any encoded filenames. If there are, it could explain the ramifications of the switch, and ask the user to confirm their choice, before saving their change.
 
 ### 7. A user switches a folder's encoder from FAT to Default by editing config.xml
 
-Whenever a user changes a folder's encoder Syncthing could write a file to `.stfolder/syncthing.yml` in the folder's root. Or on startup, if the file doesn't exist, Syncthing creates it. This file will contain the entry `encoder: default` or `encoder: fat`.
+In phase 2, whenever a user changes a folder's encoder Syncthing could write a file to `.stfolder/syncthing.yml` in the folder's root. Or on startup, if the file doesn't exist, Syncthing creates it. This file will contain the entry `encoder: default` or `encoder: fat`.
 
 On a following startup, Syncthing compares this file with the folder's current setting, and if they're different, it logs a warning, and displays a warning in the GUI. It doesn't change the folder's encoder. It also doesn't rewrite the file, unless the user starts Syncthing with the `--fix-encoders` option.
 
@@ -118,15 +120,31 @@ Here is a summary of the actions described above:
 
 ## 1. Unicode Private Use characters
 
-This encoding replaces reserved characters with Unicode Private Use characters (`\xf000` - `\xf0ff`). It is used by GitBash, Windows Subsystem for Linux (WSL), Cygwin, MSYS, the CIFS driver in Linux, and other platforms. It requires the underlying filesystem allow UTF-8 characters, such as NTFS, VFAT, and exFAT. See https://cygwin.com/cygwin-ug-net/using-specialnames.html. Proposed by [@rasa](https://github.com/syncthing/syncthing/pull/7876#issue-963438551) and others.
+In phase 1, this encoding replaces reserved characters with Unicode Private Use characters (`\xf000` - `\xf0ff`). It is used by GitBash, Windows Subsystem for Linux (WSL), Cygwin, MSYS, Linux's CIFS driver, and other platforms. It requires the underlying filesystem allow UTF-8 characters, such as NTFS, VFAT, and exFAT. See https://cygwin.com/cygwin-ug-net/using-specialnames.html. Proposed by [@rasa](https://github.com/syncthing/syncthing/pull/7876#issue-963438551) and others.
 
 ## 2. URL-encoded
 
-This encoding replaces reserved characters with their URL-encoded equivalent. See https://en.m.wikipedia.org/wiki/Percent-encoding. This would be a good choice on filesystems that don't support UTF-8 characters, such as FAT12/16/32. Proposed by [@AudriusButkevicius](https://github.com/syncthing/syncthing/issues/1734#issuecomment-403912774).
+This encoding replaces reserved characters with their URL-encoded equivalent. See https://en.m.wikipedia.org/wiki/Percent-encoding. This would be a good choice on filesystems that don't support UTF-8 characters, such as FAT12/16/32. Proposed by [@AudriusButkevicius](https://github.com/syncthing/syncthing/issues/1734#issuecomment-403912774). This may be implemented in phase 2, if there is interest.
 
 ## 3. Samba's Catia mapping
 
-This encoding replaces reserved characters using the mapping `"→¨ *→¤ /→ø :→÷ <→« >→» ?→¿ \→ÿ |→¦`. This would also be a good choice on filesystems that don't support UTF-8 characters, such as FAT12/16/32. See https://www.samba.org/samba/docs/current/man-html/vfs_catia.8.html. Proposed by [@JanKanis](https://github.com/syncthing/syncthing/pull/7876#issuecomment-2080439309).
+This encoding replaces reserved characters using the mapping `"→¨ *→¤ /→ø :→÷ <→« >→» ?→¿ \→ÿ |→¦`. This would also be a good choice on filesystems that don't support UTF-8 characters, such as FAT12/16/32. See https://www.samba.org/samba/docs/current/man-html/vfs_catia.8.html. Proposed by [@JanKanis](https://github.com/syncthing/syncthing/pull/7876#issuecomment-2080439309). This may be implemented in phase 2, if there is interest.
+
+# Other encoders
+
+## 1. FAT (Windows) encoder 
+
+In phase 2, the existing FAT encoder will be enhanced to encode reserved/disallowed filenames (such as `NUL`, and `adot.`). The encoding method will be compatible with GitBash, Windows Subsystem for Linux (WSL), Cygwin, MSYS, Linux's CIFS driver, etc. The filenames are somewhat incompatible in a Windows 11 Command Shell, as they must be referred to as `.\NUL` or `\\.\path\to\NUL`. Previous versions of Windows may require `\\.\path\to\NUL`. The GUI displays this new encoder as "FAT (Windows)".
+
+In phase 2, the FAT encoder developed in phase 1 will be displayed as "FAT (Android)" by the GUI, as Android (and other Linux environments) allows filenames that are reserved in Windows, such as `NUL`.
+
+## 2. IOS encoder
+
+In phase 3, we may want to add an IOS encoder, that encodes `:`, and leading periods (except for our `.st{filter,ignore,versions}` files) as the Files app rejects files with colons and leading periods.
+
+## 3. Plan9 encoder
+
+In phase 3, we may want to create a Plan9 encoder, that encodes the reserved characters `\x01-\x1f` and `\x80-\x9f`.
 
 # Important links
 
