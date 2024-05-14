@@ -77,7 +77,7 @@ On a following startup, Syncthing compares this file with the folder's current s
 
 Let's say we have three peers: D, F and G. All three share a folder and D and F use the Default encoder. Peer G uses the FAT encoder. Peer F's filesystem is FAT, and so it had an out-of-sync error on the file `acolon:`. Peer F switched its folder's encoder to FAT, which saved `acolon:` as `acolon\xf03a`, and the out-of-sync error went away.
 
-Now, Peer F switched the folder's encoder from FAT, back to Default. The Default encoder will find the file `acolon\xf03a` on disk and sync this file to peer D, which will see it as a new file, and save it. Peer D now has two files named `acolon:` and `acolon\xf03a`. 
+Now, peer F switched the folder's encoder from FAT, back to Default. The Default encoder will find the file `acolon\xf03a` on disk and sync this file to peer D, which will see it as a new file, and save it. Peer D now has two files named `acolon:` and `acolon\xf03a`. 
 
 Peer D will then sync these files with peer F. Peer F will still accept `acolon\xf03a`, but will reject `acolon:` as it has a reserved character. 
 
