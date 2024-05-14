@@ -109,8 +109,8 @@ Here is a summary of the actions described above:
 | Finds filename on disk that is re-encoded | Sends filename as-is* | Decodes filename*    |
 | Receives filename this is re-encoded      | Sends filename as-is* | Rejects filename!    |
 
-* logs a warning message
-! logs an error message
+\* : logs a warning message<br/>
+! : logs an error message
 
 # Feedback appreciated!
 
