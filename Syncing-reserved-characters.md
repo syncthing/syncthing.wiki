@@ -1,5 +1,3 @@
-# Syncing reserved characters
-
 The following proposal was inspired by @JanKanis' [recent comments](https://github.com/syncthing/syncthing/pull/7876#issuecomment-2080435103).
 
 ## Goal
