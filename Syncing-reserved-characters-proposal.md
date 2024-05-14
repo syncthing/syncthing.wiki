@@ -4,7 +4,7 @@ The following proposal was inspired by @JanKanis' [recent comments](https://gith
 
 As a user, I want to sync filenames containing reserved characters on any filesystem. For example, I want to sync filenames containing `/\"*:<>?|` characters on NTFS, exFAT, FAT32 and reFS filesystems, which disallows these characters in filenames. For more information, see https://github.com/syncthing/syncthing/pull/7876.
 
-# Proposed changes
+# Proposed solution
 
 Each folder will be configured to use an encoder. Initially, there will be two encoders: "Default" and "FAT".
 
