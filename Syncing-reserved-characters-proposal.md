@@ -39,13 +39,15 @@ This issue is most likely a mis-configuration issue, where the sending folder sh
 
 When the FAT encoder receives encoded filenames, it will log a warning message. 
 
-In phase 1, the FAT encoder will reject encoded filenames, leading to out-of-sync errors. The GUI displays this encoder as "FAT (Strict)"
+In phase 1, the FAT encoder will reject encoded filenames, leading to out-of-sync errors.
 
-In phase 2, we add a FAT encoder that will encode (or "re-encode") the encoded filename again. For example, if we are using the Private Use Unicode characters (`\xf000` - `\xf0ff`) for encoding, we could re-encode `\xf0xx` as `\xf05cf0xx` (`\xf05c` is an encoded backslash). The GUI displays this encoder as simply "FAT".
+In phase 3, we might consider adding a FAT encoder to encode (or "re-encode") the encoded filename again. For example, if we are using the Private Use Unicode characters (`\xf000` - `\xf0ff`) for encoding, we could re-encode `\xf0xx` as `\xf05cf0xx` (`\xf05c` is an encoded backslash).
 
 For example, let's say the file `acolon:` was originally encoded as `acolon\xf03a`. When the FAT encoder receives this encoded filename, it would re-encode it as `acolon\xf05cf03a\xf03a`.
 
 When viewing this filename in a Windows Subsystem for Linux (WSL) or Cygwin shell, the file would appear to the user in a directory listing as literally `acolon\xf03a:`. In a [GitBash](https://gitforwindows.org/#bash) or MSYS shell, it would appear as `'acolon'$'\357\201\234'xf03a:`. This would visually indicate the filename was re-encoded.
+
+The GUI would display this new encoder as the "FAT (re-encoding)" encoder. The existing FAT encoded would still be called simply the "FAT" encoder.
 
 ### 3. A Default encoder receives an encoded filename
 
