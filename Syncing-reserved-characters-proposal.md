@@ -85,9 +85,9 @@ Peer D will also sync these files with peer G, which accepts them both, encoding
 
 ### Possible solution
 
-A separate CLI program is run on any peer where the folder is not on a FAT filesystem. It searches for files where encoded files (`acolon\xf03a`) coexist with their decoded equivalents (`acolon:`). If a pair is found, it displays the two filenames, along with their timestamps, and asks the user to either:
-1. Choose the encoded filename (i.e, `mv -f acolon\xf03a acolon:`)
-2. Choose the decoded filename (`rm -f acolon\xf03a`)
+A separate CLI program is run on any peer where the folder is not on a FAT filesystem. It searches for files where encoded files (`acolon\xf03a`) coexist with their decoded equivalents (`acolon:`). If a pair is found, it displays the two filenames, along with their timestamps, and asks the user to choose to keep:
+1. `acolon\xf03a` (this would execute `mv -f 'acolon\xf03a' 'acolon:'`)
+2. `acolon:` (this would execute `rm -f 'acolon\xf03a'`)
 
 Syncthing will then propagate the delete (1.), or the delete/update (2.) to the other peers. Peer F will delete `acolon\xf03a`. Peer F will still have an out-of-sync error as it can't write to `acolon:`.
 
