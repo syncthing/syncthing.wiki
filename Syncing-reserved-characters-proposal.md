@@ -113,11 +113,11 @@ In phase 2, the FAT encoder developed in phase 1 will be displayed as "FAT (Andr
 
 ## 2. IOS encoder
 
-In phase 3, we may want to add an IOS encoder, that encodes `:`, and leading periods (except for our `.st{filter,ignore,versions}` files) as the Files app rejects files with colons and leading periods.
+In phase 4, we may want to add an IOS encoder, that encodes `:`, and leading periods (except for our `.st{filter,ignore,versions}` files) as the Files app rejects files with colons and leading periods.
 
 ## 3. Plan9 encoder
 
-In phase 3, we may want to create a Plan9 encoder, that encodes the reserved characters `\x01-\x1f` and `\x80-\x9f`.
+In phase 4, we may want to create a Plan9 encoder, that encodes the reserved characters `\x01-\x1f` and `\x80-\x9f`.
 
 ## Summary of actions
 
