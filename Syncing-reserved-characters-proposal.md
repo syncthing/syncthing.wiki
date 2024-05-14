@@ -1,10 +1,10 @@
 The following proposal was inspired by @JanKanis' [recent comments](https://github.com/syncthing/syncthing/pull/7876#issuecomment-2080435103).
 
-## Goal
+# Goal
 
 As a user, I want to sync filenames containing reserved characters on any filesystem. For example, I want to sync filenames containing `/\"*:<>?|` characters on NTFS, exFAT, FAT32 and reFS filesystems, which disallows these characters in filenames. For more information, see https://github.com/syncthing/syncthing/pull/7876.
 
-## Proposed changes
+# Proposed changes
 
 Each folder will be configured to use an encoder. Initially, there will be two encoders: "Default" and "FAT".
 
@@ -13,25 +13,25 @@ Both existing, and newly created, folders will work exactly as they do now, and 
 When a new folder is created, Syncthing could use [shirou/gopsutil](https://github.com/shirou/gopsutil/blob/65b5fa32b9430e1969b688f837bf7467f2a03fac/disk/disk.go#L30) to determine the folder's underlying filesystem. But [according](
 https://github.com/syncthing/syncthing/issues/9395#issuecomment-1923367573) to @AudriusButkevicius: "This is not reliable, esp on android which actively lies to make applications think certain things are supported." Instead, Syncthing could try to create files with `/\"*:<>?|` in the filenames. If it can't, it will set the folder's encoder to FAT. The user can change this setting via folder options.
 
-### The encoders
+## The encoders
 
-#### The Default encoder
+### The Default encoder
 
 The Default encoder, as described above, is not really an encoder, as it reads and writes filenames on disk "as is," without any encoding. It does not reject or ignore any filenames it receives. It is designed to be used on filesystems that allow all characters except `/` and `NUL`, but it can be used on any filesystem. If it's used on a FAT-based filesystem, filenames with reserved characters won't be able to be written to disk, leading to out-of-sync errors if it receives them.
 
-#### The FAT encoder
+### The FAT encoder
 
 The FAT encoder is designed to be used on filesystems that disallow the characters `/\"*:<>?|` in filenames. When filenames with these characters are written to disk, the FAT encoder encodes the filename in a format that the filesystem will accept. When read from disk, the filename is then decoded before being sent. The FAT encoder can be used on any filesystem, but there is no reason to run it on a non-FAT filesystem.
 
-### Potential Issues
+## Potential Issues
 
 Here's a list of potential issues I can think of, and how we can address them:
 
-#### A Default encoder finds an encoded filename on disk
+### A Default encoder finds an encoded filename on disk
 
 This may occur when a user has a folder configured to use the FAT encoder, the folder contains encoded filenames, and the user then changes the folder's encoder back to Default (or they downgrade Syncthing). When the Default encoder reads these filenames from disk, it will log warning messages, but will send these filenames "as is."
 
-#### A FAT encoder receives an encoded filename
+### A FAT encoder receives an encoded filename
 
 This may occur when a Default encoder finds an encoded filename on disk (described above) and sends it to a FAT encoder.
 
@@ -45,35 +45,35 @@ When viewing this filename in a [GitBash](https://gitforwindows.org/#bash), Wind
 
 Alternatively, the FAT encoder could simply reject encoded filenames, or we have a "FAT" encoder that accepts encoded filenames, and a "FAT (Strict)" encoder that rejects them.
 
-#### A Default encoder receives an encoded filename
+### A Default encoder receives an encoded filename
 
 The Default encoder receives encoded filenames, and writes them to disk as-is, but will log warning messages.
 
 If we want, we could easily add an "Ignore encoded filenames" encoder, which is a Default encoder with this extra logic.
 
-#### A Default encoder receives a re-encoded filename
+### A Default encoder receives a re-encoded filename
 
 The Default encoder will send and receive re-encoded filenames, but will log warning messages.
 
 If we implement an "Ignore encoded filenames" encoder, it would ignore re-encoded files, too.
 
-#### A FAT encoder receives a re-encoded filename
+### A FAT encoder receives a re-encoded filename
 
 The FAT encoder rejects re-encoded filenames that it receives, which would cause an out-of-sync error for that folder. It could re-re-encode, but the odds of needing to re-encode are slim, so the odds of re-re-encoding are probably next to none.
 
-#### A user switches a folder's encoder from FAT to Default via the GUI
+### A user switches a folder's encoder from FAT to Default via the GUI
 
 Syncthing could scan the folder's database, to determine if the folder contains any encoded filenames. If there are, it could explain the ramifications of the switch, and ask the user to confirm their choice, before saving their change.
 
-#### A user switches a folder's encoder from FAT to Default by editing config.xml
+### A user switches a folder's encoder from FAT to Default by editing config.xml
 
 Whenever a user changes a folder's encoder Syncthing could write a file to `.stfolder/syncthing.yml` in the folder's root. Or on startup, if the file doesn't exist, Syncthing creates it. This file will contain the entry `encoder: default` or `encoder: fat`.
 
 On a following startup, Syncthing compares this file with the folder's current setting, and if they're different, it logs a warning, and displays a warning in the GUI. It doesn't change the folder's encoder. It also doesn't rewrite the file, unless the user starts Syncthing with the `--fix-encoders` option.
 
-### Recovering from folders containing both encoded and decoded filenames
+## Recovering from folders containing both encoded and decoded filenames
 
-#### Problem
+### Problem
 
 Let's say we have three peers: D, F and G. All three share a folder and D and F use the Default encoder. Peer G uses the FAT encoder. Peer F's filesystem is FAT, and so it had an out-of-sync error on the file `acolon:`. Peer F switched its folder's encoder to FAT, which saved `acolon:` as `acolon\xf03a`, and the out-of-sync error went away.
 
@@ -83,7 +83,7 @@ Peer D will then sync these files with peer F. Peer F will still accept `acolon\
 
 Peer D will also sync these files with peer G, which accepts them both, encoding `acolon:` as `acolon\xf03a`, and re-encoding `acolon\xf03a` as `acolon\xf05cf03a\xf03a`.
 
-#### Possible Solution
+### Possible Solution
 
 A separate CLI program is run on any peer where the folder is not on a FAT filesystem. It searches for files where encoded files (`acolon\xf03a`) coexist with their decoded equivalents (`acolon:`). If a pair is found, it displays the two filenames, along with their timestamps, and asks the user to either:
 1. Choose the encoded filename (i.e, `mv -f acolon\xf03a acolon:`)
@@ -99,7 +99,7 @@ Startup options could automate the selections:
 3. `--encoded` - always select the encoded filename
 4. `--decoded` - always select the decoded filename
 
-### Summary of Actions
+## Summary of Actions
 
 Here is a summary of the actions described above:
 
@@ -114,6 +114,21 @@ Here is a summary of the actions described above:
 \* : and logs a warning message<br/>
 ! : and logs an error message
 
+# Possible encoding methods
+
+## Unicode Private Use characters
+
+This encoding replaces reserved characters with Unicode Private Use characters (`\xf000` - `\xf0ff`). It is used by GitBash, WSL, Cygwin, MSYS, the CIFS driver in Linux, and other platforms. It requires the underlying filesystem allow UTF-8 characters, such as NTFS, VFAT, and exFAT. See https://cygwin.com/cygwin-ug-net/using-specialnames.html. Proposed by [@rasa](https://github.com/syncthing/syncthing/pull/7876#issue-963438551) and others.
+
+## URL-encoded
+
+This encoding replaces reserved characters with their URL-encoded equivalent. See https://en.m.wikipedia.org/wiki/Percent-encoding. This would be a good choice on filesystems that don't support UTF-8 characters, such as FAT12/16/32. Proposed by [@AudriusButkevicius](https://github.com/syncthing/syncthing/issues/1734#issuecomment-403912774).
+
+## Samba's Catia mapping
+
+This encoding replaces reserved characters using the mapping `"→¨ *→¤ /→ø :→÷ <→« >→» ?→¿ \→ÿ |→¦`. This would also be a good choice on filesystems that don't support UTF-8 characters, such as FAT12/16/32. See https://www.samba.org/samba/docs/current/man-html/vfs_catia.8.html. Proposed by [@JanKanis](https://github.com/syncthing/syncthing/pull/7876#issuecomment-2080439309).
+
 # Feedback appreciated!
 
 Thanks for reading! Please provide your feedback, suggestions, enhancements, at the end of this wiki page, or in-line, if that's more appropriate. Add a `-@yournick` at the end of your comment so it's clear it's your comment.
+
