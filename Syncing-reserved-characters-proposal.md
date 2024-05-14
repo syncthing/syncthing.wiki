@@ -23,15 +23,15 @@ The Default encoder, as described above, is not really an encoder, as it reads a
 
 The FAT encoder is designed to be used on filesystems that disallow the characters `/\"*:<>?|` in filenames. When filenames with these characters are written to disk, the FAT encoder encodes the filename in a format that the filesystem will accept. When read from disk, the filename is then decoded before being sent. The FAT encoder can be used on any filesystem, but there is no reason to run it on a non-FAT filesystem.
 
-## Potential Issues
+## Potential issues
 
 Here's a list of potential issues I can think of, and how we can address them:
 
-### A Default encoder finds an encoded filename on disk
+### 1. A Default encoder finds an encoded filename on disk
 
 This may occur when a user has a folder configured to use the FAT encoder, the folder contains encoded filenames, and the user then changes the folder's encoder back to Default (or they downgrade Syncthing). When the Default encoder reads these filenames from disk, it will log warning messages, but will send these filenames "as is."
 
-### A FAT encoder receives an encoded filename
+### 2. A FAT encoder receives an encoded filename
 
 This may occur when a Default encoder finds an encoded filename on disk (described above) and sends it to a FAT encoder.
 
@@ -41,31 +41,31 @@ In that case, the FAT encoder will log a warning message. It will then encode (o
 
 For example, let's say the file `acolon:` was originally encoded as `acolon\xf03a`. When the FAT encoder receives this encoded filename, it would re-encode it as `acolon\xf05cf03a\xf03a`.
 
-When viewing this filename in a [GitBash](https://gitforwindows.org/#bash), Windows Subsystem for Linux (WSL), Cygwin, or MSYS shell, the file would appear to the user in a directory listing as literally `acolon\xf03a:`. This would visually indicate the filename was re-encoded.
+When viewing this filename in a Windows Subsystem for Linux (WSL) or Cygwin shell, the file would appear to the user in a directory listing as literally `acolon\xf03a:`. In a [GitBash](https://gitforwindows.org/#bash) or MSYS shell, it would appear as `'acolon'$'\357\201\234'xf03a:`. This would visually indicate the filename was re-encoded.
 
 Alternatively, the FAT encoder could simply reject encoded filenames, or we have a "FAT" encoder that accepts encoded filenames, and a "FAT (Strict)" encoder that rejects them.
 
-### A Default encoder receives an encoded filename
+### 3. A Default encoder receives an encoded filename
 
 The Default encoder receives encoded filenames, and writes them to disk as-is, but will log warning messages.
 
 If we want, we could easily add an "Ignore encoded filenames" encoder, which is a Default encoder with this extra logic.
 
-### A Default encoder receives a re-encoded filename
+### 4. A Default encoder receives a re-encoded filename
 
 The Default encoder will send and receive re-encoded filenames, but will log warning messages.
 
 If we implement an "Ignore encoded filenames" encoder, it would ignore re-encoded files, too.
 
-### A FAT encoder receives a re-encoded filename
+### 5. A FAT encoder receives a re-encoded filename
 
 The FAT encoder rejects re-encoded filenames that it receives, which would cause an out-of-sync error for that folder. It could re-re-encode, but the odds of needing to re-encode are slim, so the odds of re-re-encoding are probably next to none.
 
-### A user switches a folder's encoder from FAT to Default via the GUI
+### 6. A user switches a folder's encoder from FAT to Default via the GUI
 
 Syncthing could scan the folder's database, to determine if the folder contains any encoded filenames. If there are, it could explain the ramifications of the switch, and ask the user to confirm their choice, before saving their change.
 
-### A user switches a folder's encoder from FAT to Default by editing config.xml
+### 7. A user switches a folder's encoder from FAT to Default by editing config.xml
 
 Whenever a user changes a folder's encoder Syncthing could write a file to `.stfolder/syncthing.yml` in the folder's root. Or on startup, if the file doesn't exist, Syncthing creates it. This file will contain the entry `encoder: default` or `encoder: fat`.
 
@@ -73,7 +73,7 @@ On a following startup, Syncthing compares this file with the folder's current s
 
 ## Recovering from folders containing both encoded and decoded filenames
 
-### Problem
+### The problem
 
 Let's say we have three peers: D, F and G. All three share a folder and D and F use the Default encoder. Peer G uses the FAT encoder. Peer F's filesystem is FAT, and so it had an out-of-sync error on the file `acolon:`. Peer F switched its folder's encoder to FAT, which saved `acolon:` as `acolon\xf03a`, and the out-of-sync error went away.
 
@@ -83,7 +83,7 @@ Peer D will then sync these files with peer F. Peer F will still accept `acolon\
 
 Peer D will also sync these files with peer G, which accepts them both, encoding `acolon:` as `acolon\xf03a`, and re-encoding `acolon\xf03a` as `acolon\xf05cf03a\xf03a`.
 
-### Possible Solution
+### Possible solution
 
 A separate CLI program is run on any peer where the folder is not on a FAT filesystem. It searches for files where encoded files (`acolon\xf03a`) coexist with their decoded equivalents (`acolon:`). If a pair is found, it displays the two filenames, along with their timestamps, and asks the user to either:
 1. Choose the encoded filename (i.e, `mv -f acolon\xf03a acolon:`)
@@ -91,7 +91,7 @@ A separate CLI program is run on any peer where the folder is not on a FAT files
 
 Syncthing will then propagate the delete (1.), or the delete/update (2.) to the other peers. Peer F will delete `acolon\xf03a`. Peer F will still have an out-of-sync error as it can't write to `acolon:`.
 
-Peer G will delete `acolon\xf03a` (which is re-encoded on disk as `acolon\xf05cf03a\xf03a`), and update `acolon:` (encoded on disk as `acolon\xf03a`) if applicable. 
+Peer G will delete `acolon\xf03a` (which is re-encoded on disk as `acolon\xf05cf03a\xf03a`), and update `acolon:` (encoded on disk as `acolon\xf03a`) if applicable.
 
 Startup options could automate the selections:
 1. `--newest` - always select the newest file
@@ -99,7 +99,7 @@ Startup options could automate the selections:
 3. `--encoded` - always select the encoded filename
 4. `--decoded` - always select the decoded filename
 
-## Summary of Actions
+## Summary of actions
 
 Here is a summary of the actions described above:
 
@@ -118,7 +118,7 @@ Here is a summary of the actions described above:
 
 ## Unicode Private Use characters
 
-This encoding replaces reserved characters with Unicode Private Use characters (`\xf000` - `\xf0ff`). It is used by GitBash, WSL, Cygwin, MSYS, the CIFS driver in Linux, and other platforms. It requires the underlying filesystem allow UTF-8 characters, such as NTFS, VFAT, and exFAT. See https://cygwin.com/cygwin-ug-net/using-specialnames.html. Proposed by [@rasa](https://github.com/syncthing/syncthing/pull/7876#issue-963438551) and others.
+This encoding replaces reserved characters with Unicode Private Use characters (`\xf000` - `\xf0ff`). It is used by GitBash, Windows Subsystem for Linux (WSL), Cygwin, MSYS, the CIFS driver in Linux, and other platforms. It requires the underlying filesystem allow UTF-8 characters, such as NTFS, VFAT, and exFAT. See https://cygwin.com/cygwin-ug-net/using-specialnames.html. Proposed by [@rasa](https://github.com/syncthing/syncthing/pull/7876#issue-963438551) and others.
 
 ## URL-encoded
 
@@ -131,4 +131,3 @@ This encoding replaces reserved characters using the mapping `"→¨ *→¤ /→
 # Feedback appreciated!
 
 Thanks for reading! Please provide your feedback, suggestions, enhancements, at the end of this wiki page, or in-line, if that's more appropriate. Add a `-@yournick` at the end of your comment so it's clear it's your comment.
-
