@@ -79,9 +79,9 @@ Let's say we have three peers: D, F and G. All three share a folder and D and F 
 
 Now, Peer F switched the folder's encoder from FAT, back to Default. The Default encoder will find the file `acolon\xf03a` on disk and sync this file to peer D, which will see it as a new file, and save it. Peer D now has two files named `acolon:` and `acolon\xf03a`. 
 
-Peer D will then sync both of these files with peer F. Peer F will still accept `acolon\xf03a`, but will reject `acolon:` as it has a reserved character. 
+Peer D will then sync these files with peer F. Peer F will still accept `acolon\xf03a`, but will reject `acolon:` as it has a reserved character. 
 
-Peer D will also sync both of these files with peer H, which accepts them both, encoding `acolon:` as `acolon\xf03a`, and re-encoding `acolon\xf03a` as `acolon\xf05cf03a\xf03a`.
+Peer D will also sync these files with peer G, which accepts them both, encoding `acolon:` as `acolon\xf03a`, and re-encoding `acolon\xf03a` as `acolon\xf05cf03a\xf03a`.
 
 #### Possible Solution
 
@@ -91,7 +91,7 @@ A separate CLI program is run on any peer where the folder is not on a FAT files
 
 Syncthing will then propagate the delete (1.), or the delete/update (2.) to the other peers. Peer F will delete `acolon\xf03a`. Peer F will still have an out-of-sync error as it can't write to `acolon:`.
 
-Peer H will delete `acolon\xf03a` (which is re-encoded on disk as `acolon\xf05cf03a\xf03a`), and update `acolon:` (encoded on disk as `acolon\xf03a`) if applicable. 
+Peer G will delete `acolon\xf03a` (which is re-encoded on disk as `acolon\xf05cf03a\xf03a`), and update `acolon:` (encoded on disk as `acolon\xf03a`) if applicable. 
 
 Startup options could automate the selections:
 1. `--newest` - always select the newest file
