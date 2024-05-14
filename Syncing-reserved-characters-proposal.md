@@ -2,7 +2,7 @@ The following proposal was inspired by @JanKanis' [recent comments](https://gith
 
 # Goal
 
-As a user, I want to sync filenames containing reserved characters on any filesystem. For example, I want to sync filenames containing `/\"*:<>?|` characters on NTFS, exFAT, FAT32 and reFS filesystems, which disallows these characters in filenames. For more information, see https://github.com/syncthing/syncthing/pull/7876.
+As a user, I want to sync filenames containing reserved/unsupported/special characters on any filesystem. For example, I want to sync filenames containing `/\"*:<>?|` characters on NTFS, exFAT, FAT32 and reFS filesystems, which disallows these characters in filenames. For more information, see https://github.com/syncthing/syncthing/pull/7876.
 
 # Proposed solution
 
@@ -11,7 +11,7 @@ Each folder will be configured to use an encoder. Initially, there will be two e
 Both existing, and newly created, folders will work exactly as they do now, and will be configured to use the "Default" encoder. The Default encoder is really a misnomer, as it doesn't actually encode or decode anything. In fact, it works exactly as Syncthing works now, and is described as the "Default encoder" in order to differentiate it from other encoders. We could also call it "None", or "Passthrough encoder", but "Default" seems the best choice for non-technical users. The user can change this setting via folder options.
 
 When a new folder is created, Syncthing could use [shirou/gopsutil](https://github.com/shirou/gopsutil/blob/65b5fa32b9430e1969b688f837bf7467f2a03fac/disk/disk.go#L30) to determine the folder's underlying filesystem. But [according](
-https://github.com/syncthing/syncthing/issues/9395#issuecomment-1923367573) to @AudriusButkevicius: "This is not reliable, esp on android which actively lies to make applications think certain things are supported." Instead, Syncthing could try to create files with `/\"*:<>?|` in the filenames. If it can't, it will set the folder's encoder to FAT. The user can change this setting via folder options.
+https://github.com/syncthing/syncthing/issues/9395#issuecomment-1923367573) to @AudriusButkevicius: "This is not reliable, esp on android which actively lies to make applications think certain things are supported." Instead, Syncthing could try to create files with `/\"*:<>?|` in the filenames. If it can't, it could set the folder's encoder to FAT. But if it guesses wrong, this could lead to [issues](#recovering-from-folders-containing-both-encoded-and-decoded-filenames), if the user changes the folder back to using the Default encoder. Best to leave this choice up to the user. The user can change this setting via folder options.
 
 ## The encoders
 
@@ -116,17 +116,21 @@ Here is a summary of the actions described above:
 
 # Possible encoding methods
 
-## Unicode Private Use characters
+## 1. Unicode Private Use characters
 
 This encoding replaces reserved characters with Unicode Private Use characters (`\xf000` - `\xf0ff`). It is used by GitBash, Windows Subsystem for Linux (WSL), Cygwin, MSYS, the CIFS driver in Linux, and other platforms. It requires the underlying filesystem allow UTF-8 characters, such as NTFS, VFAT, and exFAT. See https://cygwin.com/cygwin-ug-net/using-specialnames.html. Proposed by [@rasa](https://github.com/syncthing/syncthing/pull/7876#issue-963438551) and others.
 
-## URL-encoded
+## 2. URL-encoded
 
 This encoding replaces reserved characters with their URL-encoded equivalent. See https://en.m.wikipedia.org/wiki/Percent-encoding. This would be a good choice on filesystems that don't support UTF-8 characters, such as FAT12/16/32. Proposed by [@AudriusButkevicius](https://github.com/syncthing/syncthing/issues/1734#issuecomment-403912774).
 
-## Samba's Catia mapping
+## 3. Samba's Catia mapping
 
 This encoding replaces reserved characters using the mapping `"→¨ *→¤ /→ø :→÷ <→« >→» ?→¿ \→ÿ |→¦`. This would also be a good choice on filesystems that don't support UTF-8 characters, such as FAT12/16/32. See https://www.samba.org/samba/docs/current/man-html/vfs_catia.8.html. Proposed by [@JanKanis](https://github.com/syncthing/syncthing/pull/7876#issuecomment-2080439309).
+
+# Important links
+
+1. A good resource that documents what characters and filenames are characters on different filesystems is at https://en.wikipedia.org/wiki/Filename#Comparison_of_filename_limitations .
 
 # Feedback appreciated!
 
