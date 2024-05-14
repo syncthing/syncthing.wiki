@@ -55,23 +55,23 @@ The Default encoder receives encoded filenames, and writes them to disk as-is, b
 
 In phase 2, we might consider adding an encoder which is a Default encoder, but it rejects receiving encoded filenames, which will lead to out-of-sync errors. The GUI displays this as the "Ignore encoded filenames" encoder.
 
-### 4. A Default encoder receives a re-encoded filename
+### 4. A Default encoder receives a re-encoded filename (phase 3 issue)
 
 The Default encoder will send and receive re-encoded filenames, but will log warning messages.
 
-In phase 2, the "Ignore encoded filenames" encoder would ignore re-encoded files, too.
+The "Ignore encoded filenames" encoder created in phase 2 would ignore these re-encoded files.
 
-### 5. A FAT encoder receives a re-encoded filename
+### 5. A FAT encoder receives a re-encoded filename (phase 3 issue)
 
-The FAT encoder rejects re-encoded filenames that it receives, which would cause an out-of-sync error for that folder. It could re-re-encode, but the odds of needing to re-encode are slim, so the odds of re-re-encoding are probably next to none.
+All FAT encoders reject re-encoded filenames that are received, which would cause an out-of-sync error for that folder. It could re-re-encode, but the odds of needing to re-encode are slim, so the odds of re-re-encoding are probably next to none.
 
 ### 6. A user switches a folder's encoder from FAT to Default via the GUI
 
-In phase 2, Syncthing could scan the folder's database, to determine if the folder contains any encoded filenames. If there are, it could explain the ramifications of the switch, and ask the user to confirm their choice, before saving their change.
+In phase 3, Syncthing could scan the folder's database, to determine if the folder contains any encoded filenames. If there are, it could explain the ramifications of the switch, and ask the user to confirm their choice, before saving their change.
 
 ### 7. A user switches a folder's encoder from FAT to Default by editing config.xml
 
-In phase 2, whenever a user changes a folder's encoder Syncthing could write a file to `.stfolder/syncthing.yml` in the folder's root. Or on startup, if the file doesn't exist, Syncthing creates it. This file will contain the entry `encoder: default` or `encoder: fat`.
+In phase 3, whenever a user changes a folder's encoder Syncthing could write a file to `.stfolder/syncthing.yml` in the folder's root. Or on startup, if the file doesn't exist, Syncthing creates it. This file will contain the entry `encoder: default` or `encoder: fat`.
 
 On a following startup, Syncthing compares this file with the folder's current setting, and if they're different, it logs a warning, and displays a warning in the GUI. It doesn't change the folder's encoder. It also doesn't rewrite the file, unless the user starts Syncthing with the `--fix-encoders` option.
 
