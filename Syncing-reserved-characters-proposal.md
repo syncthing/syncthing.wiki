@@ -107,13 +107,42 @@ Startup options could automate the selections:
 
 Here is a summary of the actions described above:
 
+### Phase 1
+
+Encoders added:
+
 | Action                                    | Default<br/>Encoder   | FAT<br/>Encoder      |
 | ----------------------------------------- | --------------------  | -------------------  |
 | Receives filename that needs encoding     | Saves filename as-is  | Encodes filename     |
 | Finds filename on disk that is encoded    | Sends filename as-is  | Decodes filename     |
-| Receives filename this is already encoded | Saves filename as-is* | Re-encodes filename* |
-| Finds filename on disk that is re-encoded | Sends filename as-is* | Decodes filename*    |
-| Receives filename this is re-encoded      | Sends filename as-is* | Rejects filename!    |
+| Receives filename this is already encoded | Saves filename as-is* | Rejects filename!    |
+
+### Phase 2 encoders
+
+Encoders added:
+
+| Action                                    | FAT (Windows)<br/>Encoder  | Ignore encoded<br/>Encoder | 
+| ----------------------------------------- | -------------------------- | -------------------------- |
+| Receives filename that needs encoding     | Encodes filename<br/>(and Windows reserved filenames) | Saves filename as-is |
+| Finds filename on disk that is encoded    | Decodes filename           | Ignores filename*          | 
+| Receives filename this is already encoded | Rejects filename!          | Rejects filename!          | 
+
+### Phase 3 encoders
+
+Encoder added:
+
+| Action                                    | "FAT (re-encoding)" encoder |
+| ----------------------------------------- | --------------------------- |
+| Receives filename that needs encoding     | Encodes filename            |
+| Finds filename on disk that is encoded    | Decodes filename            |
+| Receives filename this is already encoded | Re-encodes filename         |
+
+New actions:
+
+| Action                                    | Default<br/>Encoder   | FAT (Android/Windows) <br/>Encoders | Ignore encoded<br/>Encoder | "FAT (re-encoding)" encoder |
+| ----------------------------------------- | --------------------- | ----------------------------------- | ------------------------- | --------------------------- |
+| Finds filename on disk that is re-encoded | Sends filename as-is* | Rejects filename!                   | Ignores filename!         | Decodes filename |
+| Receives filename this is re-encoded      | Sends filename as-is* | Rejects filename!                   | Ignores filename!         | Rejects filename! |
 
 \* : and logs a warning message<br/>
 ! : and logs an error message
