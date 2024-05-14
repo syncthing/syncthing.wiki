@@ -69,7 +69,7 @@ Syncthing could scan the folder's database, to determine if the folder contains 
 
 #### A user switches a folder's encoder from FAT to Default by editing config.xml
 
-Whenever a user changes a folder's encoder Syncthing could write a file to `.stfolder/settings.yml` in the folder's root. Or on startup, if the file doesn't exist, Syncthing creates it. This file will contain the entry `encoder: default` or `encoder: fat`.
+Whenever a user changes a folder's encoder Syncthing could write a file to `.stfolder/syncthing.yml` in the folder's root. Or on startup, if the file doesn't exist, Syncthing creates it. This file will contain the entry `encoder: default` or `encoder: fat`.
 
 On a following startup, Syncthing compares this file with the folder's current setting, and if they're different, it logs a warning, and displays a warning in the GUI. It doesn't change the folder's encoder. It also doesn't rewrite the file, unless the user starts Syncthing with the `--fix-encoders` option.
 
