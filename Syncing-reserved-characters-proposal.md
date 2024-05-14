@@ -103,6 +103,22 @@ Startup options could automate the selections:
 3. `--encoded` - always select the encoded filename
 4. `--decoded` - always select the decoded filename
 
+# Other encoders
+
+## 1. FAT (Windows) encoder 
+
+In phase 2, the existing FAT encoder will be enhanced to encode reserved/disallowed filenames (such as `NUL`, and `adot.`). The encoding method will be compatible with GitBash, Windows Subsystem for Linux (WSL), Cygwin, MSYS, Linux's CIFS driver, etc. The filenames are somewhat incompatible in a Windows 11 Command Shell, as they must be referred to as `.\NUL` or `\\.\path\to\NUL`. Previous versions of Windows may require `\\.\path\to\NUL`. The GUI displays this new encoder as "FAT (Windows)".
+
+In phase 2, the FAT encoder developed in phase 1 will be displayed as "FAT (Android)" by the GUI, as Android (and other Linux environments) allows filenames that are reserved in Windows, such as `NUL`.
+
+## 2. IOS encoder
+
+In phase 3, we may want to add an IOS encoder, that encodes `:`, and leading periods (except for our `.st{filter,ignore,versions}` files) as the Files app rejects files with colons and leading periods.
+
+## 3. Plan9 encoder
+
+In phase 3, we may want to create a Plan9 encoder, that encodes the reserved characters `\x01-\x1f` and `\x80-\x9f`.
+
 ## Summary of actions
 
 Here is a summary of the actions described above:
@@ -160,22 +176,6 @@ This encoding replaces reserved characters with their URL-encoded equivalent. Se
 ## 3. Samba's Catia mapping
 
 This encoding replaces reserved characters using the mapping `"→¨ *→¤ /→ø :→÷ <→« >→» ?→¿ \→ÿ |→¦`. This would also be a good choice on filesystems that don't support UTF-8 characters, such as FAT12/16/32. See https://www.samba.org/samba/docs/current/man-html/vfs_catia.8.html. Proposed by [@JanKanis](https://github.com/syncthing/syncthing/pull/7876#issuecomment-2080439309). This may be implemented in phase 2, if there is interest.
-
-# Other encoders
-
-## 1. FAT (Windows) encoder 
-
-In phase 2, the existing FAT encoder will be enhanced to encode reserved/disallowed filenames (such as `NUL`, and `adot.`). The encoding method will be compatible with GitBash, Windows Subsystem for Linux (WSL), Cygwin, MSYS, Linux's CIFS driver, etc. The filenames are somewhat incompatible in a Windows 11 Command Shell, as they must be referred to as `.\NUL` or `\\.\path\to\NUL`. Previous versions of Windows may require `\\.\path\to\NUL`. The GUI displays this new encoder as "FAT (Windows)".
-
-In phase 2, the FAT encoder developed in phase 1 will be displayed as "FAT (Android)" by the GUI, as Android (and other Linux environments) allows filenames that are reserved in Windows, such as `NUL`.
-
-## 2. IOS encoder
-
-In phase 3, we may want to add an IOS encoder, that encodes `:`, and leading periods (except for our `.st{filter,ignore,versions}` files) as the Files app rejects files with colons and leading periods.
-
-## 3. Plan9 encoder
-
-In phase 3, we may want to create a Plan9 encoder, that encodes the reserved characters `\x01-\x1f` and `\x80-\x9f`.
 
 # Important links
 
