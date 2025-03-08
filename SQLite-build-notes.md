@@ -9,3 +9,8 @@
 | Dragonfly | ❌ |
 | illumos | ❌ |
 | Solaris | ❌ |
+
+- ✅ uses CGO and github.com/mattn/go-sqlite3
+- 🟡 uses modernc.org/sqlite (C-to-Go translation)
+- 🟨 uses github.com/ncruces/go-sqlite3 (WASM compilation)
+- ❌ no longer builds
