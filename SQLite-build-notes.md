@@ -4,13 +4,13 @@
 | Windows | ✅   | 🟡  | 🟡    | 🟧   |
 | Darwin  | 🟢   |     | 🟢    |
 | FreeBSD | 🟡   | 🟡  | 🟡    | 🟡  |        |      |        |          |         |       |         | ❌     |
-| OpenBSD | 🟡   | ❌  | 🟡    | ❌  |        |      |        |          |         | ❌    |         | ❌     |
-| NetBSD | ❌    | ❌  | ❌    | ❌  |
-| Dragonfly | ❌ |
-| illumos | ❌ |
-| Solaris | ❌ |
+| OpenBSD | 🟡   | 🟧  | 🟡    | 🟧  |        |      |        |          |         | ❌    |         | 🟧     |
+| NetBSD | 🟧    | ❌  | 🟧    | 🟧  |
+| Dragonfly | 🟧 |
+| illumos | 🟧 |
+| Solaris | 🟧 |
 
 - ✅ uses CGO and github.com/mattn/go-sqlite3
 - 🟡 uses modernc.org/sqlite (C-to-Go translation)
 - 🟧 uses github.com/ncruces/go-sqlite3 (WASM compilation)
-- ❌ no longer builds
+- ❌ does not build (due to other reasons)
