@@ -10,8 +10,8 @@
 | illumos | 🟧 |   ➖  | ➖    | ➖  | ➖/➖    | ➖/➖   | ➖     | ➖/➖    | ➖     |
 | Solaris | 🟧 |   ➖  | ➖    | ➖  | ➖/➖    | ➖/➖   | ➖     | ➖/➖    | ➖     |
 
-- ✅ uses CGO and github.com/mattn/go-sqlite3
-- 🟡 uses modernc.org/sqlite (C-to-Go translation)
-- 🟧 uses github.com/ncruces/go-sqlite3 (WASM compilation)
-- ❌ does not build (due to other reasons)
-- ➖ is not a thing
+✅ uses CGO and github.com/mattn/go-sqlite3 \
+🟡 uses modernc.org/sqlite (C-to-Go translation) \
+🟧 uses github.com/ncruces/go-sqlite3 (WASM compilation) \
+❌ does not build (due to other reasons) \
+➖ is not a thing
