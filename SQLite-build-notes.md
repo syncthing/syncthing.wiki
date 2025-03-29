@@ -1,17 +1,16 @@
 | OS      | amd64 | 386 | arm64 | arm | mips64/le | mips/le | loong64 | ppc64/le | riscv64 |
 |:--      |:--    |:--  |:--    |:--  |:--        |:--      |:--      |:--       |:--      |
 | Linux   | ✅   | ✅  | ✅    | ✅  | ✅/✅    | ✅/✅   | ✅     | 🟡/✅    | ✅     |
-| Windows | ✅   | ✅  | ✅    | ➖  | ➖/➖    | ➖/➖   | ➖     | ➖/➖    | ➖     |
+| Windows | ✅   | ✅  | ✅    | ❌  | ➖/➖    | ➖/➖   | ➖     | ➖/➖    | ➖     |
 | Darwin  | ✅   | ➖  | ✅    | ➖  | ➖/➖    | ➖/➖   | ➖     | ➖/➖    | ➖     |
 | FreeBSD | 🟡   | 🟡  | 🟡    | 🟡  | ➖/➖    | ➖/➖   | ➖     | ➖/➖    | ❌     |
-| OpenBSD | 🟡   | 🟧  | 🟡    | 🟧  | ➖/➖    | ➖/➖   | ➖     | ❌/➖    | 🟧     |
-| NetBSD | 🟧    | ❌  | 🟧    | 🟧  | ➖/➖    | ➖/➖   | ➖     | ➖/➖    | ➖     |
-| Dragonfly | 🟧 | ➖  | ➖    | ➖  | ➖/➖    | ➖/➖   | ➖     | ➖/➖    | ➖     |
-| illumos | 🟧 |   ➖  | ➖    | ➖  | ➖/➖    | ➖/➖   | ➖     | ➖/➖    | ➖     |
-| Solaris | 🟧 |   ➖  | ➖    | ➖  | ➖/➖    | ➖/➖   | ➖     | ➖/➖    | ➖     |
+| OpenBSD | 🟡   | ❌  | 🟡    | ❌  | ➖/➖    | ➖/➖   | ➖     | ❌/➖    | ❌     |
+| NetBSD |  ❌   | ❌  | ❌    | ❌  | ➖/➖    | ➖/➖   | ➖     | ➖/➖    | ➖     |
+| Dragonfly | ❌ | ➖  | ➖    | ➖  | ➖/➖    | ➖/➖   | ➖     | ➖/➖    | ➖     |
+| illumos | ❌ |   ➖  | ➖    | ➖  | ➖/➖    | ➖/➖   | ➖     | ➖/➖    | ➖     |
+| Solaris | ❌ |   ➖  | ➖    | ➖  | ➖/➖    | ➖/➖   | ➖     | ➖/➖    | ➖     |
 
 ✅ uses CGO and github.com/mattn/go-sqlite3 \
 🟡 uses modernc.org/sqlite (C-to-Go translation) \
-🟧 uses github.com/ncruces/go-sqlite3 (WASM compilation) \
-❌ does not build (due to other reasons) \
+❌ does not build (due to lack of SQLite support or other reasons) \
 ➖ is not a thing
